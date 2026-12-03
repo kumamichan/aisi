@@ -611,6 +611,16 @@ function availMatch(s){
   if (COND.days && COND.days.length) return a.find(d=>COND.days.includes(new Date(d+"T12:00").getDay())) || "";
   return "";
 }
+/* スタッフごとの空き時間（GASの av：「2026-12-07~11:00-12:00」／「2026-12-09」＝終日）。日ごとにまとめて3日分 */
+function staffAv(st){ const t = ymdLocal(new Date()); return (st && st.av || []).filter(x => x.slice(0,10) >= t).sort(); }
+function staffAvHit(st){ const a = staffAv(st).map(x => x.slice(0,10)); if (!a.length || !COND) return false;
+  if (COND.date) return a.includes(COND.date); if (COND.days && COND.days.length) return a.some(d => COND.days.includes(new Date(d+"T12:00").getDay())); return false; }
+function staffAvText(st){
+  const by = {}; staffAv(st).forEach(x => { const d = x.slice(0,10), r = x.split("~")[1]; (by[d] = by[d] || []).push(r ? r.replace("-", "〜").replace(/^0/, "").replace(/〜0/, "〜") : "終日"); });
+  const t = ymdLocal(new Date()), m = ymdLocal(new Date(Date.now()+86400000));
+  return Object.keys(by).sort().slice(0,3).map(d => (d===t ? "本日" : d===m ? "明日" : mdLabel(d)) + " " + by[d].join("・")).join("、");
+}
+function staffAvHTML(st){ const t = staffAvText(st); return t ? `<div class="availb">${esc(st.name)}さんの空き：${esc(t)}</div>` : ""; }
 function availOf(s){
   const t=ymdLocal(new Date()), m=ymdLocal(new Date(Date.now()+86400000));
   const a=(s.avail||[]).filter(d=>d>=t).sort(); if (!a.length) return "";
@@ -958,7 +968,7 @@ function scoreAll(answers, theme){
     const N = S && S.need;
     const staffRank = s.staff.map(st=>{ const f = staffFit(st, answers, theme), af = affinity(st, A), vf = valueFit(st, N);
         const aw = A ? (N && N.affBoost ? .45 : .35) : 0, vw = N ? .35 : 0;
-        return {st, fit:f, aff:af, vf, total:((f??.5)*(1-aw) + af.score*aw) * (1-vw) + vf.score*vw}; })
+        return {st, fit:f, aff:af, vf, total:(((f??.5)*(1-aw) + af.score*aw) * (1-vw) + vf.score*vw) * (staffAvHit(st) ? 1.04 : 1)}; })
       .sort((x,y)=>y.total-x.total);
     const best = staffRank[0];
     if (N) penalty *= .97 + .08*best.vf.score;             /* お客様が大事にしていることと、担当者の価値が重なるお店を上げる */
@@ -1493,7 +1503,7 @@ function renderFavs(){
         const face = faceOf(st, s);
         return `<div class="favrow">
           <div class="staff-h"><div class="avatar">${face?`<img src="${esc(face)}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>${esc(st.name)} さん</b><div class="shopn" style="font-size:.8rem;color:var(--ink-soft)">${esc(s.name)}・${esc(s.area)}${st.years!=null?" ・ 経験"+esc(st.years)+"年":""}</div></div>${favBtn(s.id, st.name, s.name).replace('class="favbtn"','class="favbtn" data-favview="1"')}</div>
-          ${availOf(s) ? `<div class="availb">${availOf(s)}</div>`:""}
+          ${staffAvHTML(st) || (availOf(s) ? `<div class="availb">${availOf(s)}</div>`:"")}
           <div class="acts">${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>`
             : CONFIG.LINE_ID ? `<a class="btn book" href="https://line.me/R/oaMessage/${CONFIG.LINE_ID}/?${encodeURIComponent(favLineMsg(s, st))}" data-favline="${esc(s.name)}">LINEで${esc(st.name)}さんの空きを聞く</a>` : ""}
             ${hpbOk(st.hpbUrl) ? `<a class="btn linkbtn" href="${esc(hpbOk(st.hpbUrl))}" target="_blank" rel="noopener">ホットペッパーで空きを見る</a>` : ""}</div>
@@ -2508,6 +2518,7 @@ function peopleHTML(r){
       return `<div class="pcard">
         <div class="staff-h"><div class="avatar">${face?`<img src="${esc(face)}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>${esc(st.name)} さん</b><div class="shopn">${esc(s.name)}・${esc(s.area)}${st.years!=null?" ・ 経験"+esc(st.years)+"年":""}</div></div>${favBtn(s.id, st.name, s.name)}</div>
         ${chips.length?`<div class="chips">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
+        ${staffAvHTML(st)}
         ${consultOf(st)}
         ${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>` : `<button class="btn book" type="button" data-pbook="${i}">${esc(st.name)}さんに空きを聞いてみる</button>`}
       </div>`; }).join("")}</div>
@@ -2537,6 +2548,7 @@ function cardHTML(x,i){
     <div class="card-b">
       <div class="staff">
         <div class="staff-h"><div class="avatar">${faceOf(st,s)?`<img src="${esc(faceOf(st,s))}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>担当：${esc(st.name)} さん</b><small>経験${st.years}年 ・ ${esc(st.spec)}</small></div>${favBtn(s.id, st.name, s.name)}</div>
+        ${staffAvHTML(st)}
         ${consultOf(st)}
         ${rs.length?`<div class="why top3"><b>${esc(st.name)}さんをすすめる理由</b><ul>${rs.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}
         ${style ? `<a class="stylelink" href="${esc(style)}" target="_blank" rel="noopener" data-style="${esc(s.id)}">${esc(st.name)}さんのスタイル写真を見る（ホットペッパー）</a>`
