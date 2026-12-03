@@ -171,6 +171,33 @@ button,.chip,.choice{touch-action:manipulation}
 .card.sub .name{font-size:1.08rem}
 .card.sub .pct{font-size:1.5rem}
 .cards-note{color:var(--silver);text-align:center}
+.cmp{background:rgba(243,241,236,.06);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto;color:var(--paper)}
+.cmp h4{font-size:.95rem;margin-bottom:8px;color:var(--accent)}
+.cmp ol{list-style:none;display:grid;gap:6px;font-size:.88rem}
+.cmp li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.cmp li em{font-style:normal;font-size:.8rem;color:var(--silver);white-space:nowrap}
+.cmp li em.up{color:var(--ok)}.cmp li em.out{color:var(--warn)}
+.cmp .newb{display:inline-block;font-size:.7rem;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:700}
+.cmp small{display:block;margin-top:8px;font-size:.75rem;color:var(--silver)}
+.people{max-width:1180px;width:100%;margin:0 auto}
+.people>h3{color:var(--paper);font-size:1.05rem;margin:6px 0 4px}
+.people>p{color:var(--silver);font-size:.85rem;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pcard{background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pcard .staff-h{display:flex;gap:10px;align-items:center}
+.pcard .shopn{font-size:.8rem;color:var(--ink-soft)}
+.pcard .chips{display:flex;flex-wrap:wrap;gap:4px}
+.pcard .chips span{font-size:.75rem;background:#efe6d4;border-radius:999px;padding:2px 8px}
+.pcard .btn{margin-top:auto}
+.favbtn{font:inherit;font-size:.78rem;border:1px solid #d9b77a;background:transparent;color:#8a6a2e;border-radius:999px;padding:3px 10px;cursor:pointer;margin-left:auto;white-space:nowrap;flex:none;align-self:flex-start;touch-action:manipulation}
+.favbtn[aria-pressed="true"]{background:#d9b77a;color:#2a2112}
+.staff-h{position:relative}
+.favs{display:grid;gap:10px;margin-top:6px}
+.favrow{background:var(--paper);color:var(--ink);border-radius:10px;padding:12px;display:grid;gap:8px}
+.favrow .staff-h{display:flex;gap:10px;align-items:center}
+.favrow .acts{display:flex;gap:8px;flex-wrap:wrap}
+.favrow .acts .btn{flex:1;min-width:150px;text-align:center}
+.favrow .gone{font-size:.8rem;color:#a0522d}
 .why.top3{background:#fbf7ee;border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
 .why.top3 b{color:#8a6a2e}
 .why.top3 ul{font-size:.86rem}
@@ -1190,6 +1217,8 @@ function renderTheme(){
       <p class="note" style="font-size:.85rem;color:var(--paper)">次は、何を見つけようか。</p>
       <div class="choices">
         ${loadProgress() ? `<button class="choice primary" type="button" id="resumeBtn">前回の続きから再開する<small style="display:block;font-size:.72rem;opacity:.75;font-weight:400">${loadProgress().n}問まで答えています</small></button>` : ""}
+        ${(()=>{ const L = loadLast(); return L && (!bizTheme(L.theme) || bizReady(L.theme)) ? `<button class="choice primary" type="button" id="lastBtn">前回の答えで、いまのおすすめを見る<small style="display:block;font-size:.72rem;opacity:.75;font-weight:400">前回：${mdOf(L.at)}・${esc(THEMES[L.theme].label)}（新しいお店や空き状況で選び直します）</small></button>` : ""; })()}
+        ${favs().length ? `<button class="choice" type="button" id="favsBtn">♥ お気に入りの担当者（${favs().length}人）</button>` : ""}
         <button class="choice" type="button" data-theme="salon">${THEMES.salon.label}</button>
         ${Object.keys(BIZ_THEME).map(k => bizReady(k) ? `<button class="choice" type="button" data-theme="${k}">${THEMES[k].label}<small style="display:block;font-size:.72rem;opacity:.75;font-weight:400">${BIZ_THEME[k].sub}</small></button>`
           : `<button class="choice soon" type="button" disabled aria-disabled="true">${THEMES[k].label}<span>COMING SOON</span></button>`).join("")}
@@ -1201,6 +1230,8 @@ function renderTheme(){
     </div>
   </section>`;
   $app.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>renderCond(b.dataset.theme));
+  const fb = document.getElementById("favsBtn"); if (fb) fb.onclick = async () => { await dataReady; renderFavs(); };
+  const lb = document.getElementById("lastBtn"); if (lb) lb.onclick = async () => { await dataReady; const d = loadLast(); if (!d) return renderTheme(); useLast(d); };
   const rs = document.getElementById("resumeBtn"); if (rs) rs.onclick = async () => { const d = loadProgress(); if (!d) return renderTheme(); await dataReady; resumeProgress(d); };
   /* お店のデータが届いたら、掲載のある業種だけ押せるように描き直す */
   if (!renderTheme.waited && dataReady){ renderTheme.waited = true; dataReady.then(() => { if (view === "theme") renderTheme(); }); }
@@ -1430,6 +1461,70 @@ function prog(){ if (!S) return; const t = S.n + Object.keys(S.fol||{}).length +
 function saveProgress(){ try { if (!S) return; localStorage.setItem("pt_resume", JSON.stringify({at:Date.now(), theme:S.theme, cond:S.cond, course:S.course, answers:S.answers, n:S.n, extra:S.extra, meter:S.meter, fol:S.fol, preset:S.preset||[]})); } catch (e) {} }
 function clearProgress(){ try { localStorage.removeItem("pt_resume"); } catch (e) {} }
 function loadProgress(){ try { const d = JSON.parse(localStorage.getItem("pt_resume") || "null"); return d && Date.now() - d.at < 86400000 && d.n > 0 ? d : null; } catch (e) { return null; } }
+/* お気に入りの担当者（このスマホの中だけ・20人まで）。LINEで空きを聞くと、LINEのお気に入りにも入る */
+function favs(){ try { const a = JSON.parse(localStorage.getItem("pt_fav") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function favKey(sid, name){ return sid + "/" + name; }
+function isFav(sid, name){ return favs().some(f => favKey(f.s, f.n) === favKey(sid, name)); }
+function toggleFav(sid, name, shop){
+  let a = favs(); const on = !a.some(f => favKey(f.s, f.n) === favKey(sid, name));
+  a = a.filter(f => favKey(f.s, f.n) !== favKey(sid, name));
+  if (on) a.unshift({s:sid, n:name, shop:shop||"", at:Date.now()});
+  try { localStorage.setItem("pt_fav", JSON.stringify(a.slice(0, 20))); } catch (e) {}
+  send("fav", {salon:shop||sid, staff:name, on});
+  return on;
+}
+function favBtn(sid, name, shop){ const on = isFav(sid, name);
+  return `<button class="favbtn" type="button" data-fav="${esc(sid)}" data-favn="${esc(name)}" data-favshop="${esc(shop||"")}" aria-pressed="${on}">${on?"♥ お気に入り":"♡ お気に入り"}</button>`; }
+function wireFav(root){ (root||$app).querySelectorAll("[data-fav]").forEach(b => b.onclick = e => { e.stopPropagation();
+  const on = toggleFav(b.dataset.fav, b.dataset.favn, b.dataset.favshop);
+  (root||$app).querySelectorAll(`[data-fav="${CSS.escape(b.dataset.fav)}"][data-favn="${CSS.escape(b.dataset.favn)}"]`).forEach(x => { x.setAttribute("aria-pressed", on); x.textContent = on ? "♥ お気に入り" : "♡ お気に入り"; });
+  if (b.dataset.favview && !on) renderFavs(); }); }
+function favLineMsg(s, st){ return `「${s.name}」の${st.name}さんに、空きを聞きたいです（お気に入りから）\nお気に入り\nお店：${s.name}（${s.id}）\n担当：${st.name}`; }
+function renderFavs(){
+  view = "favs";
+  const list = favs().map(f => { const s = (typeof SALONS!=="undefined" ? SALONS : []).find(x => x.id === f.s); const st = s && s.staff.find(x => x.name === f.n); return {f, s, st}; });
+  $app.innerHTML = `
+  <section class="stage">
+    <div class="aisi">${aisiImg("thumb")}</div>
+    <div class="panel">
+      <div class="bubble"><p class="voice">${list.length ? "君のお気に入りの担当者だよ。<br>会いたくなったら、ここからどうぞ。" : "お気に入りは、まだいないみたい。<br>診断結果の「♡ お気に入り」を押すと、ここに入るよ。"}</p></div>
+      <div class="favs">${list.map(x => { const st = x.st, s = x.s;
+        if (!st) return `<div class="favrow"><div class="staff-h"><div><b>${esc(x.f.n)} さん</b><div class="gone">${esc(x.f.shop||"")} ・ いまは掲載されていません</div></div>${favBtn(x.f.s, x.f.n, x.f.shop).replace('class="favbtn"','class="favbtn" data-favview="1"')}</div></div>`;
+        const face = faceOf(st, s);
+        return `<div class="favrow">
+          <div class="staff-h"><div class="avatar">${face?`<img src="${esc(face)}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>${esc(st.name)} さん</b><div class="shopn" style="font-size:.8rem;color:var(--ink-soft)">${esc(s.name)}・${esc(s.area)}${st.years!=null?" ・ 経験"+esc(st.years)+"年":""}</div></div>${favBtn(s.id, st.name, s.name).replace('class="favbtn"','class="favbtn" data-favview="1"')}</div>
+          ${availOf(s) ? `<div class="availb">${availOf(s)}</div>`:""}
+          <div class="acts">${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>`
+            : CONFIG.LINE_ID ? `<a class="btn book" href="https://line.me/R/oaMessage/${CONFIG.LINE_ID}/?${encodeURIComponent(favLineMsg(s, st))}" data-favline="${esc(s.name)}">LINEで${esc(st.name)}さんの空きを聞く</a>` : ""}
+            ${hpbOk(st.hpbUrl) ? `<a class="btn linkbtn" href="${esc(hpbOk(st.hpbUrl))}" target="_blank" rel="noopener">ホットペッパーで空きを見る</a>` : ""}</div>
+        </div>`; }).join("")}</div>
+      <p class="note">お気に入りは、このスマホの中に保存しています。LINEで空きを聞くと、LINEのお気に入りにも入るので、機種変更しても「お気に入り」と送れば呼び出せます。</p>
+      <div class="choices"><button class="choice" type="button" id="favBack">← 最初の画面に戻る</button></div>
+    </div>
+  </section>`;
+  wireFav();
+  $app.querySelectorAll("[data-favline]").forEach(a => a.onclick = () => send("line", {salon:a.dataset.favline, from:"fav"}));
+  document.getElementById("favBack").onclick = renderTheme;
+  window.scrollTo(0,0);
+}
+/* 前回の診断（このスマホの中だけ・90日）。もう一度診断したときに、前回のおすすめと比べる */
+function saveLast(){ try { if (!S || !S.results) return; localStorage.setItem("pt_last", JSON.stringify({at:Date.now(), code:S.code, theme:S.theme, cond:S.cond, course:S.course, answers:S.answers, n:S.n, extra:S.extra||0, fol:S.fol||{}, talk:S.talk||{}, jk:S.jk||{}, aff:S.aff||null, affAsked:S.affAsked||[], preset:S.preset||[],
+  results:S.results.map(r=>({id:r.salon.id, name:r.salon.name, staff:r.staff.name, score:Math.round(r.score)}))})); } catch (e) {} }
+function loadLast(){ try { const d = JSON.parse(localStorage.getItem("pt_last") || "null"); return d && Date.now() - d.at < 90*86400000 && d.results && d.results.length && THEMES[d.theme] ? d : null; } catch (e) { return null; } }
+function mdOf(t){ const d = new Date(t); return (d.getMonth()+1) + "/" + d.getDate(); }
+/* 前回の答えのまま、いまのお店の情報で選び直す */
+function useLast(d){
+  const c = Object.assign({zones:[], days:[], slots:[], date:"", menus:[]}, d.cond || {});
+  if (c.date && c.date < ymd(new Date())) c.date = "";          /* 過ぎた日付は外す */
+  if (c.when === "soon") c.when = "week";
+  QUESTIONS = bizTheme(d.theme) ? bizTheme(d.theme).Q() : HAIR_QUESTIONS;
+  COND = c;
+  S = {sid:newSid(), theme:d.theme, cond:c, course:d.course || "light", answers:{...d.answers}, history:[], n:d.n||0, extra:d.extra||0, meter:0, code:null, results:null, viewed:[], photo:null, photoAsked:true,
+    fol:d.fol||{}, talk:d.talk||{}, jk:d.jk||{}, aff:d.aff||undefined, affAsked:d.affAsked||[], say:"", need:null, preset:d.preset||[], prev:d, reused:true};
+  if (!S.aff) delete S.aff;
+  send("reuse", {theme:THEMES[d.theme].label, prevAt:new Date(d.at).toISOString()});
+  finish();
+}
 function resumeProgress(d){
   start(d.theme, d.cond);
   Object.assign(S, {course:d.course, answers:d.answers, n:d.n, extra:d.extra||0, meter:d.meter||0, fol:d.fol||{}, preset:d.preset||[]});
@@ -2270,6 +2365,8 @@ function finish(){
   S.results = ranked.slice(0,3);
   S.code = S.code || newCode();
   clearProgress();
+  if (S.prev === undefined){ const L = loadLast(); S.prev = L && L.code !== S.code && L.theme === S.theme ? L : null; }
+  saveLast();
   const top = S.results[0].score;
   send("finish", {qCount:S.n + Object.keys(S.fol).length + Object.keys(S.talk).length + Object.keys(S.jk).length + (S.affAsked||[]).length, course:courseLabel(S.course), code:S.code, reached85: top>=GOAL, photo:S.photo||"", wants:wantsOf(S.answers).concat(S.aff?Object.entries(S.aff).filter(([k])=>k!=="detail").map(([k,v])=>v).flat().concat(Object.values(S.aff.detail||{}).flat()).filter(x=>typeof x==="string"&&x).map(v=>"相性:"+v):[]).join("・"),
     answers:S.answers, results:S.results.map(r=>({id:r.salon.id, name:r.salon.name, score:r.score}))});
@@ -2293,7 +2390,9 @@ function renderResult(){
         ${!reached ? `<div class="warnbox">相性スコア85に届きませんでした。${bn?`ネックになった条件：<b>${esc(bn.label)}</b>。`:""}条件を少しゆるめると、選択肢が広がります。${(S.cond.zones||[]).length||(S.cond.days||[]).length||(S.cond.slots||[]).length||S.cond.date?`<button class="choice" type="button" id="widen" style="margin-top:8px">エリア・曜日・時間帯を広げて探す</button>`:""}</div>`:""}
       </div>
     </div>
+    ${compareHTML(r)}
     <div class="cards">${r.map((x,i)=>cardHTML(x,i)).join("")}</div>
+    ${!reached ? peopleHTML(r) : ""}
     <p class="fine cards-note">迷ったら、いちばんのおすすめから。2位・3位も、君の条件に近いお店だよ。<br>※ぴたリストの順番は、答えとの相性だけで決めています。掲載料やプランで順位は変わりません。</p>
     <div class="after">
       ${(()=>{ const nx = COURSE_ORDER[COURSE_ORDER.indexOf(S.course)+1]; if (!nx) return "";
@@ -2306,10 +2405,12 @@ function renderResult(){
   aisiReact("result");
   $app.querySelectorAll("details[data-view]").forEach(d=>d.addEventListener("toggle",()=>onMore(d)));
   $app.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>book(b.dataset.book));
+  wireFav();
+  $app.querySelectorAll("[data-pbook]").forEach(b=>b.onclick=()=>{ const t = (S.people||[])[+b.dataset.pbook]; if (t){ send("people", {salon:t.salon.name, staff:t.staff.name}); book(t); } });
   const uc = document.getElementById("upCourse");
   if (uc) uc.onclick = () => upgradeCourse(uc.dataset.c);
   const wd = document.getElementById("widen");
-  if (wd) wd.onclick = () => { Object.assign(S.cond, {zones:[], days:[], slots:[], date:""}); COND = S.cond; S.results = scoreAll(S.answers, S.theme).slice(0,3); send("widen", {code:S.code}); renderResult(); };
+  if (wd) wd.onclick = () => { Object.assign(S.cond, {zones:[], days:[], slots:[], date:""}); COND = S.cond; S.results = scoreAll(S.answers, S.theme).slice(0,3); send("widen", {code:S.code}); saveLast(); renderResult(); };
   const mq = document.getElementById("moreQ");
   if (mq) mq.onclick=()=>{ S.extra += 3; const nq = nextQuestion(S.answers,S.theme,S.n); if(!nq) return; S.current=nq; renderQ(); };
   document.getElementById("again").onclick=renderTheme;
@@ -2366,6 +2467,52 @@ function consultOf(st){
   const ord = w.filter(x => mine.includes(x)).concat(w.filter(x => !mine.includes(x))).slice(0, 2);
   return `<p class="consult"><b>初回に相談できること</b>${ord.map(esc).join("、")}</p>`;
 }
+/* 前回のおすすめと、今回のおすすめを比べる */
+function compareHTML(r){
+  const P = S.prev; if (!P || !P.results || !P.results.length) return "";
+  const nowIds = r.map(x=>x.salon.id), prevIds = P.results.map(x=>x.id);
+  const rows = P.results.map((p,i)=>{ const k = nowIds.indexOf(p.id);
+    const tag = k<0 ? `<em class="out">今回は3位までに入らず</em>` : k===i ? `<em>今回も${k+1}位</em>` : `<em class="${k<i?"up":""}">今回は${k+1}位</em>`;
+    return `<li><span>${i+1}位　${esc(p.name)}（${esc(p.staff)}さん）</span>${tag}</li>`; }).join("");
+  const nw = r.filter(x=>!prevIds.includes(x.salon.id));
+  return `<div class="cmp"><h4>前回（${mdOf(P.at)}）のおすすめと比べると</h4><ol>${rows}</ol>
+    ${nw.length?`<p style="margin-top:8px;font-size:.85rem">今回はじめて入ったお店：${nw.map(x=>`<b>${esc(x.salon.name)}</b><span class="newb">NEW</span>`).join("　")}</p>`:""}
+    <small>${S.reused?"答えは前回のまま。":""}新しく載ったお店や、空き状況・プロフィールが変わったぶん、順番が変わることがあります。</small></div>`;
+}
+/* お店の条件では合うお店がなかったときに、人柄で合う担当者を3人（選んだエリアの中だけ・1店舗1人まで） */
+function peopleOf(r){
+  const shown = new Set(r.map(x=>x.salon.id+"/"+x.staff.name));
+  const A = S.aff, N = S.need, zones = (COND && COND.zones) || [];
+  const out = [];
+  for (const s of salonsFor(S.theme)){
+    if (zones.length && !zones.includes(s.zone)) continue;
+    let best = null;
+    for (const st of s.staff){
+      if (shown.has(s.id+"/"+st.name)) continue;
+      const af = affinity(st, A), vf = valueFit(st, N), f = staffFit(st, S.answers, S.theme);
+      const sc = A ? af.score*.55 + vf.score*.25 + (f ?? .5)*.2 : vf.score*.6 + (f ?? .5)*.4;
+      if (!best || sc > best.sc) best = {salon:s, staff:st, sc, common:af.common, vf, menuIdx:-1, issues:[], score:0};
+    }
+    if (best) out.push(best);
+  }
+  return out.sort((a,b)=>b.sc-a.sc).slice(0,3);
+}
+function peopleHTML(r){
+  const ps = S.people = peopleOf(r); if (!ps.length) return "";
+  const role = ROLE();
+  return `<section class="people">
+    <h3>お店の条件はぴったりじゃなくても、人柄ならこの${ps.length}人</h3>
+    <p>${(COND&&COND.zones&&COND.zones.length)?"選んだエリアの中で、":""}君の答えと、話し方・大事にしていること・共通点が近い${role}だよ。一度話してみると、合うかどうかがすぐ分かるはず。</p>
+    <div class="pgrid">${ps.map((t,i)=>{ const st=t.staff, s=t.salon, face=faceOf(st,s);
+      const chips = [...new Set(staffReasons(st, S.answers).concat(t.common||[]))].slice(0,3);
+      return `<div class="pcard">
+        <div class="staff-h"><div class="avatar">${face?`<img src="${esc(face)}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>${esc(st.name)} さん</b><div class="shopn">${esc(s.name)}・${esc(s.area)}${st.years!=null?" ・ 経験"+esc(st.years)+"年":""}</div></div>${favBtn(s.id, st.name, s.name)}</div>
+        ${chips.length?`<div class="chips">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
+        ${consultOf(st)}
+        ${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>` : `<button class="btn book" type="button" data-pbook="${i}">${esc(st.name)}さんに空きを聞いてみる</button>`}
+      </div>`; }).join("")}</div>
+  </section>`;
+}
 function cardHTML(x,i){
   const reasons = reasonsFor(x, S.answers);
   const s = x.salon, st = x.staff, other = s.staff.find(z=>z.id!==st.id);
@@ -2389,7 +2536,7 @@ function cardHTML(x,i){
     </div>
     <div class="card-b">
       <div class="staff">
-        <div class="staff-h"><div class="avatar">${faceOf(st,s)?`<img src="${esc(faceOf(st,s))}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>担当：${esc(st.name)} さん</b><small>経験${st.years}年 ・ ${esc(st.spec)}</small></div></div>
+        <div class="staff-h"><div class="avatar">${faceOf(st,s)?`<img src="${esc(faceOf(st,s))}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>担当：${esc(st.name)} さん</b><small>経験${st.years}年 ・ ${esc(st.spec)}</small></div>${favBtn(s.id, st.name, s.name)}</div>
         ${consultOf(st)}
         ${rs.length?`<div class="why top3"><b>${esc(st.name)}さんをすすめる理由</b><ul>${rs.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}
         ${style ? `<a class="stylelink" href="${esc(style)}" target="_blank" rel="noopener" data-style="${esc(s.id)}">${esc(st.name)}さんのスタイル写真を見る（ホットペッパー）</a>`
@@ -2434,7 +2581,7 @@ function onMore(d){
 let bookTarget = null;
 function showView(id){ ["vCode","vForm","vDone"].forEach(v=>document.getElementById(v).hidden = v!==id); document.querySelector(".modal-c").scrollTop=0; }
 function book(salonId){
-  const r = S.results.find(x=>x.salon.id===salonId);
+  const r = typeof salonId === "object" ? salonId : S.results.find(x=>x.salon.id===salonId);
   bookTarget = r;
   send("book", {salon:r.salon.name, staff:r.staff.name, common:(r.common||[]).slice(0,8), asked:(S.need?S.need.asked:[]).slice(0,30), points:(S.need?S.need.points:[]).slice(0,30), course:courseLabel(S.course), reasons:[...new Set(staffReasons(r.staff, S.answers).concat(reasonsFor(r, S.answers)))].slice(0,8)});
   document.getElementById("mCode").textContent = S.code;
