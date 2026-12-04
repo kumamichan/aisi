@@ -675,6 +675,7 @@ const WZ_HINT = {
 };
 const WZ_HINT_TECH_HAIR = WZ_HINT.tech;
 const wzSaved = () => (D.wz && typeof D.wz === "object") ? D.wz : {};
+function wzPgOf(A){ A = A && typeof A === "object" ? A : {}; const o = {}; Object.keys(WZ_GROUPS).forEach(g => { const qs = WZ.filter(st => st.g === g); o[g] = [qs.filter(st => wzHas(A, st)).length, qs.length]; }); return o; }
 const wzHas = (A, st) => { const v = A[st.key]; return Array.isArray(v) || (v != null && v !== ""); };
 function staffMeter(){
   const A = wzSaved(), n = WZ.filter(st => wzHas(A, st)).length;
@@ -839,7 +840,8 @@ function collectStaff(){
     "ホットペッパー スタイルURL":$("hpbStyle").value.trim(), "得意な悩み":chipVal("worry").join("、"), "喜ばれること":chipVal("please").join("、"), "大事にしていること":chipVal("value").join("、"), "ホームケア提案":chipVal("homecare")[0]||"",
     hidden: [...document.querySelectorAll("[data-pub]")].filter(c=>!c.checked).map(c=>c.dataset.pub),
     detail: (()=>{ collectDetail(); const o = {}; detailKeys().forEach(k => { if ((DET[k]||[]).length) o[k] = DET[k]; }); return o; })(),
-    wz: D.wz && typeof D.wz === "object" ? D.wz : undefined
+    wz: D.wz && typeof D.wz === "object" ? D.wz : undefined,
+    wzPg: wzPgOf(D.wz)        /* 章ごとの進み具合（LINEの「プロフィール入力」のカードに出す） */
   };
 }
 
@@ -1229,6 +1231,13 @@ async function load(){
   if (MODE==="salon" && location.hash==="#invite") sStep = SALON_STEPS.length - 1;
   MODE==="salon" ? renderSalon() : renderStaff();
   $("bottom").hidden=false;
+  /* LINEの「プロフィール入力」→「続きから答える」（?go=next）：最初の3つが終わっていればAISIとの会話を、まだ答えていない最初の質問から開く */
+  if (MODE==="staff" && q.get("go")==="next") setTimeout(() => {
+    const qd = quickDone();
+    if (!qd.photo || !qd.spec || !qd.line || !qd.agree){ const el = document.querySelector(".quick"); if (el) el.scrollIntoView({behavior:"smooth"}); return; }
+    const A = wzSaved(), g = Object.keys(WZ_GROUPS).find(k => WZ.some(st => st.g === k && !wzHas(A, st)));
+    if (g) openWizard(g);
+  }, 400);
   if (MODE==="salon" && location.hash==="#invite" && D.invite) setTimeout(showQr, 400);
 }
 $("save").onclick=()=>doSave(false);
