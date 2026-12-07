@@ -411,6 +411,13 @@ function wire(){
     box.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); dirty();
   }));
   document.querySelectorAll("#app input,#app select,#app textarea").forEach(el=>el.addEventListener("input",dirty));
+  /* お店の公式LINE：「使っている」ならURLと特典の欄、それ以外はサポートの案内 */
+  if ($("oaStat")){
+    const oaRe = /^https:\/\/(lin\.ee\/[A-Za-z0-9]+|line\.me\/R\/ti\/p\/[%@A-Za-z0-9._~-]+|page\.line\.me\/[A-Za-z0-9._~-]+)\/?$/;
+    const oa = () => { const v = $("oaStat").value; $("oaBox").hidden = v !== "使っている"; $("oaHelp").hidden = !(v === "これから使う予定" || v === "使っていない");
+      const u = $("oaUrl").value.trim(), m = $("oaMsg"); m.hidden = !u || oaRe.test(u); m.textContent = "https://lin.ee/〜 の形のURLを入れてください（LINE公式アカウントの「友だち追加ガイド」にあります）。"; };
+    $("oaStat").addEventListener("change", () => { oa(); dirty(); }); $("oaUrl").addEventListener("input", oa); oa();
+  }
 }
 function dirty(){ const m=$("msg"); m.className="msg"; m.textContent="変更があります。保存してください。";
   if (MODE==="salon" && $("checks")) refreshSalon(); if (MODE==="staff" && $("q3s")) refreshStaff(); }
@@ -545,6 +552,13 @@ function renderSalon(){
     <details class="more"><summary>価格・予約ページ・タグ・連絡先</summary>
       <label class="f">価格の目安<small>例：カット¥5,500〜</small><input type="text" id="price" value="${esc(D["価格表示"])}"></label>
       <label class="f">予約ページのURL<small>ホットペッパーなど</small><input type="url" id="book" value="${esc(D["予約ページURL"])}"></label>
+      <label class="f">お店の公式LINEは使っていますか？<small>使っているお店は、ぴたリストで来店したお客さまに「お店のLINEを友だち追加」のボタンが出ます（チェックインのときと、来店後のアンケートのあと）。</small>
+        <select id="oaStat"><option value="">選んでください</option>${["使っている","これから使う予定","使っていない"].map(v=>`<option ${D["公式LINE（利用状況）"]===v?"selected":""}>${v}</option>`).join("")}</select></label>
+      <div id="oaBox">
+        <label class="f">公式LINEの友だち追加URL<small>LINE公式アカウントの管理画面 →「友だちを増やす」→「友だち追加ガイド」のURL（https://lin.ee/〜）</small><input type="url" id="oaUrl" placeholder="https://lin.ee/…" value="${esc(D["公式LINEの友だち追加URL"])}"><small id="oaMsg" class="warnline" hidden></small></label>
+        <label class="f">友だち追加の特典（任意）<small>例：次回トリートメント無料</small><input type="text" id="oaPerk" maxlength="60" value="${esc(D["公式LINEの友だち追加特典"])}"></label>
+      </div>
+      <p class="tip" id="oaHelp" hidden>公式LINEの立ち上げや使い方は、ぴたリスト運営がサポートします（サロンサポート）。お店用のLINEで「公式LINEの相談」と送ってください。</p>
       <label class="f">タグ<small>「、」で区切る。例：髪質改善、マンツーマン</small><input type="text" id="tags" value="${esc(D["タグ（、区切り）"])}"></label>
       <label class="f">予約の連絡を受け取るメール<small>LINEを登録していないときに使います</small><input type="email" id="mail" value="${esc(D["お店の通知メール"])}"></label>
       <p class="tip">LINE予約の特典：ぴたリストのLINEで予約したお客さまは、どのお店も共通で「${esc(D.perkCommon||"施術料金から500円引き")}」です（お会計のときにお店で値引き）。</p>
@@ -653,7 +667,7 @@ function collectSalon(){
     "エリア表示":$("area").value, "エリア区分":$("zone").value, "価格表示":$("price").value, "住所":$("addr").value.trim(),
     "スタイリスト数":$("sc0").value, "アシスタント数":$("sc1").value, "スパニスト数":$("sc2").value, "レセプション数":$("sc3").value,
     "受付開始（時）":$("open").value, "受付終了（時）":$("close").value, "定休曜日（例：火、水）":chipVal("closed"),
-    "予約ページURL":$("book").value, "特典（AISIコードで予約したとき）":$("perk").value, "お店の通知メール":$("mail").value, "タグ（、区切り）":$("tags").value,
+    "予約ページURL":$("book").value, "公式LINE（利用状況）":$("oaStat").value, "公式LINEの友だち追加URL":$("oaUrl").value.trim(), "公式LINEの友だち追加特典":$("oaPerk").value.trim(), "特典（AISIコードで予約したとき）":$("perk").value, "お店の通知メール":$("mail").value, "タグ（、区切り）":$("tags").value,
     "コンセプト":$("concept").value, "メインターゲット":chipVal("target"), "お店の雰囲気":chipVal("mood"),
     "アピール：立地":$("ap1").value, "アピール：オーナーの考え方":$("ap2").value, "アピール：スタッフ・雰囲気":$("ap3").value,
     f, menus:[0,1,2].map(i=>({name:$(`m${i}n`).value, price:$(`m${i}p`).value, desc:$(`m${i}d`).value, min:$(`m${i}t`).value, cats:chipVal("mc"+i).map(l=>MENU_CATS.find(c=>c[1]===l)[0])})),
@@ -675,6 +689,7 @@ const WZ_HINT = {
 };
 const WZ_HINT_TECH_HAIR = WZ_HINT.tech;
 const wzSaved = () => (D.wz && typeof D.wz === "object") ? D.wz : {};
+const IG_RE = /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]+\/?(\?\S*)?$/;
 function wzPgOf(A){ A = A && typeof A === "object" ? A : {}; const o = {}; Object.keys(WZ_GROUPS).forEach(g => { const qs = WZ.filter(st => st.g === g); o[g] = [qs.filter(st => wzHas(A, st)).length, qs.length]; }); return o; }
 const wzHas = (A, st) => { const v = A[st.key]; return Array.isArray(v) || (v != null && v !== ""); };
 function staffMeter(){
@@ -726,6 +741,9 @@ function renderStaff(){
     <div class="f"><b class="fl">得意な技術（いくつでも）</b>${chips("tech", OPT.tech, D["得意な技術"], true)}</div>
     <label class="f">自分のホットペッパー予約ページのURL（任意）<input type="url" id="hpb" value="${esc(D["ホットペッパー予約URL"])}"></label>
     <label class="f">ホットペッパーの「スタッフページ」のURL（スタイル写真）<small>診断結果に「〇〇さんのスタイル写真を見る」ボタンが出ます。サロンボードではなく、お客さまが見るページのURLです。<br>開き方：ホットペッパービューティーでお店のページ →「スタイリスト」→ 自分の名前 → 上のアドレスをコピー</small><input type="url" id="hpbStyle" placeholder="https://beauty.hotpepper.jp/slnH…/stylist/T…/" value="${esc(D["ホットペッパー スタイルURL"])}"><small id="hpbStyleMsg" class="warnline" hidden></small></label>
+    <label class="f">Instagram のアカウントのURL（任意）<small>ホットペッパーに載っていない方は、こちらを入れてください。例：https://www.instagram.com/〇〇/</small><input type="url" id="ig" placeholder="https://www.instagram.com/…/" value="${esc(D["Instagram URL"])}"><small id="igMsg" class="warnline" hidden></small></label>
+    <label class="f">お客さまに見せるリンク<small>診断結果の「スタイル写真を見る」ボタンの行き先です。ホットペッパーがある方は、そちらがおすすめです（空き状況もそのまま見てもらえます）。選んだほうのURLが空のときは、もう一方を出します。</small>
+      <select id="linkTo"><option value="ホットペッパー" ${D["お客さまに見せるリンク"]!=="Instagram"?"selected":""}>ホットペッパービューティー（おすすめ）</option><option value="Instagram" ${D["お客さまに見せるリンク"]==="Instagram"?"selected":""}>Instagram</option></select></label>
   </section>
   <section><h2>${esc(BZ.job)}としてのあなた</h2>
     <div class="f"><b class="fl">得意な悩み（いくつでも）</b>${chips("worry", OPT.worry, D["得意な悩み"], true)}</div>
@@ -768,6 +786,9 @@ function renderStaff(){
     m.hidden = !v || (/^https:\/\/beauty\.hotpepper\.jp\//.test(v) && !/salonboard/i.test(v));
     m.textContent = /salonboard/i.test(v) ? "サロンボードのURLは使えません。お客さまが見るホットペッパービューティーのページのURLを入れてください。" : "https://beauty.hotpepper.jp/ で始まるURLを入れてください。"; };
   $("hpbStyle").oninput = () => { hpbCheck(); dirty(); }; hpbCheck();
+  const igCheck = () => { const v = $("ig").value.trim(), m = $("igMsg"); m.hidden = !v || IG_RE.test(v); m.textContent = "https://www.instagram.com/アカウント名/ の形で入れてください。"; };
+  $("ig").oninput = () => { igCheck(); dirty(); }; igCheck();
+  $("linkTo").onchange = dirty;
   $("agree").onchange=dirty;
   document.querySelectorAll("[data-pub]").forEach(c=>c.onchange=dirty);
   refreshStaff();
@@ -835,9 +856,9 @@ function collectStaff(){
     agree: $("agree").checked, "歴（年）":$("years").value, "得意なこと":$("spec").value, "AISIのひとこと":$("line").value, "ホットペッパー予約URL":$("hpb").value,
     "得意な技術":chipVal("tech"), "会話（1〜5）":segVal("talk"), "提案（1〜5）":segVal("prop"),
     "性別":$("sex").value, "年代":$("age").value, "出身":$("home").value, "出身（くわしく）":$("homeD").value,
-    "推しのジャンル":$("oshiG").value, "推しの名前":$("oshi").value, "部活":$("club").value,
+    "推しのジャンル":$("oshiG").value, "推しの名前":($("oshi").value.trim() || ((DET["oshi:" + $("oshiG").value] || [])[0] || "")), "部活":$("club").value,
     "ペット":chipVal("pets"), "趣味":chipVal("hobby"), "休日の過ごし方":chipVal("holiday"), "好きな音楽":chipVal("music"),
-    "ホットペッパー スタイルURL":$("hpbStyle").value.trim(), "得意な悩み":chipVal("worry").join("、"), "喜ばれること":chipVal("please").join("、"), "大事にしていること":chipVal("value").join("、"), "ホームケア提案":chipVal("homecare")[0]||"",
+    "ホットペッパー スタイルURL":$("hpbStyle").value.trim(), "Instagram URL":$("ig").value.trim(), "お客さまに見せるリンク":$("linkTo").value, "得意な悩み":chipVal("worry").join("、"), "喜ばれること":chipVal("please").join("、"), "大事にしていること":chipVal("value").join("、"), "ホームケア提案":chipVal("homecare")[0]||"",
     hidden: [...document.querySelectorAll("[data-pub]")].filter(c=>!c.checked).map(c=>c.dataset.pub),
     detail: (()=>{ collectDetail(); const o = {}; detailKeys().forEach(k => { if ((DET[k]||[]).length) o[k] = DET[k]; }); return o; })(),
     wz: D.wz && typeof D.wz === "object" ? D.wz : undefined,
@@ -941,7 +962,7 @@ const WZ_HAIR = [
   {key:"holiday", g:"you", q:"休日は、どう過ごすことが多い？", type:"many", opts:()=>OPT.holiday, skip:true, say:a => "いい休日だね。"},
   {key:"music", g:"you", q:"よく聴く音楽は？", type:"many", opts:()=>OPT.music, skip:true, say:a => `${a[0]}好きのお客さん、きっといるよ。`},
   O1("b_self","you","まわりから、どんな人だと言われる？", ["話しやすい","落ち着いている","明るい・元気","職人気質","面倒見がいい"], v => `「${v}」人、ってことだね。`, {skip:true}),
-  {key:"hpbStyle", g:"you", q:"最後に、あなたのスタイル写真を見せたい。ホットペッパービューティーの、あなたのスタッフページのURLを貼って。", type:"url", skip:true,
+  {key:"hpbStyle", g:"you", q:"最後に、あなたのスタイル写真を見せたい。ホットペッパービューティーか Instagram、どちらで見せる？", type:"url", skip:true,
    say:v => "ありがとう。マッチしたお客さんが、あなたのスタイルを見てから予約できるようにするね。"}
 ];
 let WZ = WZ_HAIR, WZ_TOTAL = WZ.length;
@@ -972,11 +993,30 @@ function bizWZ(B){
     out.push(c);
     if (st.key === "worry") (B.deep || []).forEach(d => out.push(d));
   });
-  out.push({key:"hpbStyle", g:"you", q:"最後に、あなたの施術の写真を見せたい。ホットペッパービューティーの、あなたのスタッフページのURLを貼って。（なければ飛ばしてOK）", type:"url", skip:true,
+  out.push({key:"hpbStyle", g:"you", q:"最後に、あなたの施術の写真を見せたい。ホットペッパービューティーか Instagram、どちらで見せる？（なければ飛ばしてOK）", type:"url", skip:true,
     say:v => "ありがとう。マッチしたお客さんが、あなたの写真を見てから予約できるようにするね。"});
   return out;
 }
-let wzI = 0, wzA = {}, wzOnly = "";
+let wzI = 0, wzA = {}, wzOnly = "", wzDetQ = [];
+function wzNextStep(){ return wzDetQ.length ? wzAskDetail() : wzAsk(); }
+/* くわしく：グループ名・アーティスト名・作品名など（いくつでも＋自由入力）。答えはフォームの「もう少しくわしく」と同じ所（DET）に入る */
+function wzAskDetail(){
+  const k = wzDetQ.shift(), d = AFF_DETAIL.D[k]; if (!d) return wzNextStep();
+  const cur = DET[k] || [];
+  wzLog(d.q + (/^(oshi|music):/.test(k) ? "（グループ名や名前まで教えて）" : ""));
+  const box = $("wzAns");
+  box.innerHTML = `${d.opts.length ? `<div class="chips">${d.opts.map(o => `<button type="button" class="chip ${cur.includes(o) ? "on" : ""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>` : ""}
+    <input type="text" id="wzDet" maxlength="80" placeholder="${d.opts.length ? "ほかにあれば名前を入れてね（「、」で区切る）" : "名前を入れてね（「、」で区切る）"}" value="${esc(cur.filter(x => !d.opts.includes(x)).join("、"))}">
+    <div class="row"><button class="btn skip" type="button" id="wzDetSkip">飛ばす</button><button class="btn" type="button" id="wzDetGo">これで決定</button></div>`;
+  box.querySelectorAll(".chip").forEach(b => b.onclick = () => b.classList.toggle("on"));
+  $("wzDetSkip").onclick = () => { wzLog("飛ばす", true); box.innerHTML = ""; setTimeout(wzNextStep, 300); };
+  $("wzDetGo").onclick = () => {
+    const sel = [...box.querySelectorAll(".chip.on")].map(b => b.dataset.v), t = $("wzDet").value.split(/[、,，]+/).map(x => x.trim()).filter(Boolean);
+    const vals = sel.concat(t.filter(x => !sel.includes(x))).slice(0, 8);
+    if (vals.length){ DET[k] = vals; if (k.indexOf("oshi:") === 0 && $("oshi") && !$("oshi").value.trim()) $("oshi").value = vals[0]; }
+    wzLog(vals.length ? vals.join("、") : "なし", true); box.innerHTML = ""; renderDetail(); setTimeout(wzNextStep, 300);
+  };
+}
 const wzAnswered = () => WZ.filter(st => { const v = wzA[st.key]; return Array.isArray(v) ? true : v != null && v !== ""; }).length;
 function wzLog(html, me){ const log = $("wzLog"); const d = document.createElement("div");
   if (me){ d.className = "wz-me"; d.textContent = html; }
@@ -1046,13 +1086,25 @@ function wzAsk(){
   const box = $("wzAns");
   const skipBtn = `<button class="btn skip" type="button" id="wzSkip">${st.skip ? "答えずに次へ" : "あとで入れる"}</button>`;
   if (st.type === "url"){
-    box.innerHTML = `<small style="color:#c9ced8">開き方：ホットペッパービューティーでお店のページ →「スタイリスト」→ 自分の名前 → 上のアドレスをコピー（サロンボードではありません）</small>
-      <input type="url" id="wzUrl" placeholder="https://beauty.hotpepper.jp/slnH…/stylist/T…/" value="${esc(wzA.hpbStyle || $("hpbStyle").value)}">
+    /* ホットペッパー（おすすめ）か Instagram を選んでから、URLを入れる */
+    let mode = wzA.linkTo || ($("linkTo") && $("linkTo").value === "Instagram" ? "ig" : "hpb");
+    const draw = () => {
+      const isIg = mode === "ig", cur = isIg ? (wzA.igUrl || $("ig").value) : (wzA.hpbStyle && !/instagram/.test(wzA.hpbStyle) ? wzA.hpbStyle : $("hpbStyle").value);
+      box.innerHTML = `<div class="chips"><button type="button" class="chip ${!isIg?"on":""}" data-m="hpb">ホットペッパー（おすすめ）</button><button type="button" class="chip ${isIg?"on":""}" data-m="ig">Instagram</button></div>
+      <small style="color:#c9ced8">${isIg ? "開き方：Instagramで自分のプロフィールを開く →「…」→「プロフィールURLをコピー」" : "開き方：ホットペッパービューティーでお店のページ →「スタイリスト」→ 自分の名前 → 上のアドレスをコピー（サロンボードではありません）"}</small>
+      <input type="url" id="wzUrl" placeholder="${isIg ? "https://www.instagram.com/…/" : "https://beauty.hotpepper.jp/slnH…/stylist/T…/"}" value="${esc(cur || "")}">
       <small id="wzUrlMsg" class="warnline" hidden></small>
       <div class="row">${skipBtn}<button class="btn" type="button" id="wzGo">これで決定</button></div>`;
-    $("wzGo").onclick = () => { const v = $("wzUrl").value.trim(), m = $("wzUrlMsg");
-      if (!/^https:\/\/beauty\.hotpepper\.jp\//.test(v) || /salonboard/i.test(v)){ m.hidden = false; m.textContent = /salonboard/i.test(v) ? "サロンボードのURLは使えません。お客さまが見るページのURLを入れてね。" : "https://beauty.hotpepper.jp/ で始まるURLを入れてね。"; return; }
-      wzDone(st, v, "URLを入れました"); };
+      box.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+      $("wzSkip").onclick = () => { wzLog("あとで", true); box.innerHTML = ""; wzI++; setTimeout(wzAsk, 300); };
+      $("wzGo").onclick = () => { const v = $("wzUrl").value.trim(), m = $("wzUrlMsg");
+        if (isIg){ if (!IG_RE.test(v)){ m.hidden = false; m.textContent = "https://www.instagram.com/アカウント名/ の形で入れてね。"; return; }
+          wzA.igUrl = v; wzA.linkTo = "ig"; return wzDone(st, v, "Instagramを入れました"); }
+        if (!/^https:\/\/beauty\.hotpepper\.jp\//.test(v) || /salonboard/i.test(v)){ m.hidden = false; m.textContent = /salonboard/i.test(v) ? "サロンボードのURLは使えません。お客さまが見るページのURLを入れてね。" : "https://beauty.hotpepper.jp/ で始まるURLを入れてね。"; return; }
+        wzA.linkTo = "hpb"; wzDone(st, v, "URLを入れました"); };
+    };
+    draw();
+    return;
   } else {
     const opts = (typeof st.opts === "function" ? st.opts() : st.opts).map(o => Array.isArray(o) ? o : [o, o]);
     const cur = wzA[st.key];
@@ -1073,7 +1125,10 @@ function wzAsk(){
 function wzDone(st, v, label){
   wzA[st.key] = v; wzLog(label, true); $("wzAns").innerHTML = ""; wzProgress();
   const say = Array.isArray(v) && !v.length ? (st.jk ? jkSay([]) : "了解。") : st.say(st.jk ? (Array.isArray(v) ? v.map(k => (STAFF_JK[st.key].find(x=>x[0]===k)||[,k])[1]) : v) : v);
-  setTimeout(() => { wzLog(say); wzI++; setTimeout(wzAsk, 700); }, 350);
+  /* 推し・好きな音楽・趣味などを選んだら、「名前」までくわしく聞く（お客さま側と同じ質問。場所は聞かない） */
+  const DCAT = {oshiG:"oshi", music:"music", hobby:"hobby", pets:"pets", home:"home"};
+  if (DCAT[st.key] && window.AFF_DETAIL) [].concat(v || []).forEach(x => { const k = DCAT[st.key] + ":" + x; if (AFF_DETAIL.D[k] && !wzDetQ.includes(k)) wzDetQ.push(k); });
+  setTimeout(() => { wzLog(say); wzI++; setTimeout(wzNextStep, 700); }, 350);
 }
 /* 途中保存：答えをフォームに入れて保存し、どこまで答えたかも残す（silent＝テーマの切り替わりでの自動保存） */
 async function wzSave(silent){
@@ -1138,7 +1193,9 @@ function wzApply(bio, spec){
   if (A.pets) setChips("pets", A.pets);
   if (A.holiday) setChips("holiday", A.holiday);
   if (A.music) setChips("music", A.music);
-  if (A.hpbStyle){ $("hpbStyle").value = A.hpbStyle; }
+  if (A.hpbStyle){ if (IG_RE.test(A.hpbStyle)) $("ig").value = A.hpbStyle; else $("hpbStyle").value = A.hpbStyle; }
+  if (A.igUrl) $("ig").value = A.igUrl;
+  if (A.linkTo) $("linkTo").value = A.linkTo === "ig" ? "Instagram" : "ホットペッパー";
   if (bio) $("line").value = bio;
   if (spec && !$("spec").value.trim()) $("spec").value = spec;
   dirty();

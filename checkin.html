@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ぴたリスト｜来店チェックイン</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--night:#141a26;--night-2:#1e2738;--paper:#f3f1ec;--ink:#1b2130;--ink-soft:#5a6274;--accent:#d9b77a;--ok:#6fc49a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(170deg,var(--night-2),var(--night));color:var(--paper);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left))}
+.card{width:100%;max-width:420px;text-align:center}
+.brand{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:.85rem}
+.aisi{height:240px;margin:14px auto 0;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.box{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px 20px;margin-top:-18px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.mark{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}
+.mark.ok{background:var(--ok);color:#fff}.mark.ng{background:#e3a157;color:#fff}.mark.wait{border:4px solid #e8e3d8;border-top-color:var(--accent);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+h1{font-size:1.3rem;line-height:1.5}
+p{margin-top:8px;font-size:.95rem;line-height:1.7;color:var(--ink-soft)}
+.perk{margin-top:14px;background:#fbf4e4;border:1px solid #e6d3a7;border-radius:10px;padding:12px;color:#6b5320;font-weight:700}
+.perk small{display:block;font-weight:400;color:#8a7442;margin-top:4px}
+.detail{margin-top:12px;font-size:.9rem;color:var(--ink)}
+.oa{margin-top:16px;padding-top:14px;border-top:1px dashed #d8d2c4}.oaperk{margin-top:8px;color:#6b5320;font-weight:700}
+.btn{display:inline-block;margin-top:16px;background:#06c755;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">ぴたリスト ｜ 来店チェックイン</div>
+  <img class="aisi" src="img/aisi_thumb.webp" alt="">
+  <div class="box" id="box">
+    <div class="mark wait" aria-hidden="true"></div>
+    <h1>チェックインしています…</h1>
+    <p>そのまま少し待ってね。</p>
+  </div>
+</main>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+<script>
+/* 来店チェックイン：UNION CARD／QR の URL（https://liff.line.me/<LIFF ID>/?s=<店舗ID>）を開くと、LINEで本人を確かめて、その場でチェックインする */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyGZEEo6pLimN1SLQYxvyYozY0_DTm9qXwIkao2G_JE6EFxr1RzqCcrvnD_GDO0dEI4vA/exec";
+const box = document.getElementById("box");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function show(kind, title, body){ box.innerHTML = `<div class="mark ${kind}" aria-hidden="true">${kind === "ok" ? "✓" : "!"}</div><h1>${title}</h1>${body || ""}`; }
+async function main(){
+  let cfg = null;
+  try { cfg = await (await fetch(GAS_URL + "?action=liffcfg")).json(); } catch (e) {}
+  if (!cfg || !cfg.liffId) return show("ng", "いまは準備中です", "<p>お手数ですが、受付でぴたリストの予約だとお伝えください。</p>");
+  try { await liff.init({ liffId: cfg.liffId }); } catch (e) { return show("ng", "LINEを開けませんでした", "<p>LINEのアプリから、もう一度かざしてください。</p>"); }
+  if (!liff.isLoggedIn()){ liff.login({ redirectUri: location.href }); return; }
+  const s = new URLSearchParams(location.search).get("s") || "";
+  const idToken = liff.getIDToken();
+  let r = null;
+  try {
+    r = await (await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "checkin", s, idToken }) })).json();
+  } catch (e) {}
+  if (r && r.ok){
+    show("ok", r.already ? "チェックイン済みです" : "チェックインしました",
+      `<p>${r.name ? esc(r.name) + "さん、" : ""}いらっしゃいませ。</p>
+       <div class="detail">${esc(r.salon)}${r.staff && r.staff !== "おまかせ" ? "（担当：" + esc(r.staff) + "さん）" : ""}${r.when ? "<br>" + esc(r.when) : ""}</div>
+       ${r.perk ? `<div class="perk">🎁 ${esc(r.perk)}<small>この画面を受付で見せてね</small></div>` : `<p>この画面を受付で見せてね。</p>`}
+       ${r.lineUrl ? `<div class="oa"><p>${esc(r.salon)}の公式LINEで、次の予約やお知らせが届きます。</p>
+         <a class="btn" id="oaBtn" href="${esc(r.lineUrl)}">お店のLINEを友だち追加</a>${r.linePerk ? `<p class="oaperk">🎁 友だち追加で ${esc(r.linePerk)}</p>` : ""}</div>` : ""}`);
+    const ob = document.getElementById("oaBtn");
+    if (ob) ob.addEventListener("click", () => { try { fetch(GAS_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "linetap", s, idToken }) }); } catch (e) {} });
+    return;
+  }
+  const why = r && r.reason;
+  if (why === "nobook") return show("ng", "今日の予約が見つかりませんでした", `<p>${esc(r.salon || "このお店")}の、ぴたリストからの今日の予約が見つかりませんでした。予約したLINEのアカウントで開いているか、確かめてください。</p>`);
+  if (why === "login") return show("ng", "本人の確認ができませんでした", "<p>ぴたリストのLINEで予約したアカウントで、もう一度かざしてください。</p>");
+  if (why === "shop") return show("ng", "お店が見つかりませんでした", "<p>カードの読み取りに失敗したかもしれません。受付でお伝えください。</p>");
+  show("ng", "うまくいきませんでした", `<p>電波の良いところで、もう一度かざしてください。</p><button class="btn" type="button" onclick="location.reload()">もう一度</button>`);
+}
+main();
+</script>
+</body>
+</html>

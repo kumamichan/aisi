@@ -171,6 +171,10 @@ button,.chip,.choice{touch-action:manipulation}
 .card.sub .name{font-size:1.08rem}
 .card.sub .pct{font-size:1.5rem}
 .cards-note{color:var(--silver);text-align:center}
+.choices.illgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.choice.ill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;text-align:center;line-height:1.35}
+.choice.ill .illimg{display:block;background:#fbf8f2;border-radius:50%;width:70px;height:70px;padding:3px}
+.choice.ill .illimg svg{width:64px;height:64px}
 .cmp{background:rgba(243,241,236,.06);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto;color:var(--paper)}
 .cmp h4{font-size:.95rem;margin-bottom:8px;color:var(--accent)}
 .cmp ol{list-style:none;display:grid;gap:6px;font-size:.88rem}
@@ -898,11 +902,18 @@ const GOAL = 85;
 /* ===== 熱量で選ぶ質問コース =====
    min/max：お店の質問の数（最低・最大） fol：深掘りの数 talk：AISIが先に聞くこと（"all"＝全部／"tension"＝探し方別の1問）
    jk：じっくり質問の数 personal：個人的な質問の数。数を変えるときは、ここだけ直せばOK */
+/* 探し方（気持ち）ごとに、問題数と深さが決まる（12/7〜：最初の質問の「どんな気持ちで探してる？」で自動。コースは聞かない）
+   min/max＝本編、fol＝「もう少しだけ」、md＝今回やりたいことの深掘り、talk＝言いにくい本音など、jk＝じっくり質問、personal＝個人的な質問 */
 const COURSES = {
-  light: {label:"ちょっと見る", time:"3分", n:"約10問", min:6,  max:8,  fol:0, talk:["tension"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
-  normal:{label:"ちゃんと探す", time:"5分", n:"約25問", min:12, max:15, fol:3, talk:["tension","t_hc1","t_talk","t_fail","t_body"], jk:0, personal:4, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
-  deep:  {label:"本気で探す",   time:"10分", n:"約50問", min:16, max:20, fol:8, talk:"all", jk:12, personal:4, say:"いいね、本気だ。髪の歴史から毎日のことまで、じっくり聞かせて。"}
+  light: {label:"気軽に探す", time:"3分",  n:"約15問", min:5, max:6,  fol:0, md:3, talk:["tension","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
+  model: {label:"モデルで探す", time:"4分", n:"約20問", min:5, max:6,  fol:1, md:4, talk:["tension","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
+  normal:{label:"ちゃんと探す", time:"6分", n:"約25問", min:8, max:9,  fol:2, md:4, talk:["tension","t_leave","t_honest","t_talk","t_price","t_body"], jk:2, personal:3, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
+  deep:  {label:"本気で探す",   time:"10分", n:"約35問", min:8, max:10, fol:3, md:6, talk:["tension","t_leave","t_fail","t_honest","t_talk","t_price","t_point","t_photo","t_hc2","t_body"], jk:4, personal:5, say:"いいね、本気だ。髪のこれまでから、言いにくいことまで、じっくり聞かせて。"}
 };
+/* 探し方 → コース */
+const COURSE_BY_T = {lifelong:"deep", explore:"normal", model:"model", casual:"light"};
+/* 結果のあとの「続きを答える」の行き先 */
+const NEXT_COURSE = {light:"normal", model:"normal", normal:"deep"};
 const COURSE_ORDER = ["light","normal","deep"];
 /* 探し方ごとの「おすすめ」コース */
 const COURSE_REC = {lifelong:"deep", casual:"light", explore:"normal", model:"light"};
@@ -1366,7 +1377,7 @@ function introGo(kind, say){
     if (introIdx < introList().length - 1){ introIdx++; return renderIntro(say); }
     const d = draft;
     await dataReady;
-    start(introTheme, {tension: d.tension && d.tension!=="__none" ? d.tension : "", course: COURSES[d.course] ? d.course : "light", menus:MENU_CATS.map(c=>c[0]).filter(k=>d.menus.includes(k)), when:(d.when && d.when!=="__none") ? d.when : "week",
+    start(introTheme, {tension: d.tension && d.tension!=="__none" ? d.tension : "", course: COURSE_BY_T[d.tension] || "light", menus:MENU_CATS.map(c=>c[0]).filter(k=>d.menus.includes(k)), when:(d.when && d.when!=="__none") ? d.when : "week",
       age: d.age && d.age!=="__none" ? d.age : "", zones:[...d.zones], days:[...d.days].sort(), slots:[...d.slots], date:d.date});
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
 }
@@ -1394,7 +1405,7 @@ function start(theme, cond){
     S.preset = Object.keys(S.answers);
   }
   S.current = nextQuestion(S.answers, theme, 0);
-  renderQ();
+  if (!startMd()) renderQ();      /* 今回やりたいこと（メニューの深掘り）を先に聞く */
 }
 
 /* 5問ごとに「ここまでで分かったあなた」を一言で（自分のことを分かってもらえている感覚で、最後まで答えてもらう） */
@@ -1506,7 +1517,7 @@ function renderFavs(){
           ${staffAvHTML(st) || (availOf(s) ? `<div class="availb">${availOf(s)}</div>`:"")}
           <div class="acts">${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>`
             : CONFIG.LINE_ID ? `<a class="btn book" href="https://line.me/R/oaMessage/${CONFIG.LINE_ID}/?${encodeURIComponent(favLineMsg(s, st))}" data-favline="${esc(s.name)}">LINEで${esc(st.name)}さんの空きを聞く</a>` : ""}
-            ${hpbOk(st.hpbUrl) ? `<a class="btn linkbtn" href="${esc(hpbOk(st.hpbUrl))}" target="_blank" rel="noopener">ホットペッパーで空きを見る</a>` : ""}</div>
+            ${hpbOk(st.hpbUrl) ? `<a class="btn linkbtn" href="${esc(hpbOk(st.hpbUrl))}" target="_blank" rel="noopener">ホットペッパーで空きを見る</a>` : igOk(st.ig) ? `<a class="btn linkbtn" href="${esc(igOk(st.ig))}" target="_blank" rel="noopener">Instagramでスタイルを見る</a>` : ""}</div>
         </div>`; }).join("")}</div>
       <p class="note">お気に入りは、このスマホの中に保存しています。LINEで空きを聞くと、LINEのお気に入りにも入るので、機種変更しても「お気に入り」と送れば呼び出せます。</p>
       <div class="choices"><button class="choice" type="button" id="favBack">← 最初の画面に戻る</button></div>
@@ -1566,6 +1577,7 @@ function next(){
 }
 function back(){
   const h = S.history.pop();
+  if (!h && mdQ.length){ talkPhase = "md"; talkQ = mdQ; talkIdx = mdQ.length - 1; delete S.talk[talkQ[talkIdx].id]; S.say = ""; S.need = buildNeed(); return renderTalk(); }
   if (!h){ introTheme = bizTheme(S.theme) ? S.theme : "salon"; introIdx = introList().length - 1; return renderIntro(); }   // 最初の質問からは、はじめの質問（時間帯）へ
   S.answers = h.answers; S.n = h.n; if (h.meter != null) S.meter = h.meter;
   if (h.q) delete S.fol[h.q.id]; S.say = ""; S.need = buildNeed();
@@ -1703,7 +1715,11 @@ const AFF_Q = [
 const AFF_ALWAYS = {
   club: ["野球部","サッカー部","バスケ部","バレー部","テニス部","陸上部","水泳部","ダンス部","吹奏楽部","軽音部","美術部","茶道部","その他の運動部","その他の文化部"],
   pets: ["犬","猫","うさぎ","鳥","その他"],
-  home: ["札幌市","北海道（札幌以外）","東北","関東","中部","近畿","中国・四国","九州・沖縄","海外"]
+  home: ["札幌市","北海道（札幌以外）","東北","関東","中部","近畿","中国・四国","九州・沖縄","海外"],
+  /* 趣味・推し・音楽は、候補のスタッフにいなくても選べるように、よくあるものを必ず出す（「カフェ巡り→どのあたり？」「推し→だれ？」の深掘りにつながる） */
+  hobbies: ["カフェ巡り","推し活","旅行","サウナ・温泉","キャンプ・アウトドア","筋トレ・ジム","ランニング","ヨガ","ゲーム","アニメ・マンガ","映画・ドラマ","読書","料理","写真","ファッション・古着","ライブ・フェス","カラオケ","釣り","ゴルフ","スノーボード・スキー"],
+  oshiGenre: ["アイドル","アーティスト・バンド","スポーツ","アニメ・ゲーム","俳優","YouTuber・配信者","その他"],
+  music: ["J-POP","K-POP","ロック","アニソン","ヒップホップ","洋楽","アイドル","クラシック","ジャズ"]
 };
 const SPORTS_CLUB = /野球|サッカー|バスケ|バレー|テニス|陸上|水泳|ダンス|チア|剣道|柔道|運動/;
 function staffValues(st, key){
@@ -1720,10 +1736,12 @@ function affQuestions(top){
     const found = keys.sort((x,y)=>vals[y]-vals[x]);
     /* よくある選択肢は、候補のスタッフにいなくても必ず出す（それ以外は、候補のスタッフが登録している内容） */
     const always = AFF_ALWAYS[a.key] || [];
-    const opts = always.concat(found.filter(v=>!always.includes(v))).slice(0, always.length ? 16 : 10);
+    const opts = always.concat(found.filter(v=>!always.includes(v))).slice(0, always.length ? Math.max(16, always.length + 2) : 10);
     return Object.assign({}, a, {opts, spread: keys.length});
-  }).filter(a=>a.spread>=1).sort((x,y)=>y.spread-x.spread);
+  }).filter(a=>a.spread>=1 || AFF_FIRST[a.key]).sort((x,y)=>(AFF_FIRST[y.key]||0)-(AFF_FIRST[x.key]||0) || y.spread-x.spread);
 }
+/* 共通点が見つかりやすい「趣味」「推し」を先に聞く */
+const AFF_FIRST = {hobbies:2, oshiGenre:1};
 const normName = s => String(s||"").replace(/（例）|\s|　/g,"").toLowerCase();
 function affinity(st, A){
   if (!A) return {score:0, common:[]};
@@ -1926,6 +1944,12 @@ function affNext(){
   while (affQueue[affIdx+1] && affQueue[affIdx+1].parent === a.key) affQueue.splice(affIdx+1, 1);
   if (S.aff.detail) Object.keys(S.aff.detail).forEach(k => { if (k.indexOf((AFF_CAT[a.key]||"-") + ":") === 0 && !sel.includes(k.split(":")[1])) delete S.aff.detail[k]; });
   affQueue.splice(affIdx+1, 0, ...affDetailItems(a, sel));
+  /* 趣味で「推し活」を選んだのに、推しの質問がこのあとに無ければ、すぐあとで聞く（推し → だれ？ まで聞ける） */
+  if (a.key === "hobbies" && sel.includes("推し活") && !affQueue.some(x => x.key === "oshiGenre") && !(S.aff && S.aff.oshiGenre)){
+    const oq = AFF_Q.find(x => x.key === "oshiGenre");
+    const at = affIdx + 1 + affQueue.slice(affIdx + 1).filter(x => x.parent === a.key).length;
+    affQueue.splice(at, 0, Object.assign({}, oq, {q:"推し活してるんだね。推しのジャンルは？", opts:AFF_ALWAYS.oshiGenre.slice(), spread:1}));
+  }
   if (a.name){ const n = (document.getElementById("affName")||{}).value; if (n) S.aff.oshi = n.trim(); }
   affIdx++;
   affIdx < affQueue.length ? (personalMeter(), renderAff()) : personalDone();
@@ -2001,11 +2025,112 @@ const TALK = [
     O("仕上がりの満足感", "もう一歩、満足したいってことだね。", {you:"もう一歩上の仕上がりがほしい", please:["再現性（家でも同じに）"], value:["切る前に長さ・仕上がりを確認する"], ask:"いつもの店に足りないもの：仕上がりの満足感"}),
     O("話しやすさ", "居心地も、仕上がりと同じくらい大事だよね。", {you:"もっと話しやすいお店がいい", affBoost:1, value:["会話の量をお客様に合わせる"], ask:"いつもの店に足りないもの：話しやすさ"}),
     O("特にない（気分転換したい）", "たまには違う景色を見たい。それで十分だよ。", {ask:"いつもの店に足りないもの：特になし（気分転換）"})]},
-  {id:"t_model", tension:"model", lead:"モデルで行くなら、先に確認させて。", q:"モデルの条件で、いちばん近いのは？", opts:[
-    O("デザインはお任せでOK", "任せてもらえると、美容師も腕がなるよ。", {please:["似合わせの提案"], ask:"モデル：デザインはお任せでOK"}),
-    O("写真撮影・SNS掲載もOK", "撮影もOKなら、お店も喜ぶと思う。", {ask:"モデル：写真撮影・SNS掲載OK"}),
-    O("時間がかかってもOK", "時間に余裕があるのは、大きいね。", {ask:"モデル：時間がかかってもOK"}),
-    O("希望の長さや色は守りたい", "そこは大事にしよう。ちゃんと伝えるね。", {value:["切る前に長さ・仕上がりを確認する"], ask:"モデル：希望の長さ・色は守りたい"})]},
+  /* ===== 今回やりたいこと（メニューごとの深掘り。言葉はやさしく、必要なところはイラストつき。最初の質問のすぐあとに聞く） ===== */
+  {id:"m_len", md:"cut", pri:9, q:"今の長さから、どこまで切ってもいい？", opts:[
+    O("毛先を整えるくらい", "長さはキープだね。毛先だけきれいにしよう。", {ill:"len_long", set:{q_long:1, q_short:0, d_cut_short:0}, ask:"カット：長さは毛先を整えるくらい"}),
+    O("肩につくくらい", "肩くらいね。扱いやすい長さだ。", {ill:"len_shoulder", set:{q_long:0}, ask:"カット：肩につくくらいの長さ"}),
+    O("あごくらい（ボブ）", "ボブだね。似合わせが大事な長さだから、得意な人を探すよ。", {ill:"len_chin", set:{q_short:1, d_cut_short:1, q_long:0}, ask:"カット：あごくらい（ボブ）"}),
+    O("耳が出るくらい（ショート）", "ショート、いいね。骨格に合わせて切れる人がいい。", {ill:"len_ear", set:{q_short:1, d_cut_short:1, q_long:0}, ask:"カット：耳が出るくらい（ショート）"}),
+    O("おまかせしたい", "似合う長さを、プロに決めてもらおう。", {please:["似合わせの提案"], set:{q_propose:1}, ask:"カット：長さはおまかせ"})]},
+  {id:"m_face", md:"cut", pri:8, q:"顔のまわりの髪は、どうしたい？", opts:[
+    O("少し短くして、段をつけたい", "顔まわりに動きが出て、小顔に見える切り方だね（「レイヤー」っていうよ）。", {ill:"face_layer", set:{d_cut_layer:1}, ask:"カット：顔まわりに段をつけたい（レイヤー）"}),
+    O("まっすぐ、そろえたい", "すっきり、まとまりのある感じだね。", {ill:"face_straight", set:{d_cut_layer:0}, ask:"カット：顔まわりはまっすぐそろえたい"}),
+    O("おまかせしたい", "顔の形に合わせて、提案してもらおう。", {ill:"face_any", please:["似合わせの提案"], ask:"カット：顔まわりはおまかせ"})]},
+  {id:"m_bang", md:"cut", pri:7, q:"前髪は、どうしたい？", opts:[
+    O("作りたい・切りたい", "前髪で印象はかなり変わるよね。", {ill:"bang_make", set:{q_bangs:1}, ask:"カット：前髪を作りたい"}),
+    O("横に流したい", "大人っぽく見える前髪だね。", {ill:"bang_side", set:{q_bangs:1}, ask:"カット：前髪は横に流したい"}),
+    O("伸ばしている・なしにしたい", "伸ばし中なんだね。切らないように伝えておく。", {ill:"bang_none", ask:"カット：前髪は伸ばしている"}),
+    O("今のままでいい", "了解。", {})]},
+  {id:"m_vol", md:"cut", pri:6, q:"髪の量は、どうしたい？", opts:[
+    O("軽くしたい", "すっきり軽く、だね。", {ill:"vol_light", set:{q_volume:1}, ask:"カット：量を軽くしたい"}),
+    O("今のままでいい", "了解。", {ill:"vol_keep"}),
+    O("ふんわりさせたい", "ぺたんとしないように、だね。", {ill:"vol_up", set:{q_thin:1}, ask:"カット：ふんわりボリュームがほしい"})]},
+  {id:"m_tie", md:"cut", pri:3, q:"結んだり、まとめたりできる長さは残したい？", opts:[
+    O("残したい", "仕事や家事で結ぶこと、あるよね。ちゃんと伝える。", {value:["切る前に長さ・仕上がりを確認する"], ask:"カット：結べる長さは残したい"}),
+    O("こだわらない", "了解。", {})]},
+  {id:"m_bright", md:"color", pri:9, q:"髪の明るさは、どうしたい？", opts:[
+    O("今より明るくしたい", "明るく、だね。", {ill:"col_bright", set:{q_color:1}, ask:"カラー：今より明るくしたい"}),
+    O("同じくらい", "今の明るさで、色をきれいにする感じだね。", {ill:"col_same", set:{q_color:1}, ask:"カラー：明るさは今と同じくらい"}),
+    O("暗く・落ち着かせたい", "落ち着いた感じにしたいんだね。", {ill:"col_dark", set:{q_color:1}, ask:"カラー：暗く落ち着かせたい"})]},
+  {id:"m_tone", md:"color", pri:8, q:"色で気になること・したいことは？", opts:[
+    O("赤みや黄色みを消したい", "日本人の髪は、どうしても赤みが出やすいんだ。消すのが得意な人を探す。", {set:{d_col_clear:1}, ask:"カラー：赤み・黄色みを消したい"}),
+    O("透明感がほしい", "透明感、人気だよね。", {set:{d_col_clear:1}, please:["色の美しさ・透明感"], ask:"カラー：透明感がほしい"}),
+    O("内側やすじで、色を入れたい", "デザインカラーだね（インナーカラー・ハイライトっていうよ）。", {set:{q_design:1, d_col_inner:1}, ask:"カラー：内側やすじで色を入れたい（デザインカラー）"}),
+    O("特にない・おまかせ", "似合う色を提案してもらおう。", {please:["似合わせの提案"], ask:"カラー：色はおまかせ"})]},
+  {id:"m_gray", md:"color", pri:7, q:"白髪のことは？", opts:[
+    O("しっかり染めたい", "了解。しっかり隠そう。", {set:{q_gray:1}, ask:"カラー：白髪はしっかり染めたい"}),
+    O("目立たなくなればいい", "なじませる染め方（白髪ぼかし）が合うかも。", {set:{q_gray:1, d_col_gray:1}, ask:"カラー：白髪は目立たなくなればいい"}),
+    O("気にしていない・まだない", "了解。", {})]},
+  {id:"m_rule", md:"color", pri:4, q:"仕事や学校で、髪色の決まりはある？", opts:[
+    O("ある（明るすぎはNG）", "大事なこと。決まりの中で、きれいに見せてくれる人を選ぶ。", {value:["髪の状態を正直に伝える"], ask:"カラー：職場・学校に髪色の決まりがある"}),
+    O("ない", "自由に楽しめるね。", {})]},
+  {id:"m_perm", md:"perm", pri:9, q:"パーマは、どんな感じにしたい？", opts:[
+    O("ゆるく、乾かすだけでまとまる", "朝がラクになるパーマだね。", {set:{d_perm_soft:1}, ask:"パーマ：ゆるく、乾かすだけでまとまる"}),
+    O("しっかりカールをつけたい", "しっかりカール、いいね。", {set:{d_perm_curl:1}, ask:"パーマ：しっかりカール"}),
+    O("根元をふんわりさせたい", "ぺたんとしやすい人に人気だよ。", {set:{d_perm_vol:1}, ask:"パーマ：根元をふんわり"}),
+    O("おまかせしたい", "髪質を見て、合う形を提案してもらおう。", {please:["似合わせの提案"], ask:"パーマ：おまかせ"})]},
+  {id:"m_style", md:"perm", pri:6, q:"朝のスタイリングは、どのくらいできる？", opts:[
+    O("乾かすだけがいい", "手間をかけずに、だね。", {set:{q_easy:1}, ask:"スタイリング：乾かすだけがいい"}),
+    O("少しなら、つけるものを使える", "了解。", {ask:"スタイリング：少しならできる"}),
+    O("しっかりセットできる", "セットが楽しい人だね。", {ask:"スタイリング：しっかりできる"})]},
+  {id:"m_kuse", md:"straight", pri:9, q:"くせで、いちばん気になるところは？", opts:[
+    O("前髪", "前髪だけでも、かなりラクになるよ。", {set:{d_str_front:1, q_kusege:1}, ask:"縮毛矯正：前髪のくせ"}),
+    O("顔まわり", "顔まわりがはねると、気になるよね。", {set:{q_kusege:1}, ask:"縮毛矯正：顔まわりのくせ"}),
+    O("全体", "全体だと、毎日大変だったよね。", {set:{q_kusege:1}, ask:"縮毛矯正：全体のくせ"})]},
+  {id:"m_feel", md:"straight", pri:7, q:"仕上がりは、どっちが好き？", opts:[
+    O("まっすぐ、サラサラ", "ストンとまっすぐ、だね。", {ask:"縮毛矯正：まっすぐな仕上がり"}),
+    O("自然に、毛先は少し丸く", "いかにもかけました、にならない感じだね。", {set:{d_str_natural:1}, ask:"縮毛矯正：自然な仕上がり（毛先は丸く）"})]},
+  {id:"m_tr", md:"treat", pri:8, q:"いちばん何とかしたいのは？", opts:[
+    O("パサつき・ゴワつき", "手ざわりを良くしたいんだね。", {set:{q_damage:1, d_tr_shine:1}, ask:"トリートメント：パサつき・ゴワつき"}),
+    O("広がり・うねり", "まとまる髪にしたいね。", {set:{d_tr_frizz:1}, ask:"トリートメント：広がり・うねり"}),
+    O("ツヤがない", "ツヤがあると、それだけで若々しく見えるよ。", {set:{d_tr_shine:1}, ask:"トリートメント：ツヤがほしい"}),
+    O("切れ毛・枝毛", "ダメージの補修が得意な人を探す。", {set:{q_damage:1}, ask:"トリートメント：切れ毛・枝毛"})]},
+  {id:"m_spa", md:"spa", pri:8, q:"ヘッドスパで、いちばん期待することは？", opts:[
+    O("とにかく癒やされたい", "眠っちゃうくらいの、だね。", {set:{d_spa_relax:1}, ask:"ヘッドスパ：癒やされたい"}),
+    O("頭皮をきれいにしたい", "頭皮の状態を見てくれる人がいいね。", {set:{d_spa_scalp:1}, ask:"ヘッドスパ：頭皮ケア"}),
+    O("目や首・肩の疲れ", "疲れにも効くスパがあるよ。", {set:{d_spa_eye:1}, ask:"ヘッドスパ：目・首・肩の疲れ"})]},
+
+  /* ===== 美容師には言いにくい本音（予約が決まったら、お店にそっと伝える） ===== */
+  {id:"t_leave", pri:9, lead:"ここからは、美容師さんには直接言いにくいこと。俺が先に聞いて、予約が決まったらお店にそっと伝えておくね。", q:"前の美容室に行かなくなった理由に、いちばん近いのは？", opts:[
+    O("仕上がりがイメージと違った", "それは大事なところだね。仕上がりのすり合わせを丁寧にする人を選ぶ。", {you:"前の美容室で、仕上がりがイメージと違った", value:["切る前に長さ・仕上がりを確認する","写真でイメージを共有する"], worry:["前の美容室での失敗"], ask:"前の美容室をやめた理由：仕上がりがイメージと違った"}),
+    O("会話が合わなかった", "相性って、技術と同じくらい大事。", {you:"前の美容室で、会話が合わなかった", affBoost:1, value:["会話の量をお客様に合わせる"], ask:"前の美容室をやめた理由：会話が合わなかった"}),
+    O("料金が上がった・高かった", "お金のことは言いにくいよね。料金が分かりやすいお店にする。", {you:"料金が分かりやすいお店がいい", value:["追加料金は事前に説明する"], ask:"前の美容室をやめた理由：料金"}),
+    O("担当が辞めた・変わった", "それはつらかったね。長く通える人を探そう。", {ask:"前の美容室をやめた理由：担当が辞めた・変わった"}),
+    O("予約が取りにくい・遠い", "通いやすさ、大事だよね。", {ask:"前の美容室をやめた理由：予約・距離"}),
+    O("なんとなく・初めて探す", "了解。", {})]},
+  {id:"t_honest", pri:7, q:"似合わないかもと思ったら、美容師さんに正直に言ってほしい？", opts:[
+    O("正直に言ってほしい", "ちゃんと言ってくれる人がいいんだね。", {you:"似合わないときは正直に言ってほしい", value:["髪の状態を正直に伝える"], please:["似合わせの提案"], ask:"提案の受け方：似合わないときは正直に言ってほしい"}),
+    O("できれば希望どおりにしてほしい", "了解。希望をちゃんと聞いてくれる人を選ぶ。", {you:"できるだけ希望どおりにしてほしい", value:["切る前に長さ・仕上がりを確認する"], ask:"提案の受け方：できるだけ希望どおりに"})]},
+  {id:"t_point", pri:5, q:"髪の量やくせのことを言われるのは、気になる？", opts:[
+    O("ちょっと気になる", "言い方って大事だよね。やさしく伝えてくれる人だと伝えておく。", {ask:"髪の指摘：気になるので、やさしく伝えてほしい"}),
+    O("気にならない。どんどん教えて", "前向きだね。しっかり見てもらおう。", {value:["髪の状態を正直に伝える"], ask:"髪の指摘：どんどん教えてほしい"})]},
+  {id:"t_photo", pri:4, q:"なりたい髪型の写真を見せるのって、恥ずかしい？", opts:[
+    O("ちょっと恥ずかしい", "みんな見せてるから、大丈夫。こちらから聞いてもらうように伝えるね。", {value:["写真でイメージを共有する"], ask:"写真：見せるのは少し恥ずかしい（聞いてもらえると助かる）"}),
+    O("平気。見せたい", "写真があると、イメージのズレが減るよ。", {value:["写真でイメージを共有する"], ask:"写真：見せたい"}),
+    O("写真は特にない", "了解。言葉でしっかり聞いてくれる人を選ぶ。", {})]},
+
+  /* ===== モデルの人だけ ===== */
+  {id:"t_model", tension:"model", lead:"モデルで行くなら、先に確認させて。", q:"どんなモデルを探してる？", opts:[
+    O("カットのモデル", "カットモデルだね。", {ask:"モデル：カット"}),
+    O("カラーのモデル", "カラーモデルだね。", {ask:"モデル：カラー"}),
+    O("カットとカラー、両方", "両方だね。", {ask:"モデル：カットとカラー"}),
+    O("なんでも・おまかせ", "幅広くOKなら、見つかりやすいよ。", {please:["似合わせの提案"], ask:"モデル：内容はおまかせ"})]},
+  {id:"t_m_trust", tension:"model", q:"仕上がりは、どこまで任せられる？", opts:[
+    O("全部おまかせでOK", "任せてもらえると、美容師も腕がなるよ。", {please:["似合わせの提案"], ask:"モデル：デザインはおまかせでOK"}),
+    O("長さと色だけは守りたい", "そこは大事にしよう。ちゃんと伝えるね。", {value:["切る前に長さ・仕上がりを確認する"], ask:"モデル：長さと色は守りたい"}),
+    O("細かく相談しながら決めたい", "相談しながら、だね。", {value:["写真でイメージを共有する"], ask:"モデル：相談しながら決めたい"})]},
+  {id:"t_m_practice", tension:"model", q:"デビュー前・練習中の美容師さんでも大丈夫？", opts:[
+    O("大丈夫。応援したい", "ありがとう。これから伸びる美容師さんの力になるよ。", {ask:"モデル：デビュー前・練習中でもOK"}),
+    O("先輩が確認してくれるなら大丈夫", "了解。確認してもらえるお店にする。", {ask:"モデル：先輩の確認があれば練習中でもOK"}),
+    O("できればデビューしている人がいい", "了解。", {ask:"モデル：できればデビュー済みの人"})]},
+  {id:"t_m_photo", tension:"model", q:"仕上がりの写真撮影や、SNSへの掲載は？", opts:[
+    O("どちらもOK", "撮影もOKなら、お店も喜ぶと思う。", {ask:"モデル：撮影・SNS掲載OK"}),
+    O("顔が出なければOK", "了解。顔は出さないように伝えるね。", {ask:"モデル：顔が出なければ撮影OK"}),
+    O("撮影はNG", "了解。ちゃんと伝える。", {ask:"モデル：撮影はNG"})]},
+  {id:"t_m_time", tension:"model", q:"施術の時間は、どのくらいまで大丈夫？", opts:[
+    O("長くてもOK", "時間に余裕があるのは、大きいね。", {ask:"モデル：時間が長くてもOK"}),
+    O("2〜3時間くらいまで", "了解。", {ask:"モデル：2〜3時間まで"}),
+    O("できるだけ短め", "了解。手早くできるお店にする。", {please:["時短"], ask:"モデル：できるだけ短め"})]},
   {id:"t_hc1", lead:"ここからは、家での髪のこと。", q:"家でのケア、自分の髪に合ってる自信ある？", opts:[
     O("自信ある", "いいね。今のケアを活かしてくれる人を選ぶよ。", {ask:"ホームケア：今のケアに自信あり"}),
     O("あまりない", "なんとなく選んでる人、すごく多いんだ。", {you:"家でのケアが自分に合っているか自信がない", value:["家でのケア方法を教える"], ask:"ホームケア：合っているか自信がない"}),
@@ -2130,11 +2255,11 @@ function jkQueue(){
   const n = C().jk; if (!n) return [];
   const m = (S.cond && S.cond.menus) || [];
   return JK.map((q,i)=>({q, i, p: q.pri + (q.boost ? q.boost(m) : 0)})).sort((a,b)=>b.p-a.p || a.i-b.i).slice(0, n)
-    .sort((a,b)=>a.i-b.i).map(x=>x.q).filter(q => !(q.id in S.jk));
+    .sort((a,b)=>a.i-b.i).map(x=>x.q).filter(q => !(q.id in S.jk) && !(q.id === "j05" && "t_leave" in (S.talk||{})));
 }
 /* お店に届ける要点：答えの「カテゴリ」と、前向きな言い方 */
 const ASK_CAT = {"ダメージの原因":"hair","くせ":"hair","イメチェンのきっかけ":"hair","白髪":"hair","ボリューム":"hair","広がり":"hair","ショート":"hair","提案":"hair",
-  "長く通うなら":"visit","気軽に行くなら":"visit","いつもの店に足りないもの":"visit","モデル":"visit","ホームケア":"home","ケア用品":"home","会話":"talk","前回の失敗":"fail","料金":"flow","担当":"flow","体":"body"};
+  "長く通うなら":"visit","気軽に行くなら":"visit","いつもの店に足りないもの":"visit","モデル":"visit","カット":"hair","カラー":"hair","パーマ":"hair","スタイリング":"hair","縮毛矯正":"hair","トリートメント":"hair","ヘッドスパ":"hair","前の美容室をやめた理由":"fail","提案の受け方":"talk","髪の指摘":"talk","写真":"talk","ホームケア":"home","ケア用品":"home","会話":"talk","前回の失敗":"fail","料金":"flow","担当":"flow","体":"body"};
 const ASK_TELL = {
   "ダメージの原因：カラー・ブリーチの繰り返し":"好きな色を続けながら、髪をいたわりたい", "ダメージの原因：毎日のアイロン・コテ":"毎日のスタイリングを続けながら、髪を守りたい",
   "ダメージの原因：縮毛矯正・パーマ":"前の施術のダメージから、髪を整えていきたい", "ダメージの原因：本人も分からない（髪の状態を診てほしい）":"髪の状態を一緒に確認してほしい",
@@ -2168,7 +2293,64 @@ const TALK_LEAD_ID = "t_talk";
 function talkQueue(){
   const ten = S.cond && S.cond.tension, allow = C().talk;
   const inCourse = t => allow === "all" || (t.tension ? allow.includes("tension") : allow.includes(t.id));
-  return TALK.filter(t => (!t.tension || t.tension === ten) && inCourse(t) && !(t.id in S.talk) && !(t.skip && t.skip()));
+  return TALK.filter(t => !t.md && (!t.tension || t.tension === ten) && inCourse(t) && !(t.id in S.talk) && !(t.skip && t.skip()));
+}
+/* 今回やりたいことの深掘り：選んだメニューの質問を、大事な順に C().md 問まで（メニューの順に並べる） */
+/* ===== 質問のイラスト（長さ・顔まわり・前髪・量・明るさ）。やさしい線画のSVG ===== */
+function ILL(k){
+  const L = "#2b2320", SK = "#f2dcc7";
+  const col = {col_bright:"#c9a064", col_same:"#7a5a40", col_dark:"#1e1814"}[k] || "#4a3a30";
+  const P = d => `<path d="${d}" fill="${col}"/>`;
+  const body = `<path d="M33 52 v5 q-14 3 -19 14 h52 q-5 -11 -19 -14 v-5" fill="#e8e3d8" stroke="${L}" stroke-width="1.2"/>`;
+  const face = `<ellipse cx="40" cy="37" rx="12.5" ry="15.5" fill="${SK}" stroke="${L}" stroke-width="1.1"/><circle cx="35.5" cy="39" r="1.2" fill="${L}"/><circle cx="44.5" cy="39" r="1.2" fill="${L}"/><path d="M37 45.5 q3 2.2 6 0" stroke="${L}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  /* 後ろの髪（顔の後ろ）。y＝毛先の高さ、w＝広がり */
+  const back = (y, w) => P(`M${40-w} 30 Q${40-w-3} ${(30+y)/2} ${40-w+2} ${y} L${40+w-2} ${y} Q${40+w+3} ${(30+y)/2} ${40+w} 30 Q40 9 ${40-w} 30z`);
+  const cap = P("M26.5 33 Q25 15 40 15 Q55 15 53.5 33 Q50 22 40 21.5 Q30 22 26.5 33z");
+  const bang = {
+    make: P("M27 30 Q28 19 40 19 Q52 19 53 30 L53 31.5 Q40 29.5 27 31.5z"),
+    side: P("M27 31 Q27 18 40 18 Q53 18 53 28 Q44 21 36 30 Q32 33 27 31z"),
+    none: P("M27 33 Q27 18 39.3 17.5 Q33 22 31 33z") + P("M53 33 Q53 18 40.7 17.5 Q47 22 49 33z")
+  };
+  const layer = P("M27 30 q-4 9 -3 17 l4 -2 q-2 7 0 13 l4 -3 q-1 -12 1 -21z") + P("M53 30 q4 9 3 17 l-4 -2 q2 7 0 13 l-4 -3 q1 -12 -1 -21z");
+  const ear = P("M26.5 33 q-1.5 6 1.5 10 l2 -1 q-1 -5 0 -9z") + P("M53.5 33 q1.5 6 -1.5 10 l-2 -1 q1 -5 0 -9z");
+  const D = {
+    len_ear:      ["", ear + cap + bang.side],
+    len_chin:     [back(52, 16), cap + bang.make],
+    len_shoulder: [back(62, 17), cap + bang.side],
+    len_long:     [back(77, 17), cap + bang.none],
+    face_layer:   [back(64, 17), cap + bang.none + layer],
+    face_straight:[back(62, 17), cap + bang.make],
+    face_any:     [back(60, 17), cap + bang.side + `<text x="60" y="20" font-size="15" fill="#b88a3c" font-weight="700">?</text>`],
+    bang_make:    [back(58, 17), cap + bang.make],
+    bang_side:    [back(58, 17), cap + bang.side],
+    bang_none:    [back(58, 17), cap + bang.none],
+    vol_light:    [back(60, 14.5), cap + bang.side],
+    vol_keep:     [back(60, 17), cap + bang.side],
+    vol_up:       [back(58, 22), P("M22 34 Q20 10 40 11 Q60 10 58 34 Q52 20 40 20 Q28 20 22 34z") + bang.side],
+    col_bright:   [back(60, 17), cap + bang.side],
+    col_same:     [back(60, 17), cap + bang.side],
+    col_dark:     [back(60, 17), cap + bang.side]
+  }[k] || ["", ""];
+  return `<svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">${body}${D[0]}${face}${D[1]}</svg>`;
+}
+
+const MD_ORDER = ["cut","color","perm","straight","treat","spa"];
+function mdQueue(){
+  if (bizTheme(S.theme)) return [];
+  const menus = (S.cond && S.cond.menus) || [], n = C().md || 0; if (!menus.length || !n) return [];
+  const per = Math.max(1, Math.ceil(n / menus.length));
+  const pick = []; menus.forEach(m => TALK.filter(t => t.md === m).sort((a,b) => b.pri - a.pri).slice(0, per).forEach(t => pick.push(t)));
+  return pick.sort((a,b) => b.pri - a.pri).slice(0, n).sort((a,b) => MD_ORDER.indexOf(a.md) - MD_ORDER.indexOf(b.md) || b.pri - a.pri).filter(t => !(t.id in S.talk));
+}
+let talkPhase = "talk", mdQ = [];
+function startMd(){
+  mdQ = mdQueue(); if (!mdQ.length) return false;
+  talkPhase = "md"; talkQ = mdQ; talkIdx = 0; renderTalk(); return true;
+}
+function endMd(){
+  talkPhase = "talk"; talkQ = [];
+  S.current = nextQuestion(S.answers, S.theme, S.n); if (!S.current) return startPersonal();
+  renderQ();
 }
 /* 答えから「お客様が求めていること」を組み立てる */
 function buildNeed(){
@@ -2280,7 +2462,7 @@ function renderFollow(qid){
 /* AISIが先に聞いておくこと */
 let talkQ = [], talkIdx = 0;
 function startTalk(){
-  S.talkDone = true;
+  S.talkDone = true; talkPhase = "talk";
   talkQ = talkQueue(); talkIdx = 0;
   if (!talkQ.length) return startPersonal();
   renderTalk();
@@ -2297,12 +2479,12 @@ function renderTalk(){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">AISIが先に聞いておくね ${talkIdx+1} / ${talkQ.length}</p>
+        <p class="qno">${talkPhase === "md" ? "今回やりたいこと" : "AISIが先に聞いておくね"} ${talkIdx+1} / ${talkQ.length}</p>
         ${say?`<p class="aside">${esc(say)}</p>`:""}
         ${lead?`<p class="aside">${esc(lead)}</p>`:""}
         <p class="voice">${esc(t.q)}</p>
       </div>
-      <div class="choices">${t.opts.map((o,i)=>`<button class="choice" type="button" data-t="${i}">${esc(o.label)}</button>`).join("")}</div>
+      <div class="choices ${t.opts.some(o=>o.need.ill)?"illgrid":""}">${t.opts.map((o,i)=>`<button class="choice ${o.need.ill?"ill":""}" type="button" data-t="${i}">${o.need.ill?`<span class="illimg">${ILL(o.need.ill)}</span>`:""}<span>${esc(o.label)}</span></button>`).join("")}</div>
       ${OK_ROW}
       <button class="back" type="button" id="backBtn">← 前の質問に戻る</button>
       ${talkIdx===0?`<p class="note">答えた内容は、合う担当者を選ぶためと、予約が決まったあとにお店へ伝えるためだけに使います。</p>`:""}
@@ -2312,13 +2494,16 @@ function renderTalk(){
   pickConfirm("[data-t]", ti => {
     document.getElementById("backBtn").disabled = true;
     const o = t.opts[ti];
-    S.talk[t.id] = ti; S.say = o.say; S.need = buildNeed();
+    S.talk[t.id] = ti; S.say = o.say;
+    if (o.need.set) Object.entries(o.need.set).forEach(([k, v]) => { if (QUESTIONS.some(q => q.id === k)) S.answers[k] = v;   /* 本編で同じことを聞かない（問題数は減らさない） */ });
+    S.need = buildNeed();
     const top = scoreAll(S.answers, S.theme)[0].score;   /* 価値が重なるほど、マッチ率が少しずつ上がる */
     S.meter = Math.max(S.meter, Math.min(PHASE1_GOAL + 6, S.meter + (Math.min(99.9, top) - S.meter) / (talkQ.length - talkIdx + 1)));
     aisiReact(Object.keys(o.need).length ? "yes" : "maybeNo");
-    setTimeout(() => { talkIdx++; talkIdx < talkQ.length ? renderTalk() : startPersonal(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
+    setTimeout(() => { talkIdx++; talkIdx < talkQ.length ? renderTalk() : (talkPhase === "md" ? endMd() : startPersonal()); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
   });
-  document.getElementById("backBtn").onclick = () => { if (!talkIdx) { S.talkDone = false; S.say = ""; return back(); } talkIdx--; delete S.talk[talkQ[talkIdx].id]; S.say = ""; S.need = buildNeed(); renderTalk(); };
+  document.getElementById("backBtn").onclick = () => { if (!talkIdx && talkPhase === "md") { talkPhase = "talk"; introTheme = "salon"; introIdx = introList().length - 1; return renderIntro(); }
+    if (!talkIdx) { S.talkDone = false; S.say = ""; return back(); } talkIdx--; delete S.talk[talkQ[talkIdx].id]; S.say = ""; S.need = buildNeed(); renderTalk(); };
 }
 
 /* じっくり質問（本気で探すコース） */
@@ -2405,7 +2590,7 @@ function renderResult(){
     ${!reached ? peopleHTML(r) : ""}
     <p class="fine cards-note">迷ったら、いちばんのおすすめから。2位・3位も、君の条件に近いお店だよ。<br>※ぴたリストの順番は、答えとの相性だけで決めています。掲載料やプランで順位は変わりません。</p>
     <div class="after">
-      ${(()=>{ const nx = COURSE_ORDER[COURSE_ORDER.indexOf(S.course)+1]; if (!nx) return "";
+      ${(()=>{ const nx = NEXT_COURSE[S.course]; if (!nx) return "";
         const left = COURSES[nx].n.replace(/[^0-9]/g,"") - COURSES[S.course].n.replace(/[^0-9]/g,"");
         return `<button class="choice primary" type="button" id="upCourse" data-c="${nx}">「${esc(COURSES[nx].label)}」で続きを答える<small style="display:block;font-size:.78rem;opacity:.8">あと約${left}問・ここまでの答えはそのまま</small></button>`; })()}
       ${S.n < MAX_Q ? `<button class="choice" type="button" id="moreQ">ピンとこない。もう少し聞いて</button>`:""}
@@ -2464,6 +2649,8 @@ document.addEventListener("change", async e => { if (!e.target || e.target.id !=
   e.target.value = ""; drawFimg(); });
 /* URLのチェック：ホットペッパーのページだけ（サロンボードは不可）／お店の予約ページは https だけ */
 function hpbOk(u){ u=String(u||"").trim(); return /^https:\/\/beauty\.hotpepper\.jp\/\S+$/.test(u) && !/salonboard/i.test(u) ? u : ""; }
+/* Instagramのプロフィールだけ */
+function igOk(u){ u=String(u||"").trim(); return /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]+\/?(\?\S*)?$/.test(u) ? u : ""; }
 function httpsOk(u){ u=String(u||"").trim(); return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ""; }
 /* 相性スコアの内訳（お店・技術／担当の接客／人柄の共通点）。何が合っているかを見せる */
 function scoreParts(x){
@@ -2531,7 +2718,7 @@ function cardHTML(x,i){
     ? (reasons.length ? `「${reasons.join("」「")}」。君の条件に、いちばん素直に応えてくれる店。` : "君の条件に、いちばん素直に応えてくれる店。")
     : (reasons.length ? `「${reasons.join("」「")}」なら、ここも強い。` : "1位と迷うなら、ここ。");
   const rs = [...new Set(staffReasons(st, S.answers).concat(reasons, x.common||[]))];   /* 接客・技術を先に、共通点はあと */
-  const hpb = hpbOk(st.hpbUrl), book = hpb || hpbOk(s.bookUrl) || httpsOk(s.bookUrl), style = hpbOk(st.hpbStyle);
+  const hpb = hpbOk(st.hpbUrl), book = hpb || hpbOk(s.bookUrl) || httpsOk(s.bookUrl), style = hpbOk(st.hpbStyle), ig = igOk(st.ig);
   const ph = photosOf(s);
   return `
   <article class="card ${i===0?"first":"sub"}">
@@ -2552,7 +2739,8 @@ function cardHTML(x,i){
         ${consultOf(st)}
         ${rs.length?`<div class="why top3"><b>${esc(st.name)}さんをすすめる理由</b><ul>${rs.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}
         ${style ? `<a class="stylelink" href="${esc(style)}" target="_blank" rel="noopener" data-style="${esc(s.id)}">${esc(st.name)}さんのスタイル写真を見る（ホットペッパー）</a>`
-          : s.sample ? `<p class="fine stylenone">本番では、ここから${esc(st.name)}さんのスタイル写真（ホットペッパービューティー）を見られます。</p>` : ""}
+          : ig ? `<a class="stylelink" href="${esc(ig)}" target="_blank" rel="noopener" data-style="${esc(s.id)}">${esc(st.name)}さんのスタイル写真を見る（Instagram）</a>`
+          : s.sample ? `<p class="fine stylenone">本番では、ここから${esc(st.name)}さんのスタイル写真（ホットペッパーかInstagram）を見られます。</p>` : ""}
       </div>
     </div>
     <div class="card-f">
@@ -2568,7 +2756,9 @@ function cardHTML(x,i){
         ${storyFor(x)?`<div class="story"><b>AISIから君へ</b><p>${esc(storyFor(x))}</p></div>`:""}
         ${mixHTML(x)}
         ${rs.length>3?`<div class="why"><b>ほかにも合っているところ</b><ul>${rs.slice(3,8).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}
-        ${(()=>{ const p=st.p||{}; const t=[p.home&&("出身："+p.home+(p.homeDetail?"（"+p.homeDetail+"）":"")), p.club, (p.pets||[]).filter(x=>x!=="いない").length&&((p.pets||[]).filter(x=>x!=="いない").join("・")+"好き"), p.oshi&&("推し："+p.oshi.replace("（例）","")), ...(p.hobbies||[]).slice(0,3)].filter(Boolean);
+        ${(()=>{ const p=st.p||{}, dt=p.detail||{}, firstOf=re=>{ const k=Object.keys(dt).find(x=>re.test(x)); return k && dt[k] && dt[k].length ? dt[k].slice(0,2).join("・") : ""; };
+          const oshi = p.oshi ? p.oshi.replace("（例）","") : firstOf(/^oshi:/), artist = firstOf(/^music:/), works = firstOf(/^hobby:(アニメ|ゲーム|映画)/);
+          const t=[p.home&&("出身："+p.home+(p.homeDetail?"（"+p.homeDetail+"）":"")), p.club, (p.pets||[]).filter(x=>x!=="いない").length&&((p.pets||[]).filter(x=>x!=="いない").join("・")+"好き"), oshi&&("推し："+oshi), artist&&("好きなアーティスト："+artist), works&&("好きな作品："+works), ...(p.hobbies||[]).slice(0,3)].filter(Boolean);
           return t.length?`<div class="prof"><b>${esc(st.name)}さんのこと</b>${t.map(v=>`<span>${esc(v)}</span>`).join("")}</div>`:""; })()}
         ${s.concept?`<p class="concept">${esc(s.concept)}</p>`:""}
         <div class="tags">${s.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}${(s.mood?String(s.mood).split("、"):[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
@@ -2614,7 +2804,7 @@ function book(salonId){
   } else { ml.hidden = true; ms.hidden = true; document.getElementById("mLineNote").hidden = true; document.getElementById("mSteps").hidden = true; }
   const a = document.getElementById("mLink");
   const bu = hpbOk(r.salon.bookUrl) || httpsOk(r.salon.bookUrl);
-  if (bu){ a.href = bu; a.hidden = false; } else a.hidden = true;
+  if (bu){ a.href = bu; a.hidden = false; a.textContent = hpbOk(r.salon.bookUrl) ? "ホットペッパーで予約する（要望欄にコードを入力）" : "お店の予約ページで予約する（要望欄にコードを入力）"; } else a.hidden = true;
   showView("vCode");
   document.getElementById("modal").hidden = false;
 }
