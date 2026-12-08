@@ -275,6 +275,10 @@ const OPT = {
   tech: ["カット","ショート・ボブ","レイヤーカット","メンズカット","キッズカット","カラー","透明感カラー","ハイトーン・ブリーチ","インナーカラー","白髪染め・白髪ぼかし","パーマ","縮毛矯正","髪質改善","トリートメント","ヘッドスパ","ヘアアレンジ・セット"],
   age: ["20代前半","20代後半","30代","40代","50代以上","答えない"],
   sex: ["女性","男性","答えない"],
+  mensLv: ["得意","できる","少なめ"],
+  mensSk: ["フェード・スキンフェード","ツーブロック・刈り上げ","メンズパーマ（ツイスト・スパイラル・波巻き）","メンズカラー・ブリーチ","白髪ぼかし","眉カット"],
+  mensRatio: ["1割未満","1〜3割","3割以上"],
+  mensFeat: ["個室・半個室","メンズのお客さまが多い","メンズ専用メニューあり"],
   home: ["札幌市","北海道（札幌以外）","東北","関東","中部","近畿","中国・四国","九州・沖縄","海外"],
   oshi: ["アイドル","アーティスト・バンド","俳優","スポーツ","アニメ・ゲーム","YouTuber・配信者","その他","いない"],
   club: ["野球部","サッカー部","バスケ部","バレー部","テニス部","陸上部","水泳部","ダンス部","チアリーディング部","剣道・柔道部","その他の運動部","吹奏楽部","軽音部","美術部","茶道部","その他の文化部","帰宅部"],
@@ -558,6 +562,7 @@ function renderSalon(){
         <label class="f">公式LINEの友だち追加URL<small>LINE公式アカウントの管理画面 →「友だちを増やす」→「友だち追加ガイド」のURL（https://lin.ee/〜）</small><input type="url" id="oaUrl" placeholder="https://lin.ee/…" value="${esc(D["公式LINEの友だち追加URL"])}"><small id="oaMsg" class="warnline" hidden></small></label>
         <label class="f">友だち追加の特典（任意）<small>例：次回トリートメント無料</small><input type="text" id="oaPerk" maxlength="60" value="${esc(D["公式LINEの友だち追加特典"])}"></label>
       </div>
+      ${BIZ_KEY==="hair" ? `<div class="f"><b class="fl">メンズのお客さまが来やすい工夫（いくつでも）<small>診断で「女性客が多いお店は入りにくい」と答えたメンズのお客さまに、上に出します</small></b>${chips("mensFeat", OPT.mensFeat, D["メンズが来やすい工夫"], true)}</div>` : ""}
       <p class="tip" id="oaHelp" hidden>公式LINEの立ち上げや使い方は、ぴたリスト運営がサポートします（サロンサポート）。お店用のLINEで「公式LINEの相談」と送ってください。</p>
       <label class="f">タグ<small>「、」で区切る。例：髪質改善、マンツーマン</small><input type="text" id="tags" value="${esc(D["タグ（、区切り）"])}"></label>
       <label class="f">予約の連絡を受け取るメール<small>LINEを登録していないときに使います</small><input type="email" id="mail" value="${esc(D["お店の通知メール"])}"></label>
@@ -667,7 +672,7 @@ function collectSalon(){
     "エリア表示":$("area").value, "エリア区分":$("zone").value, "価格表示":$("price").value, "住所":$("addr").value.trim(),
     "スタイリスト数":$("sc0").value, "アシスタント数":$("sc1").value, "スパニスト数":$("sc2").value, "レセプション数":$("sc3").value,
     "受付開始（時）":$("open").value, "受付終了（時）":$("close").value, "定休曜日（例：火、水）":chipVal("closed"),
-    "予約ページURL":$("book").value, "公式LINE（利用状況）":$("oaStat").value, "公式LINEの友だち追加URL":$("oaUrl").value.trim(), "公式LINEの友だち追加特典":$("oaPerk").value.trim(), "特典（AISIコードで予約したとき）":$("perk").value, "お店の通知メール":$("mail").value, "タグ（、区切り）":$("tags").value,
+    "予約ページURL":$("book").value, "公式LINE（利用状況）":$("oaStat").value, "メンズが来やすい工夫":document.querySelector('[data-chips="mensFeat"]') ? chipVal("mensFeat") : undefined, "公式LINEの友だち追加URL":$("oaUrl").value.trim(), "公式LINEの友だち追加特典":$("oaPerk").value.trim(), "特典（AISIコードで予約したとき）":$("perk").value, "お店の通知メール":$("mail").value, "タグ（、区切り）":$("tags").value,
     "コンセプト":$("concept").value, "メインターゲット":chipVal("target"), "お店の雰囲気":chipVal("mood"),
     "アピール：立地":$("ap1").value, "アピール：オーナーの考え方":$("ap2").value, "アピール：スタッフ・雰囲気":$("ap3").value,
     f, menus:[0,1,2].map(i=>({name:$(`m${i}n`).value, price:$(`m${i}p`).value, desc:$(`m${i}d`).value, min:$(`m${i}t`).value, cats:chipVal("mc"+i).map(l=>MENU_CATS.find(c=>c[1]===l)[0])})),
@@ -739,6 +744,10 @@ function renderStaff(){
   <section><h2>技術</h2>
     <label class="f">${esc(BZ.job)}歴（年）<input type="number" id="years" min="0" max="60" value="${esc(D["歴（年）"])}"></label>
     <div class="f"><b class="fl">得意な技術（いくつでも）</b>${chips("tech", OPT.tech, D["得意な技術"], true)}</div>
+    ${BIZ_KEY==="hair" ? `<div class="f"><b class="fl">メンズカットは？<small>診断で「メンズ」を選んだお客さまとのマッチングに使います</small></b>${chips("mensLv", OPT.mensLv, D["メンズカット"], false)}</div>
+    <div class="f"><b class="fl">できるメンズの技術（いくつでも）</b>${chips("mensSk", OPT.mensSk, D["メンズの技術"], true)}</div>
+    <div class="row2"><label class="f">メンズのお客さまの割合（目安）<select id="mensRatio">${opts(OPT.mensRatio, D["メンズのお客さまの割合"], "選ぶ")}</select></label>
+      <label class="f">理容師免許<small>顔そり（シェービング）ができるか</small><select id="barber">${opts(["あり","なし"], D["理容師免許"], "選ぶ")}</select></label></div>` : ""}
     <label class="f">自分のホットペッパー予約ページのURL（任意）<input type="url" id="hpb" value="${esc(D["ホットペッパー予約URL"])}"></label>
     <label class="f">ホットペッパーの「スタッフページ」のURL（スタイル写真）<small>診断結果に「〇〇さんのスタイル写真を見る」ボタンが出ます。サロンボードではなく、お客さまが見るページのURLです。<br>開き方：ホットペッパービューティーでお店のページ →「スタイリスト」→ 自分の名前 → 上のアドレスをコピー</small><input type="url" id="hpbStyle" placeholder="https://beauty.hotpepper.jp/slnH…/stylist/T…/" value="${esc(D["ホットペッパー スタイルURL"])}"><small id="hpbStyleMsg" class="warnline" hidden></small></label>
     <label class="f">Instagram のアカウントのURL（任意）<small>ホットペッパーに載っていない方は、こちらを入れてください。例：https://www.instagram.com/〇〇/</small><input type="url" id="ig" placeholder="https://www.instagram.com/…/" value="${esc(D["Instagram URL"])}"><small id="igMsg" class="warnline" hidden></small></label>
@@ -852,7 +861,9 @@ function renderDetail(){
   box.querySelectorAll(".dblock .mic").forEach(m => m.onclick = () => AFF_DETAIL.voice(m.parentNode.querySelector("input"), m));
 }
 function collectStaff(){
+  const mens = document.querySelector('[data-chips="mensLv"]') ? {"メンズカット":chipVal("mensLv")[0] || "", "メンズの技術":chipVal("mensSk"), "メンズのお客さまの割合":$("mensRatio").value, "理容師免許":$("barber").value} : {};
   return {
+    ...mens,
     agree: $("agree").checked, "歴（年）":$("years").value, "得意なこと":$("spec").value, "AISIのひとこと":$("line").value, "ホットペッパー予約URL":$("hpb").value,
     "得意な技術":chipVal("tech"), "会話（1〜5）":segVal("talk"), "提案（1〜5）":segVal("prop"),
     "性別":$("sex").value, "年代":$("age").value, "出身":$("home").value, "出身（くわしく）":$("homeD").value,
@@ -889,6 +900,10 @@ const WZ_HAIR = [
    say:v => v>=10 ? "たくさんの髪を見てきた人だね。その経験、ちゃんと伝わるようにする。" : v>=6 ? "腕も感覚も、いちばん乗ってくる時期だね。" : "お客さんと一緒に成長していける人、ってことだね。"},
   {key:"tech", g:"tech", q:"得意な技術を教えて。いくつでもいいよ。", type:"many", opts:()=>OPT.tech,
    say:a => `${a.slice(0,2).join("と")}${a.length>2?"、ほかにも":""}が得意、と。技術で選ぶお客さんに、ちゃんと届けるね。`},
+  {key:"mensLv", g:"tech", q:"メンズカットは、どのくらい得意？", type:"one", opts:()=>OPT.mensLv.map(x=>[x,x]),
+   say:v => v==="得意" ? "メンズ得意、と。メンズのお客さんに、ちゃんと届けるね。" : v==="できる" ? "了解。メンズのお客さんにも出すね。" : "了解。無理にはつながないようにするね。"},
+  {key:"mensSk", g:"tech", q:"できるメンズの技術は？（いくつでも）", type:"many", none:"どれも当てはまらない", opts:()=>OPT.mensSk.map(x=>[x,x]),
+   say:a => a.length ? `「${a[0].replace(/（.*）/,"")}」ができる、と。指名の理由になるよ。` : "了解。"},
   {key:"worry", g:"tech", q:"お客さんのどんな悩みを解決するのが得意？", type:"many", opts:()=>OPT.worry,
    say:a => `「${a[0]}」で困ってる人が、あなたに会えたら安心するね。`},
   JQ("j02","tech","どんな髪の履歴のお客さんが得意？"),
@@ -1180,6 +1195,8 @@ function wzApply(bio, spec){
   if (A.years) $("years").value = A.years;
   if (A.tech) setChips("tech", A.tech);
   if (A.worry) setChips("worry", A.worry);
+  if (A.mensLv) setChips("mensLv", [A.mensLv]);
+  if (A.mensSk) setChips("mensSk", A.mensSk);
   if (A.please) setChips("please", A.please);
   if (A.value) setChips("value", A.value);
   if (A.homecare) setChips("homecare", [A.homecare]);
