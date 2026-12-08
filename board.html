@@ -157,10 +157,10 @@ function hm(iso){ const d = toDate(iso); return d && !isNaN(d) ? d.getHours() + 
 function card(q){
   const cls = q.state === ST.WAIT || q.state === ST.NOREPLY ? "s-wait" : q.state === ST.ASK ? "s-ask" : q.state === ST.OK ? "s-ok" : "s-done";
   const pill = q.state === ST.WAIT || q.state === ST.NOREPLY ? "wait" : q.state === ST.ASK ? "ask" : q.state === ST.OK || q.state === ST.VISIT ? "ok" : "";
-  const when = q.state === ST.OK || q.state === ST.VISIT ? (q.when || fmt(q.at)) : q.state === ST.ASK ? fmt(q.prop) + "（お客様の確認待ち）" : "第1希望 " + fmt(q.wishes[0]);
+  const when = q.state === ST.OK || q.state === ST.VISIT ? (q.when || fmt(q.at)) : q.state === ST.ASK ? ((q.offers||[]).length > 1 ? q.offers.map(fmt).join("／") : fmt(q.prop)) + "（お客様の確認待ち）" : (q.rough||[]).length ? "希望：" + q.rough[0].replace(/^[^：]+：/, "") : "第1希望 " + fmt(q.wishes[0]);
   let acts = "";
   if (q.state === ST.WAIT || q.state === ST.NOREPLY) {
-    acts = `<div class="wishes">${q.wishes.map((w, i) => `<div class="acts"><button type="button" class="btn ok" data-act="ok" data-n="${i+1}" data-rid="${esc(q.rid)}" data-w="${esc(w)}">第${i+1}希望 ${esc(fmt(w))} でOK</button>
+    acts = `${(q.rough||[]).length ? `<div class="wishes"><b>お客さまの希望（ざっくり）</b>${q.rough.map(l => `<span>${esc(l)}</span>`).join("")}<small style="color:#5a6274">受けられる時間を下で選んで「この日時を提案」を押すと、お客さまが確定できます（LINEの予約カードなら3つまで出せます）。</small></div>` : ""}<div class="wishes">${q.wishes.map((w, i) => `<div class="acts"><button type="button" class="btn ok" data-act="ok" data-n="${i+1}" data-rid="${esc(q.rid)}" data-w="${esc(w)}">第${i+1}希望 ${esc(fmt(w))} でOK</button>
         <select class="adj" data-adj="${esc(q.rid)}-${i+1}" aria-label="第${i+1}希望の時間の調整">${ADJ.map(([m,l])=>`<option value="${m}">${esc(l)}${m ? "（" + esc(hm(shiftIso(w, m))) + "）" : ""}</option>`).join("")}</select></div>`).join("")}</div>
       <div class="prop"><input type="datetime-local" step="1800" aria-label="別の日時" data-dt="${esc(q.rid)}"><button type="button" class="btn sub" data-act="prop" data-rid="${esc(q.rid)}">この日時を提案</button></div>
       <div class="acts"><button type="button" class="btn ng" data-act="ng" data-rid="${esc(q.rid)}">受けられない</button></div>`;
