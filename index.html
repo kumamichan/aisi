@@ -173,8 +173,10 @@ button,.chip,.choice{touch-action:manipulation}
 .cards-note{color:var(--silver);text-align:center}
 .choices.illgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .choice.ill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;text-align:center;line-height:1.35}
-.choice.ill .illimg{display:block;background:#fbf8f2;border-radius:50%;width:70px;height:70px;padding:3px}
-.choice.ill .illimg svg{width:64px;height:64px}
+.choice.ill{position:relative}
+.choice.ill .illimg{display:block;width:84px;height:84px;border-radius:12px;overflow:hidden;background:#fbf8f2}
+.choice.ill .illimg img{width:100%;height:100%;object-fit:cover;display:block}
+.choices .choice.ill.picked::before{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8rem;line-height:22px;text-align:center;z-index:1}
 .cmp{background:rgba(243,241,236,.06);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto;color:var(--paper)}
 .cmp h4{font-size:.95rem;margin-bottom:8px;color:var(--accent)}
 .cmp ol{list-style:none;display:grid;gap:6px;font-size:.88rem}
@@ -831,9 +833,9 @@ const isEyeShop = s => s.biz === "eye" || /まつげ|まつ毛|マツエク|ラ�
 const isEstheShop = s => s.biz === "esthe" || /エステ|フェイシャル|痩身|脱毛/.test((s.menus||[]).map(m=>m.name||"").join(" ") + " " + (s.tags||[]).join(" "));
 const BIZ_THEME = {
   spashop: {biz:"spa", role:"スパニスト", Q:()=>SPA_QUESTIONS, shop:s=>isSpaShop(s), what:"ヘッドスパ", sub:"眠り・疲れ・頭皮の悩みから探す"},
-  eyeshop: {biz:"eye", role:"アイリスト", Q:()=>EYE_QUESTIONS, shop:isEyeShop, what:"まつげ・眉のお店", talk:{light:[], normal:["t_talk"], deep:["t_talk","t_price"]}, sub:"まつげエクステ・まつげパーマ・眉を、仕上がりの好みから探す",
+  eyeshop: {biz:"eye", role:"アイリスト", Q:()=>EYE_QUESTIONS, shop:isEyeShop, what:"まつげ・眉のお店", talk:{light:["t_leave"], normal:["t_leave","t_talk"], deep:["t_leave","t_talk","t_price"]}, sub:"まつげエクステ・まつげパーマ・眉を、仕上がりの好みから探す",
     tens:[["lifelong","ずっと通える、行きつけのアイリストを見つけたい"],["casual","気軽に行ける、まつげ・眉のお店を探したい"],["explore","初めて試したい・いつもと違うお店も見たい"]]},
-  esthe: {biz:"esthe", role:"エステティシャン", Q:()=>ESTHE_QUESTIONS, shop:isEstheShop, what:"エステ", talk:{light:[], normal:["t_talk"], deep:["t_talk","t_price"]}, sub:"肌や体の悩み・すすめられ方の好みから探す",
+  esthe: {biz:"esthe", role:"エステティシャン", Q:()=>ESTHE_QUESTIONS, shop:isEstheShop, what:"エステ", talk:{light:["t_leave"], normal:["t_leave","t_talk"], deep:["t_leave","t_talk","t_price"]}, sub:"肌や体の悩み・すすめられ方の好みから探す",
     tens:[["lifelong","長く任せられる、行きつけのエステを見つけたい"],["casual","気になったときに、気軽に行けるお店を探したい"],["explore","エステを試してみたい・いつもと違うお店も見たい"]]}
 };
 const bizTheme = t => BIZ_THEME[t] || null;
@@ -905,8 +907,8 @@ const GOAL = 85;
 /* 探し方（気持ち）ごとに、問題数と深さが決まる（12/7〜：最初の質問の「どんな気持ちで探してる？」で自動。コースは聞かない）
    min/max＝本編、fol＝「もう少しだけ」、md＝今回やりたいことの深掘り、talk＝言いにくい本音など、jk＝じっくり質問、personal＝個人的な質問 */
 const COURSES = {
-  light: {label:"気軽に探す", time:"3分",  n:"約15問", min:5, max:6,  fol:0, md:3, talk:["tension","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
-  model: {label:"モデルで探す", time:"4分", n:"約20問", min:5, max:6,  fol:1, md:4, talk:["tension","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
+  light: {label:"気軽に探す", time:"3分",  n:"約15問", min:5, max:6,  fol:0, md:3, talk:["tension","t_leave","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
+  model: {label:"モデルで探す", time:"4分", n:"約20問", min:5, max:6,  fol:1, md:4, talk:["tension","t_leave","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
   normal:{label:"ちゃんと探す", time:"6分", n:"約25問", min:8, max:9,  fol:2, md:4, talk:["tension","t_leave","t_honest","t_talk","t_price","t_body"], jk:2, personal:3, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
   deep:  {label:"本気で探す",   time:"10分", n:"約35問", min:8, max:10, fol:3, md:6, talk:["tension","t_leave","t_fail","t_honest","t_talk","t_price","t_point","t_photo","t_hc2","t_body"], jk:4, personal:5, say:"いいね、本気だ。髪のこれまでから、言いにくいことまで、じっくり聞かせて。"}
 };
@@ -919,7 +921,7 @@ const COURSE_ORDER = ["light","normal","deep"];
 const COURSE_REC = {lifelong:"deep", casual:"light", explore:"normal", model:"light"};
 function courseLabel(k){ const c = COURSES[k]; return c ? `${c.label}（${c.n}）` : ""; }
 /* ヘッドスパのテーマ：髪の履歴などの質問（じっくり質問・髪の深掘り）は聞かず、会話・体のことだけ先に聞く */
-const SPA_TALK = { light:[], normal:["t_talk","t_body"], deep:["t_talk","t_price","t_body"] };
+const SPA_TALK = { light:["t_leave"], normal:["t_leave","t_talk","t_body"], deep:["t_leave","t_talk","t_price","t_body"] };   /* 前のお店に行かなくなった理由は、どの業種・どの深さでも聞く */
 function C(){ const k = (S && S.course) || "normal", c = COURSES[k];
   return S && bizTheme(S.theme) ? Object.assign({}, c, {jk:0, fol:0, talk:(bizTheme(S.theme).talk || SPA_TALK)[k] || []}) : c; }
 /* やりたいメニューで答えが分かった分だけ、最低質問数を減らす（最大3問） */
@@ -2293,47 +2295,13 @@ const TALK_LEAD_ID = "t_talk";
 function talkQueue(){
   const ten = S.cond && S.cond.tension, allow = C().talk;
   const inCourse = t => allow === "all" || (t.tension ? allow.includes("tension") : allow.includes(t.id));
-  return TALK.filter(t => !t.md && (!t.tension || t.tension === ten) && inCourse(t) && !(t.id in S.talk) && !(t.skip && t.skip()));
+  return TALK.filter(t => !t.md && (!t.tension || t.tension === ten) && inCourse(t) && !(t.id in S.talk) && !(t.skip && t.skip()))
+    .sort((a, b) => (b.tension ? 1 : 0) - (a.tension ? 1 : 0));    /* 探し方の質問（モデルの条件など）を先に */
 }
 /* 今回やりたいことの深掘り：選んだメニューの質問を、大事な順に C().md 問まで（メニューの順に並べる） */
-/* ===== 質問のイラスト（長さ・顔まわり・前髪・量・明るさ）。やさしい線画のSVG ===== */
-function ILL(k){
-  const L = "#2b2320", SK = "#f2dcc7";
-  const col = {col_bright:"#c9a064", col_same:"#7a5a40", col_dark:"#1e1814"}[k] || "#4a3a30";
-  const P = d => `<path d="${d}" fill="${col}"/>`;
-  const body = `<path d="M33 52 v5 q-14 3 -19 14 h52 q-5 -11 -19 -14 v-5" fill="#e8e3d8" stroke="${L}" stroke-width="1.2"/>`;
-  const face = `<ellipse cx="40" cy="37" rx="12.5" ry="15.5" fill="${SK}" stroke="${L}" stroke-width="1.1"/><circle cx="35.5" cy="39" r="1.2" fill="${L}"/><circle cx="44.5" cy="39" r="1.2" fill="${L}"/><path d="M37 45.5 q3 2.2 6 0" stroke="${L}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
-  /* 後ろの髪（顔の後ろ）。y＝毛先の高さ、w＝広がり */
-  const back = (y, w) => P(`M${40-w} 30 Q${40-w-3} ${(30+y)/2} ${40-w+2} ${y} L${40+w-2} ${y} Q${40+w+3} ${(30+y)/2} ${40+w} 30 Q40 9 ${40-w} 30z`);
-  const cap = P("M26.5 33 Q25 15 40 15 Q55 15 53.5 33 Q50 22 40 21.5 Q30 22 26.5 33z");
-  const bang = {
-    make: P("M27 30 Q28 19 40 19 Q52 19 53 30 L53 31.5 Q40 29.5 27 31.5z"),
-    side: P("M27 31 Q27 18 40 18 Q53 18 53 28 Q44 21 36 30 Q32 33 27 31z"),
-    none: P("M27 33 Q27 18 39.3 17.5 Q33 22 31 33z") + P("M53 33 Q53 18 40.7 17.5 Q47 22 49 33z")
-  };
-  const layer = P("M27 30 q-4 9 -3 17 l4 -2 q-2 7 0 13 l4 -3 q-1 -12 1 -21z") + P("M53 30 q4 9 3 17 l-4 -2 q2 7 0 13 l-4 -3 q1 -12 -1 -21z");
-  const ear = P("M26.5 33 q-1.5 6 1.5 10 l2 -1 q-1 -5 0 -9z") + P("M53.5 33 q1.5 6 -1.5 10 l-2 -1 q1 -5 0 -9z");
-  const D = {
-    len_ear:      ["", ear + cap + bang.side],
-    len_chin:     [back(52, 16), cap + bang.make],
-    len_shoulder: [back(62, 17), cap + bang.side],
-    len_long:     [back(77, 17), cap + bang.none],
-    face_layer:   [back(64, 17), cap + bang.none + layer],
-    face_straight:[back(62, 17), cap + bang.make],
-    face_any:     [back(60, 17), cap + bang.side + `<text x="60" y="20" font-size="15" fill="#b88a3c" font-weight="700">?</text>`],
-    bang_make:    [back(58, 17), cap + bang.make],
-    bang_side:    [back(58, 17), cap + bang.side],
-    bang_none:    [back(58, 17), cap + bang.none],
-    vol_light:    [back(60, 14.5), cap + bang.side],
-    vol_keep:     [back(60, 17), cap + bang.side],
-    vol_up:       [back(58, 22), P("M22 34 Q20 10 40 11 Q60 10 58 34 Q52 20 40 20 Q28 20 22 34z") + bang.side],
-    col_bright:   [back(60, 17), cap + bang.side],
-    col_same:     [back(60, 17), cap + bang.side],
-    col_dark:     [back(60, 17), cap + bang.side]
-  }[k] || ["", ""];
-  return `<svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">${body}${D[0]}${face}${D[1]}</svg>`;
-}
-
+/* ===== 質問のイラスト：img/ill/<名前>.png を表示（まだ無い画像は出さず、文字だけのボタンになる）
+   名前の一覧：len_long len_shoulder len_chin len_ear / face_layer face_straight face_any / bang_make bang_side bang_none / vol_light vol_keep vol_up / col_bright col_same col_dark */
+function ILL(k){ return `<img src="img/ill/${esc(k)}.png" alt="" loading="lazy" onerror="var s=this.closest('.illimg');if(s)s.remove();">`; }
 const MD_ORDER = ["cut","color","perm","straight","treat","spa"];
 function mdQueue(){
   if (bizTheme(S.theme)) return [];
@@ -2471,7 +2439,8 @@ function renderTalk(){
   prog();
   view = "talk";
   const t = talkQ[talkIdx];
-  const lead = t.lead && (!t.leadIf || t.leadIf()) ? (bizTheme(S.theme) ? t.lead.replace(/美容室/g, "お店") : t.lead) : "";
+  const bz = s => bizTheme(S.theme) ? String(s).replace(/美容室/g, "お店").replace(/美容師さん/g, "担当の人") : s;
+  const lead = t.lead && (!t.leadIf || t.leadIf()) ? bz(t.lead) : "";
   const say = S.say; S.say = "";
   $app.innerHTML = `
   <section class="stage">
@@ -2482,7 +2451,7 @@ function renderTalk(){
         <p class="qno">${talkPhase === "md" ? "今回やりたいこと" : "AISIが先に聞いておくね"} ${talkIdx+1} / ${talkQ.length}</p>
         ${say?`<p class="aside">${esc(say)}</p>`:""}
         ${lead?`<p class="aside">${esc(lead)}</p>`:""}
-        <p class="voice">${esc(t.q)}</p>
+        <p class="voice">${esc(bz(t.q))}</p>
       </div>
       <div class="choices ${t.opts.some(o=>o.need.ill)?"illgrid":""}">${t.opts.map((o,i)=>`<button class="choice ${o.need.ill?"ill":""}" type="button" data-t="${i}">${o.need.ill?`<span class="illimg">${ILL(o.need.ill)}</span>`:""}<span>${esc(o.label)}</span></button>`).join("")}</div>
       ${OK_ROW}
