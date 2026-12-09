@@ -981,7 +981,7 @@ function scoreAll(answers, theme){
     const N = S && S.need;
     const staffRank = s.staff.map(st=>{ const f = staffFit(st, answers, theme), af = affinity(st, A), vf = valueFit(st, N);
         const aw = A ? (N && N.affBoost ? .45 : .35) : 0, vw = N ? .35 : 0;
-        return {st, fit:f, aff:af, vf, total:(((f??.5)*(1-aw) + af.score*aw) * (1-vw) + vf.score*vw) * (staffAvHit(st) ? 1.04 : 1) * mensFit(st, s)}; })
+        return {st, fit:f, aff:af, vf, total:(((f??.5)*(1-aw) + af.score*aw) * (1-vw) + vf.score*vw) * (staffAvHit(st) ? 1.04 : 1) * mensFit(st, s) * growFit(st, answers)}; })
       .sort((x,y)=>y.total-x.total);
     const best = staffRank[0];
     if (N) penalty *= .97 + .08*best.vf.score;             /* お客様が大事にしていることと、担当者の価値が重なるお店を上げる */
@@ -1520,7 +1520,7 @@ function renderFavs(){
         const face = faceOf(st, s);
         return `<div class="favrow">
           <div class="staff-h"><div class="avatar">${face?`<img src="${esc(face)}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>${esc(st.name)} さん</b><div class="shopn" style="font-size:.8rem;color:var(--ink-soft)">${esc(s.name)}・${esc(s.area)}${st.years!=null?" ・ 経験"+esc(st.years)+"年":""}</div></div>${favBtn(s.id, st.name, s.name).replace('class="favbtn"','class="favbtn" data-favview="1"')}</div>
-          ${mensBadge(st)}${staffAvHTML(st) || (availOf(s) ? `<div class="availb">${availOf(s)}</div>`:"")}
+          ${growBadge(st)}${mensBadge(st)}${staffAvHTML(st) || (availOf(s) ? `<div class="availb">${availOf(s)}</div>`:"")}
           <div class="acts">${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>`
             : CONFIG.LINE_ID ? `<a class="btn book" href="https://line.me/R/oaMessage/${CONFIG.LINE_ID}/?${encodeURIComponent(favLineMsg(s, st))}" data-favline="${esc(s.name)}">LINEで${esc(st.name)}さんの空きを聞く</a>` : ""}
             ${hpbOk(st.hpbUrl) ? `<a class="btn linkbtn" href="${esc(hpbOk(st.hpbUrl))}" target="_blank" rel="noopener">ホットペッパーで空きを見る</a>` : igOk(st.ig) ? `<a class="btn linkbtn" href="${esc(igOk(st.ig))}" target="_blank" rel="noopener">Instagramでスタイルを見る</a>` : ""}</div>
@@ -2381,6 +2381,11 @@ function mensFit(st, s){
   if (w.has("menshop") && ((s && s.mensFeat) || []).length) f *= 1.05;
   return f;
 }
+/* ===== 成長中のスタイリストを、少しだけ後押しする（相性の差が5%以内なら逆転する程度） ===== */
+const GROW_YEARS = [1, 5], GROW_BOOST = 1.05;
+function isGrowing(st){ const y = Number(st && st.years) || 0; return y >= GROW_YEARS[0] && y <= GROW_YEARS[1]; }
+function growFit(st, answers){ return isGrowing(st) && !(answers && answers.q_veteran >= .75) ? GROW_BOOST : 1; }
+function growBadge(st){ return isGrowing(st) ? `<div class="availb">伸び盛り・歴${esc(String(st.years))}年</div>` : ""; }
 function mensBadge(st){
   if (!mensOn() || !st.mens || st.mens.lv !== "得意") return "";
   const w = mensWants(), sk = st.mens.sk || [], ok = Object.keys(MENS_SK).filter(k => w.has(k) && sk.includes(MENS_SK[k])).map(k => ({fade:"フェード", two:"ツーブロック", perm:"メンズパーマ", bleach:"ブリーチ", gray:"白髪ぼかし", brow:"眉カット"})[k]);
@@ -2618,7 +2623,7 @@ function finish(){
   saveLast();
   const top = S.results[0].score;
   send("finish", {qCount:S.n + Object.keys(S.fol).length + Object.keys(S.talk).length + Object.keys(S.jk).length + (S.affAsked||[]).length, course:courseLabel(S.course), code:S.code, reached85: top>=GOAL, photo:S.photo||"", wants:wantsOf(S.answers).concat(S.aff?Object.entries(S.aff).filter(([k])=>k!=="detail").map(([k,v])=>v).flat().concat(Object.values(S.aff.detail||{}).flat()).filter(x=>typeof x==="string"&&x).map(v=>"相性:"+v):[]).join("・"),
-    answers:S.answers, results:S.results.map(r=>({id:r.salon.id, name:r.salon.name, score:r.score}))});
+    answers:S.answers, results:S.results.map(r=>({id:r.salon.id, name:r.salon.name, score:r.score, staff:(r.staff && r.staff.name) || ""}))});
   view="result"; renderResult();
 }
 function renderResult(){
@@ -2759,7 +2764,7 @@ function peopleHTML(r){
       return `<div class="pcard">
         <div class="staff-h"><div class="avatar">${face?`<img src="${esc(face)}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>${esc(st.name)} さん</b><div class="shopn">${esc(s.name)}・${esc(s.area)}${st.years!=null?" ・ 経験"+esc(st.years)+"年":""}</div></div>${favBtn(s.id, st.name, s.name)}</div>
         ${chips.length?`<div class="chips">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
-        ${mensBadge(st)}${staffAvHTML(st)}
+        ${growBadge(st)}${mensBadge(st)}${staffAvHTML(st)}
         ${consultOf(st)}
         ${DEMO ? `<button class="btn book" type="button" disabled>予約は${BOOK_TEXT}から</button>` : `<button class="btn book" type="button" data-pbook="${i}">${esc(st.name)}さんに空きを聞いてみる</button>`}
       </div>`; }).join("")}</div>
@@ -2789,7 +2794,7 @@ function cardHTML(x,i){
     <div class="card-b">
       <div class="staff">
         <div class="staff-h"><div class="avatar">${faceOf(st,s)?`<img src="${esc(faceOf(st,s))}" alt="${esc(st.name)}さん" loading="lazy">`:esc(st.name[0]||"")}</div><div><b>担当：${esc(st.name)} さん</b><small>経験${st.years}年 ・ ${esc(st.spec)}</small></div>${favBtn(s.id, st.name, s.name)}</div>
-        ${mensBadge(st)}${staffAvHTML(st)}
+        ${growBadge(st)}${mensBadge(st)}${staffAvHTML(st)}
         ${consultOf(st)}
         ${rs.length?`<div class="why top3"><b>${esc(st.name)}さんをすすめる理由</b><ul>${rs.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}
         ${style ? `<a class="stylelink" href="${esc(style)}" target="_blank" rel="noopener" data-style="${esc(s.id)}">${esc(st.name)}さんのスタイル写真を見る（ホットペッパー）</a>`
