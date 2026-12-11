@@ -912,10 +912,10 @@ const GOAL = 85;
 /* 探し方（気持ち）ごとに、問題数と深さが決まる（12/7〜：最初の質問の「どんな気持ちで探してる？」で自動。コースは聞かない）
    min/max＝本編、fol＝「もう少しだけ」、md＝今回やりたいことの深掘り、talk＝言いにくい本音など、jk＝じっくり質問、personal＝個人的な質問 */
 const COURSES = {
-  light: {label:"気軽に探す", time:"3分",  n:"約15問", min:5, max:6,  fol:0, md:3, talk:["tension","t_leave","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
-  model: {label:"モデルで探す", time:"4分", n:"約20問", min:5, max:6,  fol:1, md:4, talk:["tension","t_leave","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
-  normal:{label:"ちゃんと探す", time:"6分", n:"約25問", min:8, max:9,  fol:2, md:4, talk:["tension","t_leave","t_honest","t_talk","t_price","t_body"], jk:2, personal:3, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
-  deep:  {label:"本気で探す",   time:"10分", n:"約35問", min:8, max:10, fol:3, md:6, talk:["tension","t_leave","t_fail","t_honest","t_talk","t_price","t_point","t_photo","t_hc2","t_body"], jk:4, personal:5, say:"いいね、本気だ。髪のこれまでから、言いにくいことまで、じっくり聞かせて。"}
+  light: {label:"気軽に探す", time:"3分",  n:"約15問", min:5, max:6,  fol:0, md:3, talk:["tension","t_leave","t_rule","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
+  model: {label:"モデルで探す", time:"4分", n:"約20問", min:5, max:6,  fol:1, md:4, talk:["tension","t_leave","t_rule","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
+  normal:{label:"ちゃんと探す", time:"6分", n:"約25問", min:8, max:9,  fol:2, md:4, talk:["tension","t_leave","t_rule","t_honest","t_talk","t_price","t_body"], jk:2, personal:3, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
+  deep:  {label:"本気で探す",   time:"10分", n:"約35問", min:8, max:10, fol:3, md:6, talk:["tension","t_leave","t_rule","t_fail","t_honest","t_talk","t_price","t_point","t_photo","t_hc2","t_body"], jk:4, personal:5, say:"いいね、本気だ。髪のこれまでから、言いにくいことまで、じっくり聞かせて。"}
 };
 /* 探し方 → コース */
 const COURSE_BY_T = {lifelong:"deep", explore:"normal", model:"model", casual:"light"};
@@ -2160,6 +2160,11 @@ const TALK = [
     O("予約が取りにくい・遠い", "通いやすさ、大事だよね。", {ask:"前の美容室をやめた理由：予約・距離"}),
     O("なんとなく・初めて探す", "了解。", {}),
     O("メンズに慣れていない感じがした", "それ、言いにくいよね。メンズが得意な人を選ぶ。", {only:"m", mk:"menspro", ask:"前の美容室をやめた理由：メンズに慣れていない感じがした"})]},
+  /* 髪色・髪型のきまり（全コースで聞く。答えはじっくり質問 j08 と同じ扱い：スタッフの「得意なお客さん」とつながる） */
+  {id:"t_rule", jkLink:"j08", skip:()=>S.talk && ("m_rule" in S.talk || "mn_work" in S.talk), pri:7, q:"仕事や学校で、髪色や髪型のきまりはある？", opts:[
+    O("けっこう厳しい", "大事なこと。きまりの中で、いちばん似合うようにしてくれる人を選ぶ。", {value:["髪の状態を正直に伝える"]}),
+    O("少しある", "ちょうどいい明るさ・長さを一緒に探してくれる人がいいね。", {}),
+    O("特にない", "自由に楽しめるね。", {})]},
   {id:"t_honest", pri:7, q:"似合わないかもと思ったら、美容師さんに正直に言ってほしい？", opts:[
     O("正直に言ってほしい", "ちゃんと言ってくれる人がいいんだね。", {you:"似合わないときは正直に言ってほしい", value:["髪の状態を正直に伝える"], please:["似合わせの提案"], ask:"提案の受け方：似合わないときは正直に言ってほしい"}),
     O("できれば希望どおりにしてほしい", "了解。希望をちゃんと聞いてくれる人を選ぶ。", {you:"できるだけ希望どおりにしてほしい", value:["切る前に長さ・仕上がりを確認する"], ask:"提案の受け方：できるだけ希望どおりに"})]},
@@ -2265,7 +2270,7 @@ const JK = [
     J("strict","けっこう厳しい","髪色や髪型にきまりがあるお客さん","きまりの中で、いちばんかわいくしよう。","仕事・学校の髪色のきまりに合わせたい"),
     {k:"some", sk:"strict", label:"少しある", s:"髪色や髪型にきまりがあるお客さん", say:"ちょうどいい明るさを探そう。", tell:"髪色に少しきまりがある", need:{}},
     J("free","特にない","","自由なんだね。","")]},
-  {id:"j09", g:"daily", pri:7, q:"冬の乾燥や静電気で、髪がまとまらなくなる？", opts:[
+  {id:"j09", g:"daily", pri:7, boost:()=>[9,10,11,0,1,2,3].includes(new Date().getMonth())?3:0, q:"冬の乾燥や静電気で、髪がまとまらなくなる？", opts:[
     J("yes","すごく困る","冬の乾燥や静電気で困っているお客さん","札幌の冬、髪にはきびしいよね。","冬の乾燥・静電気の対策も相談したい",{worry:["冬の乾燥・静電気"]}),
     {k:"bit", sk:"yes", label:"少し気になる", s:"冬の乾燥や静電気で困っているお客さん", say:"冬のケアも聞けるといいね。", tell:"冬の乾燥・静電気のケアも聞いてみたい", need:{worry:["冬の乾燥・静電気"]}},
     J("no","気にならない","","いいね。","")]},
@@ -2326,8 +2331,12 @@ const jkKey = o => o.sk || o.k;
 function jkQueue(){
   const n = C().jk; if (!n) return [];
   const m = (S.cond && S.cond.menus) || [];
-  return JK.filter(forOk).map((q,i)=>({q, i, p: q.pri + (q.boost ? q.boost(m) : 0)})).sort((a,b)=>b.p-a.p || a.i-b.i).slice(0, n)
-    .sort((a,b)=>a.i-b.i).map(x=>x.q).filter(q => !(q.id in S.jk) && !(q.id === "j05" && "t_leave" in (S.talk||{})));
+  /* 答えなくていいもの（同じことをもう聞いた）を先に外してから選ぶ。4問以上のときは、最後の1問を残りから日替わりで選ぶ（どの質問にも答えが集まるように） */
+  const ok = q => !(q.id in S.jk) && !(q.id === "j05" && "t_leave" in (S.talk||{}));
+  const all = JK.filter(forOk).map((q,i)=>({q, i, p: q.pri + (q.boost ? q.boost(m) : 0)})).filter(x => ok(x.q)).sort((a,b)=>b.p-a.p || a.i-b.i);
+  let pick = all.slice(0, n);
+  if (n >= 4 && all.length > n){ const rest = all.slice(n - 1); pick = all.slice(0, n - 1).concat([rest[(new Date().getDate() + (S.sid||"").length) % rest.length]]); }
+  return pick.sort((a,b)=>a.i-b.i).map(x=>x.q);
 }
 /* お店に届ける要点：答えの「カテゴリ」と、前向きな言い方 */
 const ASK_CAT = {"カット（メンズ）":"hair","スタイリング（メンズ）":"hair","仕事の髪の決まり（メンズ）":"hair","気になること（メンズ）":"hair","パーマ（メンズ）":"hair","カラー（メンズ）":"hair","眉カット":"hair","お店の雰囲気（メンズ）":"visit","提案（メンズ）":"talk","ダメージの原因":"hair","くせ":"hair","イメチェンのきっかけ":"hair","白髪":"hair","ボリューム":"hair","広がり":"hair","ショート":"hair","提案":"hair",
@@ -2461,7 +2470,7 @@ function valueFit(st, N){
   /* じっくり質問：スタッフが「このお客さん、得意」と選んでいれば上がる（スタッフがその質問に答えているときだけ数える） */
   const jkHits = [];
   Object.entries(N.jk || {}).forEach(([id, a]) => { const mine = (p.jk || {})[id]; if (!Array.isArray(mine)) return;
-    want += .4; if (mine.includes(a.k)){ got += .4; jkHits.push(a); } });
+    want += .4; if (mine.some(k => k === a.k || String(k).split('_')[0] === a.k)){ got += .4; jkHits.push(a); } });   /* スタッフ側の「strict_dark」などは「strict」のお客さんとつながる */
   return {score: want ? Math.max(0, Math.min(1, got / want)) : 0, hits, home, jkHits};
 }
 const tagText = ([k,t]) => (VAL_TXT[k] && VAL_TXT[k][t]) || t;
@@ -2559,6 +2568,7 @@ function renderTalk(){
     document.getElementById("backBtn").disabled = true;
     const o = t.opts[ti];
     S.talk[t.id] = ti; S.say = o.say;
+    if (t.jkLink) S.jk[t.jkLink] = ti;      /* 同じ質問をじっくり質問でもう一度聞かない・スタッフの得意とつなぐ */
     if (o.need.set) Object.entries(o.need.set).forEach(([k, v]) => { if (QUESTIONS.some(q => q.id === k)) S.answers[k] = v;   /* 本編で同じことを聞かない（問題数は減らさない） */ });
     S.need = buildNeed();
     const top = scoreAll(S.answers, S.theme)[0].score;   /* 価値が重なるほど、マッチ率が少しずつ上がる */
