@@ -626,6 +626,11 @@ function staffAvText(st){
   const t = ymdLocal(new Date()), m = ymdLocal(new Date(Date.now()+86400000));
   return Object.keys(by).sort().slice(0,3).map(d => (d===t ? "本日" : d===m ? "明日" : mdLabel(d)) + " " + by[d].join("・")).join("、");
 }
+/* 定休日：closed＝毎週の曜日、closedN＝[[第何週, 曜日], …]（第1・第3月曜など） */
+function closedOn(s, ymd){ const d = new Date(ymd + "T12:00"), dw = d.getDay(), nth = Math.ceil(d.getDate() / 7); return (s.closed||[]).includes(dw) || (s.closedN||[]).some(x => x[0] === nth && x[1] === dw); }
+function closedText(s){ const by = {}; (s.closedN||[]).forEach(x => (by[x[1]] = by[x[1]] || []).push(x[0]));
+  const parts = (s.closed||[]).map(d => "毎週" + DAYS[d] + "曜").concat(Object.keys(by).map(d => by[d].sort().map(k => "第" + k).join("・") + DAYS[d] + "曜"));
+  return parts.length ? parts.join("、") : "なし"; }
 function staffAvHTML(st){ const t = staffAvText(st); return t ? `<div class="availb">${esc(st.name)}さんの空き：${esc(t)}</div>` : ""; }
 function availOf(s){
   const t=ymdLocal(new Date()), m=ymdLocal(new Date(Date.now()+86400000));
@@ -2823,7 +2828,7 @@ function cardHTML(x,i){
         <div class="tags">${s.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}${(s.mood?String(s.mood).split("、"):[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
         ${(s.menus||[]).length ? `<div class="menus"><b>一押しメニュー</b>${s.menus.map((m,mi)=>`<div class="mi ${mi===x.menuIdx?"hit":""}"><div class="mi-h"><span>${mi===x.menuIdx?`<span class="hitb">今回のメニュー</span>`:""}${esc(m.name)}</span><em>${esc(m.price)}</em></div>${m.desc?`<small>${esc(m.desc)}${m.min?`（約${m.min}分）`:""}</small>`:""}</div>`).join("")}<small class="fine">料金は髪の長さなどで変わる場合があります。</small></div>`:""}
         <div class="details">
-          <span>受付 ${s.open}:00〜${s.close}:00 ・ 定休 ${s.closed.length?s.closed.map(d=>DAYS[d]).join("・")+"曜":"なし"}</span>
+          <span>受付 ${s.open}:00〜${s.close}:00 ・ 定休 ${esc(closedText(s))}</span>
           ${(s.appeal||[]).map(a=>`<span><b>${esc(a.label)}：</b>${esc(a.text)}</span>`).join("")}
           ${s.target?`<span><b>こんな人におすすめ：</b>${esc(s.target)}</span>`:""}
           ${other?`<span>もう一人のおすすめ：${esc(other.name)} さん（${esc(other.spec)}）</span>`:""}
@@ -2877,7 +2882,7 @@ function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0
 document.getElementById("mReq").onclick=()=>{
   const r = bookTarget, s = r.salon;
   document.getElementById("fTitle").textContent = `${s.name} に予約リクエスト`;
-  document.getElementById("fSalon").textContent = `担当希望：${r.staff.name}さん ・ 受付 ${s.open}:00〜${s.close}:00 ・ 定休 ${s.closed.length?s.closed.map(d=>DAYS[d]).join("・")+"曜":"なし"}${s.perk?" ・ ※メールでの予約は、LINE予約の特典（"+s.perk+"）の対象外です":""}`;
+  document.getElementById("fSalon").textContent = `担当希望：${r.staff.name}さん ・ 受付 ${s.open}:00〜${s.close}:00 ・ 定休 ${esc(closedText(s))}${s.perk?" ・ ※メールでの予約は、LINE予約の特典（"+s.perk+"）の対象外です":""}`;
   const fm = document.getElementById("fMenu");
   fm.innerHTML = (s.menus||[]).map((m,i)=>`<option value="${i}">${esc(m.name)}（${esc(m.price)}）</option>`).join("") + `<option value="">お店と相談して決める</option>`;
   if (r.menuIdx>=0) fm.value = String(r.menuIdx);
@@ -2922,7 +2927,7 @@ document.getElementById("vForm").onsubmit=async(e)=>{
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("fMail"))) return err("メールアドレスを正しく入力してください。");
   if (!v("fD1") || !v("fT1")) return err("第1希望の日と時間を選んでください。");
   for (const [d,label] of [[v("fD1"),"第1希望"],[v("fD2"),"第2希望"],[v("fD3"),"第3希望"]]){
-    if (d && s.closed.includes(new Date(d+"T12:00").getDay())) return err(`${label}の日は定休日です。別の日を選んでください。`);
+    if (d && closedOn(s, d)) return err(`${label}の日は定休日です（定休：${closedText(s)}）。別の日を選んでください。`);
   }
   if (v("fD2") && !v("fT2")) return err("第2希望の時間を選んでください。");
   if (v("fD3") && !v("fT3")) return err("第3希望の時間を選んでください。");

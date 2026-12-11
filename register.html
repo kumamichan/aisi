@@ -270,6 +270,7 @@ const MENU_CATS = [["cut","カット"],["color","カラー"],["perm","パーマ"
 const OPT = {
   zone: [["center","大通・すすきの"],["station","札幌駅周辺"],["west","円山・西区・琴似"],["south","豊平・平岸・南区"],["east","白石・厚別・新札幌"],["north","北区・東区"]],
   days: ["日","月","火","水","木","金","土"],
+  closedN: ["第1月","第3月","第2月","第4月","第1水","第3水","第2水","第4水","第1火","第3火","第2火","第4火"],
   target: ["10代","20代","30代","40代","50代以上","学生","働く女性","働く男性","子育て中","メンズ"],
   mood: ["落ち着いている","にぎやか・楽しい","隠れ家","上質・高級感","ナチュラル","おしゃれ・最先端","アットホーム"],
   tech: ["カット","ショート・ボブ","レイヤーカット","メンズカット","キッズカット","カラー","透明感カラー","ハイトーン・ブリーチ","インナーカラー","白髪染め・白髪ぼかし","パーマ","縮毛矯正","髪質改善","トリートメント","ヘッドスパ","ヘアアレンジ・セット"],
@@ -527,7 +528,8 @@ function renderSalon(){
       <label class="f">受付開始<select id="open">${opts([...Array(14)].map((_,i)=>[i+7,(i+7)+":00"]), D["受付開始（時）"])}</select></label>
       <label class="f">受付終了<select id="close">${opts([...Array(14)].map((_,i)=>[i+11,(i+11)+":00"]), D["受付終了（時）"])}</select></label>
     </div>
-    <div class="f"><b class="fl">定休日</b>${chips("closed", OPT.days, list(D["定休曜日（例：火、水）"]).map(x=>x.replace("曜","")), true)}</div>
+    <div class="f"><b class="fl">定休日（毎週）</b>${chips("closed", OPT.days, list(D["定休曜日（例：火、水）"]).map(x=>x.replace("曜","")).filter(x=>!/^第/.test(x)), true)}</div>
+    <div class="f"><b class="fl">月によって休む日<small>例：第1・第3月曜が休みなら「第1月」と「第3月」。ほかの曜日はお問い合わせください</small></b>${chips("closedN", OPT.closedN, list(D["定休曜日（例：火、水）"]).filter(x=>/^第/.test(x)), true)}</div>
     <div class="f"${D.solo?" hidden":""}><b class="fl">スタッフの人数</b>
       <div class="row4">${[["スタイリスト数","スタイリスト"],["アシスタント数","アシスタント"],["スパニスト数","スパニスト"],["レセプション数","受付"]].map(([k,l],i)=>`<label class="f"${spaShop() && i<2 ? " hidden" : ""}>${l}<input type="number" id="sc${i}" min="0" max="99" inputmode="numeric" value="${esc(D[k])}"></label>`).join("")}</div></div>`)}
   ${panel("menu", [0].map(i=>`<div class="menu">
@@ -648,7 +650,7 @@ function refreshSalon(){
 function previewSalon(){
   const hl = SALON_STEPS[sStep].hl, v = id => ($(id) && $(id).value || "").trim();
   const H = k => hl===k ? " hl" : "";
-  const closed = chipVal("closed"), f = featVals();
+  const closed = chipVal("closed").map(x=>"毎週"+x).concat(chipVal("closedN")), f = featVals();
   /* 技術・髪の悩みは「〇〇が得意」、過ごし方・便利さはそのまま */
   const good = featList().flatMap(([g,it],gi)=>it.map(x=>[x[0], gi<2 ? x[1]+"が得意" : x[1]])).filter(([k])=>f[k]===1).map(([,l])=>l);
   const cats = chipVal("mc0"), mood = chipVal("mood"), st = (D.staff||[])[0];
@@ -656,7 +658,7 @@ function previewSalon(){
   $("pv").innerHTML = `<article class="pc">
     <div class="pc-ph${H("photo")}">${photo?`<img src="${esc(photo)}" alt="">`:`<span>外観の写真</span>`}</div>
     <div class="pc-h${H("basic")}"><div class="pc-r"><span>いちばんのおすすめ</span><b>92<small>%</small></b></div>
-      <h3>${esc(D.name)}</h3><p>${esc(v("area")||"エリア")} ・ 受付 ${esc(v("open")||"10")}:00〜${esc(v("close")||"19")}:00 ・ 定休 ${closed.length?esc(closed.join("・"))+"曜":"なし"}</p></div>
+      <h3>${esc(D.name)}</h3><p>${esc(v("area")||"エリア")} ・ 受付 ${esc(v("open")||"10")}:00〜${esc(v("close")||"19")}:00 ・ 定休 ${closed.length?esc(closed.join("・").replace(/(第\d)(.)/g,"$1$2曜").replace(/毎週(.)/g,"毎週$1曜")):"なし"}</p></div>
     <div class="pc-b">
       <div class="pc-menu${H("menu")}"><small>今回のメニュー</small><b>${esc(v("m0n")||"一押しメニュー")}</b><em>${esc(v("m0p")||"")}</em>${cats.length?`<span>${esc(cats.join("・"))}</span>`:""}</div>
       <div class="pc-c${H("concept")}">${v("concept")?`<p>${esc(v("concept").slice(0,70))}${v("concept").length>70?"…":""}</p>`:`<p class="ph">お店のひとこと</p>`}<div class="pc-t">${mood.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
@@ -671,7 +673,7 @@ function collectSalon(){
   return {
     "エリア表示":$("area").value, "エリア区分":$("zone").value, "価格表示":$("price").value, "住所":$("addr").value.trim(),
     "スタイリスト数":$("sc0").value, "アシスタント数":$("sc1").value, "スパニスト数":$("sc2").value, "レセプション数":$("sc3").value,
-    "受付開始（時）":$("open").value, "受付終了（時）":$("close").value, "定休曜日（例：火、水）":chipVal("closed"),
+    "受付開始（時）":$("open").value, "受付終了（時）":$("close").value, "定休曜日（例：火、水）":chipVal("closed").concat(document.querySelector('[data-chips="closedN"]') ? chipVal("closedN") : []),
     "予約ページURL":$("book").value, "公式LINE（利用状況）":$("oaStat").value, "メンズが来やすい工夫":document.querySelector('[data-chips="mensFeat"]') ? chipVal("mensFeat") : undefined, "公式LINEの友だち追加URL":$("oaUrl").value.trim(), "公式LINEの友だち追加特典":$("oaPerk").value.trim(), "特典（AISIコードで予約したとき）":$("perk").value, "お店の通知メール":$("mail").value, "タグ（、区切り）":$("tags").value,
     "コンセプト":$("concept").value, "メインターゲット":chipVal("target"), "お店の雰囲気":chipVal("mood"),
     "アピール：立地":$("ap1").value, "アピール：オーナーの考え方":$("ap2").value, "アピール：スタッフ・雰囲気":$("ap3").value,
