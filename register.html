@@ -134,6 +134,29 @@ textarea{min-height:84px;resize:vertical}
 .stepnav button.ok i{background:var(--ok);color:#fff}
 .stepnav button.on{background:var(--night-2);color:#fff;border-color:var(--night-2);font-weight:700}
 .stepnav button.opt{border-style:dashed}
+.stepnav button.pubnav{border-color:var(--accent);background:#fbf4e6;font-weight:700}
+.stepnav button.pubnav.on{background:var(--accent);color:var(--accent-ink,#2a2112);border-color:var(--accent)}
+.wiz.onpub{grid-template-columns:minmax(0,1fr)}.wiz.onpub>.pv{display:none}
+.pubwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.pubwrap{grid-template-columns:minmax(0,1fr)}}
+.pubh{margin:0 0 6px;font-size:.78rem;color:var(--ink-soft);font-weight:700;letter-spacing:.05em}
+.pst{display:grid;gap:8px}
+.pst-c{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.pst-c img,.pst-c .av0{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#e8e3d8;display:grid;place-items:center;font-weight:700;color:#7b7466}
+.pst-c b{font-size:.95rem}.pst-c small{color:var(--ink-soft);margin-left:6px}
+.pst-c p{margin:3px 0 0;font-size:.8rem;line-height:1.55}
+.pst-c .sp{color:#8a6a2e;font-weight:700}
+.pst-c.no{opacity:.55}.pst-c.no .why{color:#b5523b;font-weight:700}
+.pubck{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pubck li{display:flex;gap:8px;align-items:center;font-size:.88rem}
+.pubck li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e8e3d8;font-size:.75rem;flex:none}
+.pubck li.ok i{background:var(--ok);color:#fff}
+.pubbar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.pubbar .big{font-size:1rem;padding:14px;width:100%}
+.pubbar .note{margin:0;font-size:.8rem;color:var(--ink-soft);line-height:1.6}
+.pubon{background:#e9f6ef;border:1px solid var(--ok);border-radius:12px;padding:14px;font-weight:700;line-height:1.6}
+.pubon small{display:block;font-weight:400;color:var(--ink-soft);margin-top:4px}
+.pubwarn{background:#fdf1e6;border:1px solid var(--warn);border-radius:12px;padding:12px;font-size:.88rem}
 .wiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .panels{display:grid;gap:16px;min-width:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
@@ -463,8 +486,10 @@ const SALON_STEPS = [
   {k:"concept", t:"ひとこと", hl:"concept", say:"<b>お店をひとことで</b>言うと？　雰囲気もタップで選んで。結果カードの紹介文になるよ。"},
   {k:"feat", t:"得意なこと", hl:"feat", say:"<b>得意なものだけタップ</b>して。していないものは2回タップ。ここが「このお店をすすめる理由」になるよ。"},
   {k:"more", t:"もっと選ばれるために", hl:"", say:"ここからは<b>あとからでも大丈夫</b>。入れるほど、お客さまとの共通点が見つかりやすくなるよ。"},
-  {k:"staff", t:"スタッフを招待", hl:"staff", say:"最後に、<b>スタッフの名前を追加して、招待</b>しよう。スタッフは自分のスマホで、自分のことを入力するよ。"}
+  {k:"staff", t:"スタッフを招待", hl:"staff", say:"次は、<b>スタッフの名前を追加して、招待</b>しよう。スタッフは自分のスマホで、自分のことを入力するよ。"},
+  {k:"preview", t:"プレビューと掲載", hl:"", say:"最後に、<b>お客さまからどう見えるか</b>を確かめよう。準備がそろったら「この内容で掲載する」を押すと、診断結果に出るようになるよ。"}
 ];
+const PUB_I = 7, STAFF_I = 6;
 let sStep = 0;
 /* 「診断に出る準備」チェックリスト（必要なもの5つ） */
 function salonChecks(){
@@ -491,10 +516,10 @@ function renderSalon(){
     return `<section class="panel" data-step="${k}" ${i===sStep?"":"hidden"}>${aisiSay(st.say)}${inner}
       <div class="nav">${i>0?`<button class="btn sub" type="button" data-go="${i-1}">← 戻る</button>`:"<span></span>"}${i<SALON_STEPS.length-1?`<button class="btn" type="button" data-go="${i+1}">保存して次へ →</button>`:`<button class="btn" type="button" data-go="0">保存して最初の画面へ</button>`}</div></section>`; };
   $("app").innerHTML = `
-  ${flow3(sStep===6?2:1)}
+  ${flow3(sStep>=6?2:1)}
   <div class="checks" id="checks"></div>
-  <nav class="stepnav" id="stepnav">${SALON_STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===sStep?"on":""} ${i>=5?"opt":""}">${i<5?`<i>${i+1}</i>`:""}${esc(s.t)}</button>`).join("")}</nav>
-  <div class="wiz">
+  <nav class="stepnav" id="stepnav">${SALON_STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===sStep?"on":""} ${i===5||i===6?"opt":""} ${i===PUB_I?"pubnav":""}">${i<5?`<i>${i+1}</i>`:""}${esc(s.t)}</button>`).join("")}</nav>
+  <div class="wiz${sStep===PUB_I?" onpub":""}">
   <div class="panels">
   ${panel("photo", `
     <div class="photos">${[0,1,2].map(i=>`<div class="ph-slot ${i?"opt":""}">
@@ -586,6 +611,7 @@ function renderSalon(){
       <label class="pub"><input type="checkbox" data-on="${i}" ${s.on?"checked":""}> 診断に出す</label></div>
       <div class="acts"><button class="btn sub" type="button" data-copy="${esc(s.url)}">入力リンクをコピー</button></div></div>`; }).join("") || `<p class="tip">まだスタッフがいません。上の欄から名前を追加してください。</p>`}</div>
     <p class="tip"><b>スタッフが辞めたとき</b>は、サロンさま窓口LINEで「スタッフの管理」と送り、その人の「外す」を押してください（ここで「診断に出す」を外すだけでは、LINEの登録は残ります）。</p>`)}
+  ${panel("preview", `<div id="pubBox"></div>`)}
   </div>
   <aside class="pv"><p class="pv-h">お客さまには、こう見えます</p><div id="pv"></div></aside>
   </div>`;
@@ -626,8 +652,9 @@ async function goStep(i, fromNav){
   if (fromNav || dirtyNow()) await doSave(true);
   sStep = Math.max(0, Math.min(SALON_STEPS.length-1, i));
   document.querySelectorAll(".panel").forEach(p=>p.hidden = p.dataset.step !== SALON_STEPS[sStep].k);
+  const wz = document.querySelector(".wiz"); if (wz) wz.classList.toggle("onpub", sStep===PUB_I);
   document.querySelectorAll("#stepnav button").forEach((b,j)=>b.classList.toggle("on", j===sStep));
-  const f = document.querySelector(".flow3"); if (f) f.outerHTML = flow3(sStep===6?2:1);
+  const f = document.querySelector(".flow3"); if (f) f.outerHTML = flow3(sStep>=6?2:1);
   refreshSalon(); window.scrollTo({top:0, behavior:"smooth"});
 }
 function showQr(){
@@ -641,21 +668,24 @@ function showQr(){
 /* チェックリストと見本カードを、入力に合わせて描き直す */
 function refreshSalon(){
   const c = salonChecks(), left = c.filter(x=>!x[2]).length;
-  $("checks").innerHTML = `<b>${left ? `診断に出る準備：あと${left}つ` : "診断に出る準備ができました"}</b>${left ? "" : "<small>運営が確認して、診断に出します（もう出ているお店は、保存するとすぐ反映されます）</small>"}
+  $("checks").innerHTML = `<b>${left ? `診断に出る準備：あと${left}つ` : "診断に出る準備ができました"}</b>${left ? "" : (D.pub && D.pub.listed ? "<small>診断に出ています。直した内容は、保存するとすぐ反映されます</small>" : "<small>最後の「プレビューと掲載」で見え方を確かめて、掲載できます</small>")}
     <div>${c.map(([k,l,ok])=>`<button type="button" class="ck ${ok?"ok":""}" data-go="${SALON_STEPS.findIndex(s=>s.k===k)}">${ok?"✓":"・"} ${esc(l)}</button>`).join("")}</div>`;
   $("checks").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
   document.querySelectorAll("#stepnav button").forEach((b,j)=>{ const ck = c.find(x=>x[0]===SALON_STEPS[j].k); b.classList.toggle("ok", !!(ck && ck[2])); });
   previewSalon();
 }
 function previewSalon(){
-  const hl = SALON_STEPS[sStep].hl, v = id => ($(id) && $(id).value || "").trim();
+  $("pv").innerHTML = salonCardHtml(SALON_STEPS[sStep].hl);
+  if (sStep===PUB_I) renderPub();
+}
+function salonCardHtml(hl){
+  const v = id => ($(id) && $(id).value || "").trim();
   const H = k => hl===k ? " hl" : "";
   const closed = chipVal("closed").map(x=>"毎週"+x).concat(chipVal("closedN")), f = featVals();
-  /* 技術・髪の悩みは「〇〇が得意」、過ごし方・便利さはそのまま */
   const good = featList().flatMap(([g,it],gi)=>it.map(x=>[x[0], gi<2 ? x[1]+"が得意" : x[1]])).filter(([k])=>f[k]===1).map(([,l])=>l);
-  const cats = chipVal("mc0"), mood = chipVal("mood"), st = (D.staff||[])[0];
+  const cats = chipVal("mc0"), mood = chipVal("mood"), st = (D.staff||[]).find(x=>x.on&&x.ready) || (D.staff||[])[0];
   const photo = D.photos && D.photos[0];
-  $("pv").innerHTML = `<article class="pc">
+  return `<article class="pc">
     <div class="pc-ph${H("photo")}">${photo?`<img src="${esc(photo)}" alt="">`:`<span>外観の写真</span>`}</div>
     <div class="pc-h${H("basic")}"><div class="pc-r"><span>いちばんのおすすめ</span><b>92<small>%</small></b></div>
       <h3>${esc(D.name)}</h3><p>${esc(v("area")||"エリア")} ・ 受付 ${esc(v("open")||"10")}:00〜${esc(v("close")||"19")}:00 ・ 定休 ${closed.length?esc(closed.join("・").replace(/(第\d)(.)/g,"$1$2曜").replace(/毎週(.)/g,"毎週$1曜")):"なし"}</p></div>
@@ -666,6 +696,52 @@ function previewSalon(){
       <div class="pc-st${H("staff")}"><span class="av">${st&&st.name?esc(st.name[0]):"?"}</span><span>担当：${st?esc(st.name)+" さん":"スタッフ"}<small>スタッフが自分で入力します</small></span></div>
       <div class="pc-btn">${st?esc(st.name)+"さんで予約する":"予約する"}</div>
     </div></article>`;
+}
+/* ---- プレビューと掲載 ---- */
+let pubAsk = false;
+function renderPub(){
+  const box = $("pubBox"); if (!box) return;
+  const P = D.pub || {}, c = salonChecks(), leftL = c.filter(x=>!x[2]).map(x=>x[1]);
+  const shown = (D.staff||[]).filter(s=>s.on);
+  const staffHtml = shown.map(s=>{
+    const ok = s.ready && (D.solo || s.line==="ok");
+    const why = s.line!=="ok" && !D.solo ? "LINE登録がまだ" : !s.photo ? "顔写真がまだ" : !s.spec ? "得意なことがまだ" : !s.word ? "ひとことがまだ（AISIとの会話の最後に入ります）" : "";
+    return `<div class="pst-c ${ok?"":"no"}">${s.face?`<img src="${esc(s.face)}" alt="">`:`<span class="av0">${esc((s.name||"?")[0])}</span>`}
+      <div><b>${esc(s.name)} さん</b>${s.years?`<small>歴${esc(s.years)}年</small>`:""}
+      ${s.specText?`<p class="sp">得意：${esc(s.specText)}</p>`:""}${s.word?`<p>${esc(s.word)}</p>`:""}
+      ${ok?"":`<p class="why">まだ診断に出ません：${esc(why)}</p>`}</div></div>`; }).join("") || `<p class="tip">診断に出すスタッフがいません。「スタッフを招待」から追加してください。</p>`;
+  const items = [
+    ["お店の情報（必要な5つ）", !leftL.length, leftL.length ? "あと：" + leftL.join("・") : ""],
+    ["管理者のLINE登録", !!P.owner, P.owner ? "" : "サロンさま窓口LINEで登録コードを送ってください"],
+    [D.solo ? "あなたのプロフィール（顔写真・得意なこと・ひとこと）" : "スタッフの準備（1人以上）", !!P.staff, D.solo ? "" : `準備OK ${P.readyN||0}／${P.staffN||0}人`]
+  ];
+  const allOk = items.every(x=>x[1]);
+  let act;
+  if (P.listed) act = `<div class="pubon">✅ 診断に出ています<small>予約はサロンさま窓口LINEに届きます。内容を直したら「保存」を押すだけで、すぐ反映されます。</small></div>`;
+  else if (P.block) act = `<div class="pubwarn">${esc(P.block)}</div>`;
+  else if (pubAsk) act = `<div class="pubbar"><p class="note"><b>この内容で掲載しますか？</b><br>掲載すると、お客さまの診断結果にお店が出るようになり、予約リクエストが届き始めます。</p>
+      <button class="btn big" type="button" id="pubGo">掲載する</button><button class="btn sub" type="button" id="pubNo">やめる</button></div>`;
+  else act = `<div class="pubbar"><button class="btn big" type="button" id="pubBtn" ${allOk?"":"disabled"}>この内容で掲載する</button>
+      <p class="note">${allOk ? "押すと、すぐに診断結果に出るようになります。" : "上の ✓ がすべてそろうと押せます。"}</p></div>`;
+  box.innerHTML = `<div class="pubwrap">
+    <div><p class="pubh">お店のカード（診断結果）</p>${salonCardHtml("")}</div>
+    <div style="display:grid;gap:14px">
+      <div><p class="pubh">${D.solo?"あなたのプロフィール":"担当スタッフ（お客さまが選びます）"}</p><div class="pst">${staffHtml}</div></div>
+      <div><p class="pubh">掲載の準備</p><ul class="pubck">${items.map(([l,ok,n])=>`<li class="${ok?"ok":""}"><i>${ok?"✓":"・"}</i><span>${esc(l)}${n?`<small style="display:block;color:var(--ink-soft)">${esc(n)}</small>`:""}</span></li>`).join("")}</ul></div>
+      ${act}
+    </div></div>`;
+  if ($("pubBtn")) $("pubBtn").onclick = ()=>{ pubAsk = true; renderPub(); };
+  if ($("pubNo")) $("pubNo").onclick = ()=>{ pubAsk = false; renderPub(); };
+  if ($("pubGo")) $("pubGo").onclick = async ()=>{
+    $("pubGo").disabled = true; $("pubGo").textContent = "掲載しています…";
+    if (dirtyNow()) await doSave(true);
+    const r = await api({type:"publish", key:KEY});
+    pubAsk = false;
+    if (r && r.pub) D.pub = r.pub;
+    if (r && r.ok){ $("msg").className="msg ok"; $("msg").textContent = r.already ? "すでに診断に出ています。" : "掲載しました！お客さまの診断結果に出るようになりました。"; }
+    else { $("msg").className="msg err"; $("msg").textContent = (r && r.msg) ? "まだ掲載できません：" + r.msg : "掲載できませんでした。電波の良いところで、もう一度お試しください。"; }
+    refreshSalon();
+  };
 }
 function collectSalon(){
   /* 「ふつう」に戻したものは0.5で送る（前に得意・していないにしていたとき） */
@@ -1304,7 +1380,8 @@ async function load(){
     D = await r.json();
   }catch(e){ D=null; }
   if (!D || !D.ok){ $("title").textContent="ページを開けませんでした"; $("app").innerHTML=`<div class="center">リンクが古いか、間違っている可能性があります。「ぴたリスト サロン窓口」のメニューから、もう一度開いてください。</div>`; return; }
-  if (MODE==="salon" && location.hash==="#invite") sStep = SALON_STEPS.length - 1;
+  if (MODE==="salon" && location.hash==="#invite") sStep = STAFF_I;
+  if (MODE==="salon" && location.hash==="#preview") sStep = PUB_I;
   MODE==="salon" ? renderSalon() : renderStaff();
   $("bottom").hidden=false;
   /* LINEの「プロフィール入力」→「続きから答える」（?go=next）：最初の3つが終わっていればAISIとの会話を、まだ答えていない最初の質問から開く */
