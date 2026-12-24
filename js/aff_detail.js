@@ -6,7 +6,10 @@
   var POP_KR = ["BTS", "SEVENTEEN", "Stray Kids", "TWICE", "NewJeans", "LE SSERAFIM", "aespa", "IVE", "BLACKPINK", "ENHYPEN", "NCT", "ILLIT"];
   var ROCK = ["ONE OK ROCK", "SUPER BEAVER", "[Alexandros]", "BUMP OF CHICKEN", "RADWIMPS", "ELLEGARDEN", "10-FEET", "マキシマム ザ ホルモン", "サカナクション", "ハンバート ハンバート"];
   var IDOL = ["Snow Man", "SixTONES", "King & Prince", "なにわ男子", "timelesz", "Travis Japan", "嵐", "乃木坂46", "櫻坂46", "日向坂46", "=LOVE", "FRUITS ZIPPER", "BE:FIRST", "JO1", "INI"];
-  var WORKS = ["名探偵コナン", "ONE PIECE", "呪術廻戦", "鬼滅の刃", "【推しの子】", "SPY×FAMILY", "ポケモン", "スラムダンク", "ハイキュー!!", "ゴールデンカムイ", "スプラトゥーン", "モンスターハンター"];
+  /* アニメ・マンガの作品（ゲームは GAMES に分ける） */
+  var WORKS = ["名探偵コナン", "ONE PIECE", "呪術廻戦", "鬼滅の刃", "【推しの子】", "SPY×FAMILY", "葬送のフリーレン", "薬屋のひとりごと", "チェンソーマン", "ブルーロック", "ハイキュー!!", "スラムダンク", "進撃の巨人", "僕のヒーローアカデミア", "ゴールデンカムイ", "ポケモン", "ちいかわ"];
+  /* ゲーム（定番から、音ゲー・ソシャゲ・格ゲーなど少しニッチなものまで） */
+  var GAMES = ["スプラトゥーン", "モンスターハンター", "ポケモン", "あつまれ どうぶつの森", "マリオカート", "大乱闘スマッシュブラザーズ", "ゼルダの伝説", "ドラゴンクエスト", "ファイナルファンタジー", "桃太郎電鉄", "太鼓の達人", "maimai・CHUNITHM（音ゲー）", "プロセカ", "ウマ娘", "ブルーアーカイブ", "学園アイドルマスター", "原神", "崩壊：スターレイル", "モンスターストライク", "パズドラ", "ポケモンGO", "Apex Legends", "VALORANT", "フォートナイト", "ストリートファイター6", "雀魂（麻雀）", "マインクラフト", "ポケポケ"];
   var D = {
     /* 好きな音楽 */
     "music:J-POP":        { q: "J-POPだと、よく聴くのは？", opts: POP_JP, common: "好きなアーティストが同じ" },
@@ -20,12 +23,12 @@
     "oshi:アイドル":            { q: "推しのアイドルは？", opts: IDOL.concat(POP_KR.slice(0, 6)), common: "推しが同じ" },
     "oshi:アーティスト・バンド": { q: "推しのアーティストは？", opts: POP_JP.slice(0, 8).concat(ROCK.slice(0, 4)), common: "推しが同じ" },
     "oshi:スポーツ":            { q: "推しのチーム・選手は？", opts: ["北海道日本ハムファイターズ", "北海道コンサドーレ札幌", "レバンガ北海道", "ヴォレアス北海道", "大谷翔平", "羽生結弦"], common: "推しが同じ" },
-    "oshi:アニメ・ゲーム":      { q: "推しの作品は？", opts: WORKS, common: "推しの作品が同じ" },
+    "oshi:アニメ・ゲーム":      { q: "推しの作品は？", opts: WORKS.concat(GAMES.slice(0, 18).filter(function (x) { return WORKS.indexOf(x) < 0; })), common: "推しの作品が同じ" },
     "oshi:俳優":                { q: "推しの俳優さんは？", opts: [], common: "推しが同じ" },
     "oshi:YouTuber・配信者":    { q: "推しのYouTuber・配信者は？", opts: [], common: "推しが同じ" },
     "oshi:その他":              { q: "推しはだれ？（なに？）", opts: [], common: "推しが同じ" },
     /* 趣味（よく行く場所は聞かない。作品・ゲームなど「名前」で共通点になるものだけ） */
-    "hobby:ゲーム":               { q: "よく遊ぶゲームは？", opts: ["スプラトゥーン", "モンスターハンター", "ポケモン", "あつまれ どうぶつの森", "マリオカート", "原神", "Apex Legends", "フォートナイト"], common: "よく遊ぶゲームが同じ" },
+    "hobby:ゲーム":               { q: "よく遊ぶゲームは？", opts: GAMES, common: "よく遊ぶゲームが同じ" },
     "hobby:アニメ・マンガ":       { q: "好きな作品は？", opts: WORKS, common: "好きな作品が同じ" },
     "hobby:映画・ドラマ":         { q: "よく観るのは？", opts: ["邦画", "洋画", "韓国ドラマ", "海外ドラマ", "日本のドラマ", "アニメ映画", "ドキュメンタリー"], common: "よく観るものが同じ" },
     /* ペット */

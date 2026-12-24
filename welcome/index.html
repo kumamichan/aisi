@@ -14,14 +14,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: お客さま向けLP。問いかけ → ぴたリストとは → 特長 → 使い方（画面） → LINE予約 → 安心 → 500円引き → よくある質問 → 個人情報 → もう一度ボタン */
 :root{
-  --night:#141a26; --night-2:#1e2738; --paper:#f3f1ec; --sand:#e9e4d9; --card:#fbfaf7; --ink:#1b2130; --soft:#4a5263; --mist:#c9ced8;
-  --line:#ddd8cd; --gold:#cfa968; --gold-hi:#e2b866; --gold-ink:#8a6a2e; --accent:#b4441c; --mark:#f2c9a8; --green:#06c755;
-  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --night:#2f5e53; --night-2:#3a6d61; --paper:#f4f9f2; --sand:#e4f0e3; --card:#fcfdfa; --ink:#2d3d38; --soft:#56685f; --mist:#d4e8de;
+  --line:#d5e6d4; --gold:#f0c36a; --gold-hi:#f6d48a; --gold-ink:#a8742a; --accent:#e07a5f; --mark:#fbd9c6; --green:#06c755;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -52,7 +52,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;text-decoration:none;white-space:nowrap;border-radius:999px;padding:16px 30px;font-size:1.05rem;transition:transform .2s,box-shadow .2s}
-.btn.main{background:var(--gold);color:#241b0c;box-shadow:0 10px 24px rgba(207,169,104,.35)}
+.btn.main{background:var(--gold);color:#241b0c;box-shadow:0 10px 24px rgba(240,195,106,.35)}
 .btn.line{background:var(--green);color:#fff}
 .btn.ghost{border:1.5px solid var(--gold);color:inherit;padding:14px 24px;font-size:.95rem}
 @media (hover:hover){.btn:hover{transform:translateY(-2px)}}
@@ -60,18 +60,18 @@ h2 em{font-style:normal;color:var(--accent)}
 .say{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px;font-family:var(--display);font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18)}
 
 /* hero */
-.hero{background:radial-gradient(circle at 80% 35%,#2b3653 0%,var(--night) 60%);color:var(--paper);padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,96px);overflow:hidden}
+.hero{background:radial-gradient(circle at 80% 35%,#4f8a7b 0%,var(--night) 60%);color:var(--paper);padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,96px);overflow:hidden}
 .hero .cols{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr)}
 .hero .tag{display:inline-block;font-size:.78rem;letter-spacing:.24em;color:var(--gold);font-weight:700;margin:0 0 18px}
 .hero h1{font-family:var(--display);margin:0;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
 .hero h1 .q1{display:block;font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:700}
 .hero h1 .q2{display:block;font-size:clamp(2.3rem,7vw,4.6rem);font-weight:800;color:var(--gold-hi);margin:6px 0}
 .hero h1 .q3{display:block;font-size:clamp(1.6rem,4.4vw,2.8rem);font-weight:800}
-.hero .sub{font-size:clamp(1rem,2.2vw,1.2rem);margin:24px 0 0;color:#e5e1d8;max-width:620px}
+.hero .sub{font-size:clamp(1rem,2.2vw,1.2rem);margin:24px 0 0;color:#4d6159;max-width:620px}
 .hero .sub b{color:var(--gold-hi)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.pills span{border:1px solid rgba(207,169,104,.6);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--paper)}
+.pills span{border:1px solid rgba(240,195,106,.6);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--paper)}
 .hero .fig{position:relative;justify-self:center}
 .hero .fig::before{content:"";position:absolute;inset:6% -28%;border:2px solid var(--gold);border-radius:50%;opacity:.28}
 .hero .fig img{position:relative;height:clamp(340px,50vw,580px);width:auto}
@@ -98,7 +98,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .safe-main b{color:var(--gold-hi)}
 
 /* perk */
-.perk{background:linear-gradient(135deg,#1e2738,#2c3754);color:var(--paper);border-radius:28px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;overflow:hidden}
+.perk{background:linear-gradient(135deg,#3a6d61,#4a8374);color:var(--paper);border-radius:28px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;overflow:hidden}
 .perk .big{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,10vw,6.4rem);line-height:1;color:var(--gold-hi);margin:8px 0}
 .perk .big small{font-size:.38em;color:var(--paper)}
 .perk p{margin:0;color:var(--mist)}
@@ -128,7 +128,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--mist)}
 
 /* 下に固定のボタン（スマホ） */
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,26,38,.92);backdrop-filter:blur(8px);display:none;z-index:10;transform:translateY(110%);transition:transform .3s}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(47,94,83,.92);backdrop-filter:blur(8px);display:none;z-index:10;transform:translateY(110%);transition:transform .3s}
 .sticky.on{transform:none}
 .sticky .btn{width:100%;padding:14px}
 
@@ -146,6 +146,19 @@ footer a{color:var(--mist)}
   body{padding-bottom:76px}
   .safe-main{flex-direction:column;align-items:flex-start}
 }
+
+/* ===== ぽろ（雪どけの森）配色：やわらかいミント×空色、丸ゴシック ===== */
+:root{--night:#dcefe5;--night-2:#ffffff;--night-3:#eef7f1}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+.dark,.hero,.card.ink,.safe-main,.perk,footer,.tr-band,.tr-top,.tr-md{--paper:#2d3d38;--mist:#5c6f66;--gold:#c27c1e;--gold-hi:#d99032;--steel:#5d8fa0;color:#2d3d38}
+.card.ink,.safe-main,.perk{background:#fff;box-shadow:0 10px 28px rgba(63,116,102,.10);border-color:#d5e6d4}
+.dark,.hero,footer,.tr-band{background:linear-gradient(160deg,#e6f5ec 0%,#d7eef0 100%)!important}
+.hero{background:radial-gradient(circle at 76% 40%,#ffffff 0%,#e9f6ee 42%,#d6edef 100%)!important}
+footer{color:#5c6f66!important}
+.tr-top{background:#e6f5ec!important;color:#2d3d38!important}
+h1,h2,h3{letter-spacing:.02em}
+.perk{background:linear-gradient(135deg,#ffffff,#eef8f2)!important}
+.btn.main{background:#f2c46d!important;color:#3d2c10!important;box-shadow:0 8px 20px rgba(214,160,60,.28)}
 </style>
 <script src="../js/bx.js"></script>
 </head>
@@ -155,12 +168,12 @@ footer a{color:var(--mist)}
 <header class="hero">
   <div class="wrap cols">
     <div>
-<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(217,183,122,.7);background:rgba(217,183,122,.14);color:#f3e6c8;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#d9b77a;color:#241b0c;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
+<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(217,183,122,.7);background:rgba(217,183,122,.14);color:#2d3d38;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#d9b77a;color:#241b0c;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
       <p class="tag">ぴたリスト ｜ 札幌の美容室さがし</p>
       <h1><span class="q1">自分にぴったりの</span><span class="q2">美容室、<wbr>スタッフ。</span><span class="q3">見つかっていますか？</span></h1>
       <p class="sub"><b>ぽろの質問に答えるだけ。</b><br>あなたにぴったりの美容室と、担当のスタッフへ導きます。</p>
       <div class="pills"><span>無料</span><span>会員登録なし</span><span>LINE予約で500円引き</span></div>
-      <p style="margin:14px 0 0;color:#e5e1d8;font-size:.92rem">いまは<b style="color:var(--gold-hi)">デモ体験版</b>を公開中。2027年2月15日（月）から、札幌のお店の予約がスタートします。それまで、何回でも診断を試してみてください。</p>
+      <p style="margin:14px 0 0;color:#4d6159;font-size:.92rem">いまは<b style="color:var(--gold-hi)">デモ体験版</b>を公開中。2027年2月15日（月）から、札幌のお店の予約がスタートします。それまで、何回でも診断を試してみてください。</p>
       <div class="cta">
         <a class="btn main" href="../">ぴたリストを体験してみる（無料）</a>
         <a class="btn ghost" href="#how">どんなサービス？</a>
@@ -249,7 +262,7 @@ footer a{color:var(--mist)}
     <p class="eyebrow">安心してお使いいただくために</p>
     <h2>予約が確定するまで、<br><em>あなたの情報は<wbr>お店に届きません。</em></h2>
     <div class="safe-main">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#e2b866" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.4" fill="#e2b866"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f6d48a" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.4" fill="#f6d48a"/></svg>
       <p>お名前・電話番号は、<b>あなたが予約を確定したときにだけ</b>、そのお店に伝わります。<br>リクエストの段階でお店に届くのは、希望の日時・メニュー・担当者だけ。途中でやめても、<b>あなたの情報がお店に渡ることはありません。</b></p>
     </div>
     <div class="grid3">

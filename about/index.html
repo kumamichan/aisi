@@ -14,14 +14,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: スライド「ご紹介資料」と同じ順番の1枚LP。暗い章と明るい章を交互に、キーワードは大きく色を変える */
 :root{
-  --night:#141a26; --night-2:#1e2738; --paper:#f3f1ec; --sand:#e9e4d9; --card:#fbfaf7; --ink:#1b2130; --soft:#4a5263; --mist:#c9ced8;
-  --line:#ddd8cd; --gold:#cfa968; --gold-hi:#e2b866; --gold-ink:#8a6a2e; --accent:#b4441c; --mark:#f2c9a8; --line-green:#06c755;
-  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --night:#2f5e53; --night-2:#3a6d61; --paper:#f4f9f2; --sand:#e4f0e3; --card:#fcfdfa; --ink:#2d3d38; --soft:#56685f; --mist:#d4e8de;
+  --line:#d5e6d4; --gold:#f0c36a; --gold-hi:#f6d48a; --gold-ink:#a8742a; --accent:#e07a5f; --mark:#fbd9c6; --line-green:#06c755;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -67,7 +67,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* hero */
-.hero{background:radial-gradient(circle at 78% 40%,#2a3550 0%,var(--night) 62%);color:var(--paper);padding:clamp(56px,8vw,96px) 0;overflow:hidden}
+.hero{background:radial-gradient(circle at 78% 40%,#4f8a7b 0%,var(--night) 62%);color:var(--paper);padding:clamp(56px,8vw,96px) 0;overflow:hidden}
 .hero .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr)}
 .hero .en{font-size:.82rem;letter-spacing:.3em;color:var(--gold);font-weight:700;margin:0}
 @media (max-width:520px){.hero .en{font-size:.72rem;letter-spacing:.14em}}
@@ -152,7 +152,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 }
 
 /* 初回キャンペーン */
-.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #c9a35c;border-radius:14px;background:#fffaf0;color:#1b2130}
+.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #c9a35c;border-radius:14px;background:#fffaf0;color:#2d3d38}
 .camp .badge{position:absolute;top:-13px;left:18px;background:#c9a35c;color:#241b0c;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 12px;white-space:nowrap}
 .camp h3{margin:2px 0 10px;font-size:clamp(1.3rem,4.6vw,1.7rem);line-height:1.4}
 .camp h3 em{font-style:normal;color:#9a5a24}
@@ -162,49 +162,49 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 </style>
 <style>
 /* ===== アプリ体験の案内（帯・右下ボタン・モーダル） ===== */
-.tr-band{background:linear-gradient(135deg,#1e2738,#2c3754);color:#f3f1ec;padding:clamp(40px,6vw,64px) 0}
+.tr-band{background:linear-gradient(135deg,#3a6d61,#4a8374);color:#2d3d38;padding:clamp(40px,6vw,64px) 0}
 .tr-in{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(20px,4vw,48px);align-items:center}
-.tr-k{font-size:.78rem;font-weight:700;letter-spacing:.24em;color:#cfa968;margin:0 0 10px}
-.tr-h{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.4;margin:0;word-break:keep-all;overflow-wrap:anywhere}
-.tr-h em{font-style:normal;color:#e2b866}
-.tr-p{color:#c9ced8;margin:14px 0 0;line-height:1.8}
+.tr-k{font-size:.78rem;font-weight:700;letter-spacing:.24em;color:#4d6159;margin:0 0 10px}
+.tr-h{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.4;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.tr-h em{font-style:normal;color:#4d6159}
+.tr-p{color:#4d6159;margin:14px 0 0;line-height:1.8}
 .tr-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.tr-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:15px 28px;background:#cfa968;color:#241b0c;box-shadow:0 10px 24px rgba(207,169,104,.35);transition:transform .2s}
-.tr-btn.sub{background:transparent;color:#f3f1ec;border:1.5px solid #cfa968;box-shadow:none;padding:13px 22px}
+.tr-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:15px 28px;background:#f0c36a;color:#241b0c;box-shadow:0 10px 24px rgba(240,195,106,.35);transition:transform .2s}
+.tr-btn.sub{background:transparent;color:#2d3d38;border:1.5px solid #f0c36a;box-shadow:none;padding:13px 22px}
 @media (hover:hover){.tr-btn:hover{transform:translateY(-2px)}}
 .tr-btn svg{width:20px;height:20px;flex:none}
 .tr-phone{justify-self:center;width:min(230px,100%);border-radius:28px;background:#0c111c;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.4);cursor:pointer;position:relative;border:0}
 .tr-phone img{border-radius:22px;width:100%;height:330px;object-fit:cover;object-position:top;display:block}
-.tr-phone span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#cfa968;color:#241b0c;font-weight:700;font-size:.82rem;border-radius:999px;padding:6px 14px;white-space:nowrap}
-.tr-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:.92rem;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 12px;background:#141a26;color:#f3f1ec;box-shadow:0 12px 28px rgba(0,0,0,.35);border:1.5px solid #cfa968;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.tr-phone span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#f0c36a;color:#241b0c;font-weight:700;font-size:.82rem;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.tr-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:.92rem;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 12px;background:#2f5e53;color:#2d3d38;box-shadow:0 12px 28px rgba(0,0,0,.35);border:1.5px solid #f0c36a;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
 .tr-fab.on{opacity:1;transform:none;pointer-events:auto}
-.tr-fab i{width:34px;height:34px;border-radius:50%;background:#cfa968 url("../img/chara/poro_open.webp") center 8%/180% no-repeat;flex:none;position:relative}
-.tr-fab i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #cfa968;animation:trpulse 2s infinite}
+.tr-fab i{width:34px;height:34px;border-radius:50%;background:#f0c36a url("../img/chara/poro_open.webp") center 8%/180% no-repeat;flex:none;position:relative}
+.tr-fab i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #f0c36a;animation:trpulse 2s infinite}
 @keyframes trpulse{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.4)}}
 .tr-ov{position:fixed;inset:0;z-index:60;background:rgba(10,14,22,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
 .tr-ov.on{display:flex}
-.tr-md{background:#f3f1ec;color:#1b2130;border-radius:22px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.tr-top{background:#141a26;color:#f3f1ec;padding:24px 26px 22px;display:flex;gap:16px;align-items:center}
-.tr-top img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#1e2738;flex:none}
-.tr-top b{display:block;font-family:"Shippori Mincho B1",serif;font-size:1.3rem;line-height:1.4}
-.tr-top small{color:#c9ced8}
-.tr-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#f3f1ec;font-size:1.3rem;cursor:pointer}
+.tr-md{background:#f4f9f2;color:#2d3d38;border-radius:22px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.tr-top{background:#2f5e53;color:#2d3d38;padding:24px 26px 22px;display:flex;gap:16px;align-items:center}
+.tr-top img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#3a6d61;flex:none}
+.tr-top b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:1.3rem;line-height:1.4}
+.tr-top small{color:#4d6159}
+.tr-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#2d3d38;font-size:1.3rem;cursor:pointer}
 .tr-body{padding:22px 26px 26px;display:grid;gap:18px}
 .tr-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tr-steps div{background:#fbfaf7;border:1px solid #ddd8cd;border-radius:14px;padding:14px}
-.tr-steps b{display:block;font-family:"Shippori Mincho B1",serif;color:#b4441c;font-size:1.3rem}
+.tr-steps div{background:#fcfdfa;border:1px solid #d5e6d4;border-radius:14px;padding:14px}
+.tr-steps b{display:block;font-family:"Zen Maru Gothic",sans-serif;color:#e07a5f;font-size:1.3rem}
 .tr-steps span{font-size:.88rem;line-height:1.6;display:block}
-.tr-go{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fbfaf7;border:1px solid #ddd8cd;border-radius:16px;padding:16px}
+.tr-go{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fcfdfa;border:1px solid #d5e6d4;border-radius:16px;padding:16px}
 .tr-go img{width:140px;height:140px;border-radius:8px}
 .tr-go p{margin:0 0 12px;font-size:.92rem;line-height:1.7}
 .tr-note{background:#fbeee4;border-radius:12px;padding:12px 14px;font-size:.84rem;line-height:1.7;color:#5a3a24}
 .tr-more{font-size:.86rem;text-align:center}
-.tr-more a{color:#8a6a2e}
+.tr-more a{color:#a8742a}
 @media (max-width:760px){.tr-in{grid-template-columns:1fr}.tr-phone{display:none}.tr-steps{grid-template-columns:1fr}.tr-go{grid-template-columns:1fr}.tr-go img{display:none}.tr-fab span{display:none}.tr-fab{padding:10px}.tr-pc{display:none}.tr-top b{font-size:1.08rem}.tr-top{padding-right:56px}}
 @media (prefers-reduced-motion:reduce){.tr-fab i::after{animation:none}}
 
 /* 初回キャンペーン */
-.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #c9a35c;border-radius:14px;background:#fffaf0;color:#1b2130}
+.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #c9a35c;border-radius:14px;background:#fffaf0;color:#2d3d38}
 .camp .badge{position:absolute;top:-13px;left:18px;background:#c9a35c;color:#241b0c;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 12px;white-space:nowrap}
 .camp h3{margin:2px 0 10px;font-size:clamp(1.3rem,4.6vw,1.7rem);line-height:1.4}
 .camp h3 em{font-style:normal;color:#9a5a24}
@@ -220,6 +220,19 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 .ptflow li::before{content:counter(pf);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold, #d8b26a);color:#1b1d24;font-weight:700;font-size:.72rem;margin-right:6px}
 .ptflow li b{font-size:.88rem}
 .ptflow li small{display:block;opacity:.8;margin-top:2px}
+
+/* ===== ぽろ（雪どけの森）配色：やわらかいミント×空色、丸ゴシック ===== */
+:root{--night:#dcefe5;--night-2:#ffffff;--night-3:#eef7f1}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+.dark,.hero,.card.ink,.chip,.band,.plan.best,.limit,.contact,footer,.tr-band,.tr-top,.tr-md{--paper:#2d3d38;--mist:#5c6f66;--gold:#c27c1e;--gold-hi:#d99032;--steel:#5d8fa0;color:#2d3d38}
+.card.ink,.chip,.band,.plan.best,.limit,.contact{background:#fff;box-shadow:0 10px 28px rgba(63,116,102,.10);border-color:#d5e6d4}
+.dark,.hero,footer,.tr-band{background:linear-gradient(160deg,#e6f5ec 0%,#d7eef0 100%)!important}
+.hero{background:radial-gradient(circle at 76% 40%,#ffffff 0%,#e9f6ee 42%,#d6edef 100%)!important}
+footer{color:#5c6f66!important}
+.tr-top{background:#e6f5ec!important;color:#2d3d38!important}
+h1,h2,h3{letter-spacing:.02em}
+
+.btn.gold,.plan .badge{background:#f2c46d!important;color:#3d2c10!important;box-shadow:0 8px 20px rgba(214,160,60,.28)}
 </style>
 </head>
 <body>
@@ -228,7 +241,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 <header class="hero">
   <div class="wrap cols">
     <div>
-<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(217,183,122,.7);background:rgba(217,183,122,.14);color:#f3e6c8;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#d9b77a;color:#241b0c;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
+<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(217,183,122,.7);background:rgba(217,183,122,.14);color:#2d3d38;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#d9b77a;color:#241b0c;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
       <p class="en">BEAUTY SALON CONNECT SERVICE</p>
       <h1>サロン<wbr>コネクトサービス</h1>
       <p class="logo">ぴたリスト</p>
@@ -248,7 +261,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
     <div>
       <p class="tr-k">TRY THE APP</p>
       <h2 class="tr-h">まずは、<em>お客様と同じ画面</em>で<br>触ってみてください。</h2>
-      <p class="tr-p">美容室マッチングアプリ「ぴたリスト」は、いま<b style="color:#e2b866">デモ体験版</b>として実際に動いています（2027年2月15日（月）サービス開始）。質問に答えて、3つのお店と担当スタッフが表示されるまでを、スマホでもパソコンでもすぐに体験できます。</p>
+      <p class="tr-p">美容室マッチングアプリ「ぴたリスト」は、いま<b style="color:#4d6159">デモ体験版</b>として実際に動いています（2027年2月15日（月）サービス開始）。質問に答えて、3つのお店と担当スタッフが表示されるまでを、スマホでもパソコンでもすぐに体験できます。</p>
       <div class="tr-btns"><button type="button" class="tr-btn" data-try><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>美容室マッチングアプリはこちら</button></div>
     </div>
     <button type="button" class="tr-phone" data-try aria-label="アプリの体験を開く"><img src="../img/intro_result.webp" alt="アプリの診断結果の画面"><span>タップして体験</span></button>
@@ -262,9 +275,9 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
     <p class="eyebrow">01　開発の背景</p>
     <h2 class="hl"><span class="s">美容師の</span><span class="b">「自分を伝える手段」<wbr>が、</span><span class="s">SNSの毎日更新に偏り、</span><span class="s" style="margin-top:6px"><span class="mk">個人の負担がとてつもなく大きくなっています。</span></span></h2>
     <div class="grid3">
-      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#1e2738"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#e9e4d9"/><circle cx="60" cy="105" r="3" fill="#cfa968"/><path d="M50 52h20M50 62h12" stroke="#b9b2a4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/></svg><div><h3>まったく更新していない</h3><p>技術や人柄が伝わらず、新しい出会いが生まれない</p></div></div>
-      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#1e2738"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#e9e4d9"/><circle cx="60" cy="105" r="3" fill="#cfa968"/><path d="M60 72c-10-7-14-12-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 5-4 10-14 17z" fill="none" stroke="#b9b2a4" stroke-width="3"/><path d="M98 34v24M90 50l8 8 8-8" fill="none" stroke="#b4441c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>中途半端に更新している</h3><p>見られず反応がなく、モチベーションが下がる</p></div></div>
-      <div class="card ink bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="16" width="52" height="98" rx="10" fill="#0f141e"/><rect x="34" y="28" width="40" height="72" rx="4" fill="#e9e4d9"/><rect x="40" y="36" width="28" height="18" rx="3" fill="#cfa968"/><rect x="40" y="60" width="28" height="18" rx="3" fill="#cfa968"/><rect x="40" y="84" width="20" height="8" rx="2" fill="#cfa968"/><path d="M104 10a16 16 0 1 0 10 26a13 13 0 0 1-10-26z" fill="#e2b866"/></svg><div><h3>毎日更新している</h3><p>営業後、寝る間を惜しんで投稿・ストーリー更新</p></div></div>
+      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#3a6d61"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#e4f0e3"/><circle cx="60" cy="105" r="3" fill="#f0c36a"/><path d="M50 52h20M50 62h12" stroke="#b9b2a4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/></svg><div><h3>まったく更新していない</h3><p>技術や人柄が伝わらず、新しい出会いが生まれない</p></div></div>
+      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#3a6d61"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#e4f0e3"/><circle cx="60" cy="105" r="3" fill="#f0c36a"/><path d="M60 72c-10-7-14-12-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 5-4 10-14 17z" fill="none" stroke="#b9b2a4" stroke-width="3"/><path d="M98 34v24M90 50l8 8 8-8" fill="none" stroke="#e07a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>中途半端に更新している</h3><p>見られず反応がなく、モチベーションが下がる</p></div></div>
+      <div class="card ink bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="16" width="52" height="98" rx="10" fill="#0f141e"/><rect x="34" y="28" width="40" height="72" rx="4" fill="#e4f0e3"/><rect x="40" y="36" width="28" height="18" rx="3" fill="#f0c36a"/><rect x="40" y="60" width="28" height="18" rx="3" fill="#f0c36a"/><rect x="40" y="84" width="20" height="8" rx="2" fill="#f0c36a"/><path d="M104 10a16 16 0 1 0 10 26a13 13 0 0 1-10-26z" fill="#f6d48a"/></svg><div><h3>毎日更新している</h3><p>営業後、寝る間を惜しんで投稿・ストーリー更新</p></div></div>
     </div>
   </div>
 </section>
@@ -316,7 +329,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
       <span class="x">×</span>
       <div class="card r"><h3>スタッフ個人の情報</h3><ul><li>出身地・趣味・考え方</li><li>得意な技術・得意なメニュー</li><li>推しのアイドル など</li></ul></div>
     </div>
-    <div class="band"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b866" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><p style="margin:0"><b>お客様との共通点</b>があり、<b>やりたいメニュー</b>が得意。だから<b>「あなたに会いたい」お客様</b>が来店します。</p></div>
+    <div class="band"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6d48a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><p style="margin:0"><b>お客様との共通点</b>があり、<b>やりたいメニュー</b>が得意。だから<b>「あなたに会いたい」お客様</b>が来店します。</p></div>
   </div>
 </section>
 
@@ -344,10 +357,10 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
       <p class="eyebrow">02　お客様とのやり取り</p>
       <h2 class="hl"><span class="s">予約から来店後まで、</span><span class="b">すべてLINEで。</span></h2>
       <div style="display:grid;gap:12px;margin-top:30px">
-        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8a6a2e" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><p style="color:var(--ink)">メニュー・日時を選ぶだけで、予約リクエスト</p></div>
-        <div class="card ink row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b866" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="color:var(--paper)">お名前・電話番号は<b style="color:var(--gold-hi)">予約確定後だけ</b>お店へ</p></div>
-        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8a6a2e" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="color:var(--ink)">前日のお知らせ、来店翌日のアンケートも自動</p></div>
-        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8a6a2e" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1.5"/></svg><p style="color:var(--ink)">LINE予約の特典：施術料金から500円引き</p></div>
+        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a8742a" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><p style="color:var(--ink)">メニュー・日時を選ぶだけで、予約リクエスト</p></div>
+        <div class="card ink row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6d48a" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="color:var(--paper)">お名前・電話番号は<b style="color:var(--gold-hi)">予約確定後だけ</b>お店へ</p></div>
+        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a8742a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="color:var(--ink)">前日のお知らせ、来店翌日のアンケートも自動</p></div>
+        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a8742a" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1.5"/></svg><p style="color:var(--ink)">LINE予約の特典：施術料金から500円引き</p></div>
       </div>
     </div>
     <div><div class="shots2"><img src="../img/intro_line_c1.webp" alt="お客様用公式LINEの画面：メニューと日時を選び、お名前と電話番号を送る"><img src="../img/intro_line_c2.webp" alt="お客様用公式LINEの画面：お店の返事を受けて予約を確定し、翌日にアンケートが届く"></div><p class="cap">お客様用公式LINEの画面イメージ</p></div>
