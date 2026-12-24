@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* Layout: 1カラム。AISIのひとこと → ★ → また行きたい → 施術 → ひとこと → 送信 */
+/* Layout: 1カラム。ごあいさつ → ★ → また行きたい → 施術 → ひとこと → 送信 */
 :root{
   --night:#141a26; --night-2:#1e2738; --paper:#f3f1ec; --card:#fbfaf7; --ink:#1b2130; --ink-soft:#5a6274;
   --line:#ddd8cd; --accent:#d9b77a; --accent-ink:#2a2112; --star:#e2a93b; --warn:#b23b2a;
@@ -53,13 +53,13 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:90px;border:1px solid
       <div class="stars" id="stars" role="radiogroup" aria-label="満足度">
         <button type="button" data-v="1" aria-label="星1">★</button><button type="button" data-v="2" aria-label="星2">★</button><button type="button" data-v="3" aria-label="星3">★</button><button type="button" data-v="4" aria-label="星4">★</button><button type="button" data-v="5" aria-label="星5">★</button>
       </div><div class="slabel" id="slabel">★を押して選んでください</div></section>
-    <section style="margin-top:14px"><h2 id="againQ">また行きたい？</h2><div class="opts" id="again"></div></section>
-    <section style="margin-top:14px"><h2 id="matchQ">担当の人は、合っていた？</h2><div class="opts" id="match"></div></section>
-    <section style="margin-top:14px"><h2 id="didQ">予約したメニューの施術は受けられた？</h2><div class="opts" id="did"></div></section>
+    <section style="margin-top:14px"><h2 id="againQ">また行きたいと思いましたか？</h2><div class="opts" id="again"></div></section>
+    <section style="margin-top:14px"><h2 id="matchQ">担当の方は、合っていましたか？</h2><div class="opts" id="match"></div></section>
+    <section style="margin-top:14px"><h2 id="didQ">予約したメニューの施術は受けられましたか？</h2><div class="opts" id="did"></div></section>
     <section style="margin-top:14px"><h2>ひとこと（任意）</h2><textarea id="comment" maxlength="300" placeholder="よかったところ、気になったところなど。お店に伝わります。"></textarea></section>
     <section style="margin-top:14px"><p class="msg" id="err" hidden></p><button class="btn" type="submit" id="go" disabled>送信する</button></section>
   </form>
-  <div class="center" id="done" hidden><b>ありがとうございました</b><p>いただいた声は、お店のサービスと、ぴたリストのおすすめに活かします。<br>また髪のことで迷ったら、いつでもAISIに聞いてください。</p><p id="rediag" hidden></p><div id="oa" hidden style="margin-top:16px"></div></div>
+  <div class="center" id="done" hidden><b>ありがとうございました</b><p>いただいた声は、お店のサービスと、ぴたリストのおすすめに活かします。<br>また髪のことで迷ったときは、いつでもぴたリストにご相談ください。</p><p id="rediag" hidden></p><div id="oa" hidden style="margin-top:16px"></div></div>
 </main>
 <script>
 /* GASのウェブアプリのURL（index.html と同じもの） */
@@ -80,9 +80,9 @@ async function init(){
     if (r.done) { showOa(); $("done").hidden = false; $("title").textContent = r.salon; $("sub").textContent = "アンケートはすでに受け付けています。"; return; }
     $("title").textContent = r.salon + " はいかがでしたか？";
     $("sub").textContent = [r.when, r.staff ? "担当 " + r.staff + "さん" : "", "1分で終わります"].filter(Boolean).join(" ・ ");
-    $("againQ").textContent = r.salon + " に、また行きたい？";
-    if (r.menu) $("didQ").textContent = "予約したメニュー（" + r.menu + "）の施術は受けられた？";
-    if (r.staffCall) $("matchQ").textContent = r.staffCall + "は、合っていた？";
+    $("againQ").textContent = r.salon + " に、また行きたいと思いましたか？";
+    if (r.menu) $("didQ").textContent = "予約したメニュー（" + r.menu + "）の施術は受けられましたか？";
+    if (r.staffCall) $("matchQ").textContent = r.staffCall + "は、合っていましたか？";
     REDIAG = /^https:\/\//.test(r.rediag || "") ? r.rediag : "";
     opts("again", r.again, v => again = v); opts("match", r.match || ["合ってた", "ふつう", "合わなかった"], v => match = v); opts("did", r.did, v => did = v);
     $("form").hidden = false;
@@ -100,7 +100,7 @@ $("form").addEventListener("submit", async e => {
     if (!r.ok) throw 0;
     $("form").hidden = true; $("done").hidden = false; showOa(); window.scrollTo(0, 0);
     if (match === "合わなかった" && REDIAG) { const p = $("rediag"); p.hidden = false;
-      p.innerHTML = `正直に教えてくださって、ありがとうございます。合わなかったところもふまえて、もう一度探してみませんか？<br><a href="${esc(REDIAG)}">AISIともう一度探す</a>`; }
+      p.innerHTML = `正直に教えてくださって、ありがとうございます。合わなかったところもふまえて、もう一度探してみませんか？<br><a href="${esc(REDIAG)}">もう一度サロン診断をする</a>`; }
   } catch (er) { $("err").hidden = false; $("err").textContent = "送信できませんでした。もう一度お試しください。"; b.disabled = false; b.textContent = "送信する"; }
 });
 /* お店の公式LINEを友だち追加（お店が登録しているときだけ。押した記録だけ送る） */

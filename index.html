@@ -6,7 +6,7 @@
 <title>ぴたリスト 札幌サロン診断</title>
 <meta name="description" content="ぴたリストがいくつかの質問から、札幌であなたに合う美容室3軒と担当スタッフを見つけます。">
 <meta property="og:title" content="ぴたリスト 札幌サロン診断">
-<meta property="og:description" content="質問に答えるだけ。AISIが札幌であなたに合う美容室と担当者を見つけます。">
+<meta property="og:description" content="質問に答えるだけ。案内役のこはく・マシロ・ぽろが、札幌であなたに合う美容室と担当者をいっしょに見つけます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kumamichan.github.io/aisi/">
 <meta property="og:image" content="https://kumamichan.github.io/aisi/img/ogp.jpg">
@@ -16,36 +16,79 @@
 <meta name="twitter:image" content="https://kumamichan.github.io/aisi/img/ogp.jpg">
 <meta name="theme-color" content="#141a26">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Yusei+Magic&display=swap">
 <style>
-/* Layout: 質問に答えて見つける診断型。左にAISIの立ち姿、右に吹き出しと回答ボタン。スマホでは縦積み。夜の札幌をイメージした単一テーマ */
+/* Layout: 質問に答えて見つける診断型。左に案内役（こはく／マシロ）、右に吹き出しと回答ボタン。スマホでは縦積み。
+   12/24〜 案内役を選べるように。色は選んだ案内役で変わる（こはく＝はちみつ色の雪景色／マシロ＝白と水色の雪景色） */
 :root{
-  --night:#141a26;
-  --night-2:#1e2738;
-  --mist:#2c3850;
-  --glow:#9fb6d9;
-  --paper:#f3f1ec;
-  --ink:#1b2130;
-  --ink-soft:#5a6274;
-  --silver:#c9ced8;
-  --accent:#d9b77a;
-  --accent-ink:#2a2112;
-  --ok:#6fc49a;
+  /* こはく（はじめの色） */
+  --night:#fff7ea;
+  --night-2:#fdebd0;
+  --mist:#f3dfbf;
+  --glow:#f7c98b;
+  --paper:#fffdf8;
+  --ink:#3a2a18;
+  --ink-soft:#7a664c;
+  --silver:#7d6a50;
+  --accent:#d8913a;
+  --accent-ink:#3b2608;
+  --ok:#3fa877;
   --warn:#e3a157;
-  --line:rgba(201,206,216,.18);
-  --font-voice:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --line:rgba(120,84,40,.18);
+  --fg:#3a2a18;
+  --fg-rgb:90,62,28;
+  --snow:rgba(255,255,255,.9);
+  --font-voice:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --font-ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
+}
+body[data-char="poro"]{
+  --night:#f4faf1;
+  --night-2:#e1f0db;
+  --mist:#d2e8cb;
+  --glow:#bfe3b2;
+  --paper:#ffffff;
+  --ink:#24382a;
+  --ink-soft:#5c7562;
+  --silver:#5f7a66;
+  --accent:#6aae7b;
+  --accent-ink:#143a1f;
+  --line:rgba(60,110,70,.18);
+  --fg:#24382a;
+  --fg-rgb:36,70,44;
+}
+body[data-char="mashiro"]{
+  --night:#f5faff;
+  --night-2:#e3f0fb;
+  --mist:#d6e7f6;
+  --glow:#a9d1f2;
+  --paper:#ffffff;
+  --ink:#1f3447;
+  --ink-soft:#5d7489;
+  --silver:#5f7488;
+  --accent:#5b9bd5;
+  --accent-ink:#0d2a44;
+  --line:rgba(50,100,150,.18);
+  --fg:#1f3447;
+  --fg-rgb:31,60,90;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{
-  margin:0;background:var(--night);color:var(--paper);font-family:var(--font-ui);line-height:1.7;
+  margin:0;background:var(--night);color:var(--fg);font-family:var(--font-ui);line-height:1.7;
+  /* やさしい雪景色：ふわっとした光＋小さな雪のつぶ */
   background-image:
-    radial-gradient(ellipse 60% 70% at 22% 55%, rgba(159,182,217,.22), transparent 70%),
-    radial-gradient(ellipse 80% 50% at 80% 0%, rgba(217,183,122,.08), transparent 70%),
+    radial-gradient(circle at 12% 18%, var(--snow) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 12%, var(--snow) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 42% 34%, var(--snow) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 90% 46%, var(--snow) 0 2px, transparent 3px),
+    radial-gradient(circle at 6% 70%, var(--snow) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 60% 82%, var(--snow) 0 2px, transparent 3px),
+    radial-gradient(ellipse 60% 70% at 22% 55%, rgba(255,255,255,.85), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 80% 0%, var(--glow), transparent 70%),
     linear-gradient(180deg,var(--night-2),var(--night));
+  background-size:220px 220px,260px 260px,180px 180px,240px 240px,300px 300px,200px 200px,auto,auto,auto;
   background-attachment:fixed;
 }
 button{font:inherit;cursor:pointer}
@@ -56,8 +99,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
   padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   max-width:1180px;margin:0 auto;
 }
-.logo{display:flex;align-items:baseline;gap:10px;background:none;border:0;color:var(--paper);padding:0}
-.logo b{font-family:var(--font-voice);font-size:1.6rem;letter-spacing:.12em;font-weight:700}
+.logo{display:flex;align-items:baseline;gap:10px;background:none;border:0;color:var(--fg);padding:0}
+.logo b{font-family:var(--font-voice);font-size:1.6rem;letter-spacing:.12em;font-weight:700;white-space:nowrap}
 .logo span{font-size:.72rem;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;border-radius:3px}
 .top-r{display:flex;gap:8px}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--silver);border-radius:999px;padding:5px 14px;font-size:.78rem}
@@ -69,8 +112,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
   min-height:calc(100% - 70px);
 }
 .aisi{position:relative;display:flex;justify-content:center;align-items:flex-end;min-width:0;height:min(78vh,720px)}
-.aisi::before{content:"";position:absolute;inset:12% 8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(159,182,217,.35),transparent);filter:blur(8px)}
-.aisi img{position:relative;max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));transition:opacity .18s ease}
+.aisi::before{content:"";position:absolute;inset:12% 8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),var(--glow) 60%,transparent);opacity:.7;filter:blur(10px)}
+.aisi img{position:relative;max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(var(--fg-rgb),.18));transition:opacity .18s ease}
 .aisi img.fade{opacity:0}
 /* ---- AISIの動き：待機の揺れ（.sway）・反応のはね（.hop）・ポーズの切り替え・手描き風マーク（.fxl） ---- */
 .aisi .sway,.aisi .hop{position:relative;height:100%;width:100%;display:flex;justify-content:center;align-items:flex-end;transform-origin:50% 100%}
@@ -102,7 +145,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .voice .tc{opacity:0;animation:tcIn .22s ease-out forwards}
 @keyframes tcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* 押した答えだけ色が変わる（最初はどれも同じ色） */
-.choices .choice.picked,.choices .choice.picked:hover{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 0 0 3px var(--accent),0 3px 0 rgba(0,0,0,.25)}
+.choices .choice.picked,.choices .choice.picked:hover{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 0 0 3px var(--accent),0 3px 0 rgba(var(--fg-rgb),.15)}
 .choices .choice.picked::before{content:"✓ ";color:var(--accent-ink)}
 button,.chip,.choice{touch-action:manipulation}
 .sparts{display:grid;gap:3px;margin:6px 0 2px}
@@ -110,15 +153,16 @@ button,.chip,.choice{touch-action:manipulation}
 .sp i{height:6px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden}
 .sp b{display:block;height:100%;background:var(--accent)}
 .consult{margin:6px 0;font-size:.85rem}.consult b{display:block;font-size:.75rem;opacity:.8}
-.tonebtn{position:absolute;right:6px;top:4px;z-index:30;font:inherit;font-size:.62rem;border:1px solid rgba(217,183,122,.6);background:rgba(20,26,38,.85);color:#f3f1ec;border-radius:99px;padding:5px 10px}
+.charbtn{display:flex;align-items:center;gap:6px;font:inherit;font-size:.78rem;font-weight:700;border:1.5px solid var(--line);background:rgba(255,255,255,.85);color:var(--fg);border-radius:99px;padding:3px 12px 3px 4px;cursor:pointer}
+.charbtn img{width:30px;height:30px;object-fit:contain;border-radius:50%;background:var(--night-2)}
 .choices.okrow{margin-top:4px}
 .choices.okrow .choice[disabled]{opacity:.45;cursor:default;transform:none}
 .choices.locked .choice:not(.picked){opacity:.45;pointer-events:none}
 .chips.aff.locked{pointer-events:none}
 .affother{display:grid;gap:6px;max-width:420px;margin:10px 0 0 24px}
-.affother label{font-size:.85rem;color:var(--paper)}
-.affother input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:6px;border:1.5px solid rgba(243,241,236,.4);background:rgba(243,241,236,.96);color:var(--ink)}
-.affother .mic{justify-self:start;background:transparent;color:var(--paper);border:1.5px solid rgba(243,241,236,.5);border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.affother label{font-size:.85rem;color:var(--fg)}
+.affother input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:6px;border:1.5px solid rgba(var(--fg-rgb),.4);background:rgba(var(--fg-rgb),.96);color:var(--ink)}
+.affother .mic{justify-self:start;background:transparent;color:var(--fg);border:1.5px solid rgba(var(--fg-rgb),.5);border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
 .affother .mic.rec{background:#c0392b;border-color:#c0392b}
 .affother small{color:var(--silver);font-size:.75rem}
 @media (max-width:860px){.affother{margin-left:0}}
@@ -126,26 +170,26 @@ button,.chip,.choice{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){
   .aisi .sway,.aisi .hop,.aisi .hop.nod,.aisi img.enter,.fxs.in,.voice .tc{animation:none!important;opacity:1}
 }
-.aisi .ph{position:relative;width:70%;aspect-ratio:3/5;border-radius:40% 40% 8px 8px;background:linear-gradient(180deg,#2a3346,#151b27);display:grid;place-items:center;font-family:var(--font-voice);letter-spacing:.4em;color:var(--silver)}
+.aisi .ph{position:relative;width:70%;aspect-ratio:3/5;border-radius:40% 40% 8px 8px;background:linear-gradient(180deg,var(--night-2),var(--mist));display:grid;place-items:center;font-family:var(--font-voice);letter-spacing:.2em;color:var(--silver)}
 
 .panel{display:flex;flex-direction:column;gap:18px;min-width:0}
 .meter{display:grid;gap:6px;max-width:520px}
 .meter-h{display:flex;justify-content:space-between;font-size:.76rem;letter-spacing:.12em;color:var(--silver);font-variant-numeric:tabular-nums}
-.bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.bar{height:6px;background:rgba(var(--fg-rgb),.1);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glow),var(--accent));transition:width .6s ease}
 
 .bubble{
   position:relative;background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 28px;max-width:560px;
-  box-shadow:0 20px 40px rgba(0,0,0,.35)
+  box-shadow:0 14px 34px rgba(var(--fg-rgb),.14);border:1.5px solid var(--line);border-radius:18px
 }
 .bubble::before{content:"";position:absolute;left:-18px;top:34px;border:10px solid transparent;border-right:18px solid var(--paper);border-left:0}
 .qno{font-size:.75rem;letter-spacing:.2em;color:var(--ink-soft);margin:0 0 6px}
 .aside{font-family:var(--font-voice);font-size:.92rem;color:var(--ink-soft);margin:0 0 6px}
-.voice{font-family:var(--font-voice);font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.65;margin:0;text-wrap:balance;font-weight:500}
+.voice{font-family:var(--font-voice);font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.7;margin:0;text-wrap:balance;font-weight:500}
 .choices{display:grid;gap:10px;max-width:420px;margin-left:24px}
 .choice{
-  background:rgba(243,241,236,.92);color:var(--ink);border:0;border-radius:4px;padding:13px 18px;font-size:1rem;font-weight:500;text-align:center;
-  box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .12s ease,background .12s
+  background:rgba(255,255,255,.95);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:13px 18px;font-size:1rem;font-weight:500;text-align:center;
+  box-shadow:0 3px 0 rgba(var(--fg-rgb),.12);transition:transform .12s ease,background .12s
 }
 .filebtn{cursor:pointer;display:block}
 .photo-prev{position:relative;max-width:260px;margin-left:24px;border-radius:8px;overflow:hidden}
@@ -153,8 +197,8 @@ button,.chip,.choice{touch-action:manipulation}
 .scan{position:absolute;left:0;right:0;height:3px;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:scan 1.4s ease-in-out infinite alternate}
 @keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
 @media (max-width:860px){.photo-prev{margin-left:0}}
-.choice.soon{background:rgba(243,241,236,.18);color:rgba(243,241,236,.55);box-shadow:none;cursor:not-allowed;display:flex;justify-content:center;align-items:center;gap:10px}
-@media (hover:hover){.choice.soon:hover{background:rgba(243,241,236,.18);transform:none}}
+.choice.soon{background:rgba(255,255,255,.45);color:rgba(var(--fg-rgb),.5);box-shadow:none;cursor:not-allowed;display:flex;justify-content:center;align-items:center;gap:10px}
+@media (hover:hover){.choice.soon:hover{background:rgba(255,255,255,.45);transform:none}}
 .choice.soon span{font-size:.62rem;letter-spacing:.16em;border:1px solid rgba(217,183,122,.6);color:var(--accent);border-radius:999px;padding:1px 8px}
 @media (hover:hover){.choice:hover{background:#fff;transform:translateY(-1px)}}
 .choice.primary{background:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -177,7 +221,7 @@ button,.chip,.choice{touch-action:manipulation}
 .choice.ill .illimg{display:block;width:104px;height:104px;border-radius:12px;overflow:hidden;background:#fbf8f2}
 .choice.ill .illimg img{width:100%;height:100%;object-fit:cover;display:block}
 .choices .choice.ill.picked::before{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8rem;line-height:22px;text-align:center;z-index:1}
-.cmp{background:rgba(243,241,236,.06);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto;color:var(--paper)}
+.cmp{background:rgba(var(--fg-rgb),.06);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto;color:var(--fg)}
 .cmp h4{font-size:.95rem;margin-bottom:8px;color:var(--accent)}
 .cmp ol{list-style:none;display:grid;gap:6px;font-size:.88rem}
 .cmp li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}
@@ -186,7 +230,7 @@ button,.chip,.choice{touch-action:manipulation}
 .cmp .newb{display:inline-block;font-size:.7rem;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:700}
 .cmp small{display:block;margin-top:8px;font-size:.75rem;color:var(--silver)}
 .people{max-width:1180px;width:100%;margin:0 auto}
-.people>h3{color:var(--paper);font-size:1.05rem;margin:6px 0 4px}
+.people>h3{color:var(--fg);font-size:1.05rem;margin:6px 0 4px}
 .people>p{color:var(--silver);font-size:.85rem;margin-bottom:10px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .pcard{background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -231,10 +275,12 @@ button,.chip,.choice{touch-action:manipulation}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:.72rem;background:#e8e4da;border-radius:999px;padding:2px 9px;color:#4a4436}
 .say{font-family:var(--font-voice);background:#ebe8e0;border-radius:6px;padding:10px 12px;margin:0;font-size:.9rem}
-.say::before{content:"AISI ";font-family:var(--font-ui);font-size:.68rem;letter-spacing:.2em;color:var(--ink-soft);display:block}
+body[data-char="mashiro"] .say::before{content:"マシロ "}
+body[data-char="poro"] .say::before{content:"ぽろ "}
+.say::before{content:"こはく ";font-family:var(--font-ui);font-size:.68rem;letter-spacing:.2em;color:var(--ink-soft);display:block}
 .staff{border-top:1px dashed #d4cfc4;padding-top:12px;display:grid;gap:6px}
 .staff-h{display:flex;align-items:center;gap:10px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(--paper);display:grid;place-items:center;font-weight:700;flex:none}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(--fg);display:grid;place-items:center;font-weight:700;flex:none}
 .staff-h b{display:block;font-size:.98rem}
 .staff-h small{color:var(--ink-soft);font-size:.75rem}
 .card-f{padding:0 18px 18px;display:grid;gap:8px}
@@ -251,7 +297,7 @@ button,.chip,.choice{touch-action:manipulation}
 /* 予約まわり */
 .mview{display:grid;gap:12px}
 .mt{font-family:var(--font-voice);font-size:1.15rem}
-.perkbox{background:#2a2112;color:#f6e3bd;border-radius:6px;padding:10px 12px;font-size:.9rem;line-height:1.6}
+.perkbox{background:var(--night-2);color:var(--ink);border:1.5px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:.9rem;line-height:1.6}
 .perkbox b{color:var(--accent)}
 .linkbtn{text-align:center;text-decoration:none;display:block}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:st}
@@ -321,7 +367,7 @@ button,.chip,.choice{touch-action:manipulation}
 .stylenone{margin:0;font-size:.74rem;color:var(--ink-soft)}
 .prof{display:flex;flex-wrap:wrap;gap:4px}
 .prof span{font-size:.7rem;border:1px solid #d4cfc4;border-radius:999px;padding:1px 8px;color:#4a4436}
-.chips.aff .chip{background:rgba(243,241,236,.92);color:var(--ink);border-color:transparent;padding:9px 16px;font-size:.92rem}
+.chips.aff .chip{background:rgba(255,255,255,.95);border:1.5px solid var(--line)!important;color:var(--ink);border-color:transparent;padding:9px 16px;font-size:.92rem}
 .chips.aff .chip.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .chips.aff.wide{flex-direction:column;align-items:stretch}
 .chips.aff.wide .chip{text-align:left;border-radius:14px;padding:12px 16px;font-size:.95rem}
@@ -339,14 +385,14 @@ button,.chip,.choice{touch-action:manipulation}
 .admin h2{font-family:var(--font-voice);font-size:1.4rem;margin:0}
 .admin h3{font-size:1rem;margin:0 0 10px;letter-spacing:.06em}
 .admin .sub{color:var(--silver);font-size:.85rem;margin:4px 0 0}
-.box{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+.box{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
 .funnel{display:grid;gap:10px}
 .f-row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
-.f-bar{height:22px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.f-bar{height:22px;background:rgba(var(--fg-rgb),.08);border-radius:3px;overflow:hidden}
 .f-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--glow),var(--accent))}
 .f-row em{font-style:normal;color:var(--silver);text-align:right}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:8px;padding:14px}
 .kpi small{display:block;color:var(--silver);font-size:.74rem;letter-spacing:.08em}
 .kpi b{font-size:1.6rem;font-variant-numeric:tabular-nums;font-family:var(--font-voice)}
 .tbl{overflow-x:auto}
@@ -358,10 +404,10 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
 .pill.ok{background:rgba(111,196,154,.18);color:var(--ok)}
 .pill.wait{background:rgba(201,206,216,.12);color:var(--silver)}
 .pill.lo{background:rgba(227,161,87,.16);color:var(--warn)}
-.mini{background:transparent;border:1px solid var(--line);color:var(--paper);border-radius:4px;padding:3px 9px;font-size:.75rem}
+.mini{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:4px;padding:3px 9px;font-size:.75rem}
 @media (hover:hover){.mini:hover{border-color:var(--accent);color:var(--accent)}}
 .report{display:grid;gap:10px}
-.report select{font:inherit;background:var(--night-2);color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:6px 10px;max-width:100%}
+.report select{font:inherit;background:var(--night-2);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;max-width:100%}
 .report pre{white-space:pre-wrap;word-break:break-word;background:var(--paper);color:var(--ink);border-radius:6px;padding:16px;margin:0;font-family:var(--font-ui);font-size:.85rem;line-height:1.8}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .cond{display:grid;gap:14px;max-width:560px}
@@ -369,11 +415,11 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
 .cond-g b{font-size:.92rem;letter-spacing:.06em}
 .cond-g small{color:var(--silver);font-size:.74rem;margin-top:-4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:transparent;border:1px solid rgba(243,241,236,.35);color:var(--paper);border-radius:999px;padding:6px 14px;font-size:.85rem}
-@media (hover:hover){.chip:hover{border-color:var(--paper)}}
-.chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.chip{background:transparent;border:1px solid rgba(var(--fg-rgb),.35);color:var(--fg);border-radius:999px;padding:6px 14px;font-size:.85rem}
+@media (hover:hover){.chip:hover{border-color:var(--accent)}}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
 .datel{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--silver)}
-.datel input{font:inherit;background:var(--night-2);color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
+.datel input{font:inherit;background:var(--night-2);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
 .offcond{font-size:.75rem;color:#a0611f;background:#f6e9d6;border-radius:4px;padding:3px 8px;justify-self:start}
 .filters{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--silver)}
 .filters label{display:flex;align-items:center;gap:8px}
@@ -388,17 +434,17 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
 .empty{color:var(--silver);font-size:.88rem;padding:8px 0}
 .status{font-size:.75rem;color:var(--silver)}
 
-.demobar{max-width:1100px;margin:0 auto 6px;padding:8px 16px;border:1px solid rgba(217,183,122,.5);border-radius:999px;background:rgba(217,183,122,.12);color:#f3e6c8;font-size:.82rem;text-align:center;line-height:1.6;width:calc(100% - 32px)}
+.demobar{max-width:1100px;margin:0 auto 6px;padding:8px 16px;border:1px solid rgba(217,183,122,.5);border-radius:999px;background:rgba(255,255,255,.6);color:var(--fg);font-size:.82rem;text-align:center;line-height:1.6;width:calc(100% - 32px)}
 .demobar b{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 10px;margin-right:8px;font-size:.75rem}
 .btn.book[disabled]{opacity:.6;cursor:default}
 @media (max-width:860px){
   .stage{grid-template-columns:1fr;gap:6px;align-items:start}
   .aisi{height:34vh;min-height:220px}
   /* スマホでは上半身を大きく見せて、顔と反応が見えるようにする */
-  .stage .aisi{overflow:hidden;align-items:flex-start;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-  .stage .aisi .sway,.stage .aisi .hop{align-items:flex-start;transform-origin:50% 30%}
-  .stage .aisi img{max-height:none;max-width:none;height:215%;width:auto}
-  .stage .aisi .hop img.alt{top:0;bottom:auto}
+  .stage .aisi{overflow:visible;align-items:flex-end}
+  .stage .aisi .sway,.stage .aisi .hop{align-items:flex-end;transform-origin:50% 100%}
+  .stage .aisi img{max-height:100%;max-width:100%;height:100%;width:auto}
+  .stage .aisi .hop img.alt{top:auto;bottom:0}
   .bubble::before{left:40px;top:-16px;border:10px solid transparent;border-bottom:16px solid var(--paper);border-top:0}
   .choices,.back,.note{margin-left:0}
   .choices{max-width:none}
@@ -413,6 +459,34 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
 .sitefoot a{color:var(--silver)}
 .modal-c label.agree a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- 案内役を選ぶ画面 ---- */
+.pick{max-width:980px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px)) 40px;text-align:center}
+.pick-h{text-wrap:balance;word-break:keep-all;font-family:var(--font-voice);font-size:clamp(1.35rem,3.4vw,1.9rem);margin:6px 0 4px;color:var(--fg)}
+.pick-lead{color:var(--silver);font-size:.9rem;margin:0 0 18px}
+.pick-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pickc{position:relative;border:2px solid transparent;border-radius:24px;padding:14px 14px 18px;cursor:pointer;font:inherit;color:#3a2a18;display:grid;justify-items:center;gap:4px;box-shadow:0 12px 30px rgba(60,40,20,.12);transition:transform .15s ease,box-shadow .15s ease}
+.pickc.kohaku{background:linear-gradient(180deg,#fff3dc,#fde2b8)}
+.pickc.mashiro{background:linear-gradient(180deg,#ffffff,#dcecfa);color:#1f3447}
+.pickc.poro{background:linear-gradient(180deg,#f7fcf4,#d6ecce);color:#24382a}
+.pickc img{height:clamp(170px,34vw,300px);max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.12))}
+.pickc b{font-family:var(--font-voice);font-size:1.5rem;letter-spacing:.06em}
+.pickc small{font-size:.78rem;opacity:.8}
+.pickc .pv{font-family:var(--font-voice);font-size:.95rem;line-height:1.6;background:rgba(255,255,255,.75);border-radius:14px;padding:8px 12px;margin:4px 0 6px}
+.pickc .go{display:inline-block;border-radius:99px;padding:9px 22px;font-weight:700;font-size:.95rem;color:#fff}
+.pickc.kohaku .go{background:#d8913a}.pickc.mashiro .go{background:#5b9bd5}.pickc.poro .go{background:#6aae7b}
+@media (hover:hover){.pickc:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(60,40,20,.18)}}
+.pickc.on{border-color:currentColor;transform:scale(1.03)}
+.pick-note{color:var(--silver);font-size:.78rem;margin:16px 0 0}
+/* スマホ：3体を縦に並べ、絵を左・ことばを右に */
+@media (max-width:640px){
+  .pick-cards{grid-template-columns:1fr;gap:12px}
+  .pickc{grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto auto auto;justify-items:start;text-align:left;column-gap:10px;row-gap:2px;padding:10px 14px 12px 8px}
+  .pickc img{grid-row:1 / span 4;height:130px;width:118px;align-self:center}
+  .pickc b{font-size:1.25rem}.pickc .pv{font-size:.82rem;margin:2px 0 4px}.pickc .go{padding:6px 16px;font-size:.85rem}
+}
+@media (max-width:480px){.logo span{display:none}.logo b{font-size:1.35rem}.charbtn{font-size:.7rem}}
+.mimg{display:block;width:150px;max-width:50%;margin:0 auto 6px}
 </style>
 <script src="js/bx.js"></script>
 <script src="js/aff_detail.js"></script>
@@ -420,6 +494,7 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
 <body>
 <header class="top">
   <button class="logo" id="home" type="button" aria-label="トップへ"><b>ぴたリスト</b><span>SAPPORO</span></button>
+  <button class="charbtn" id="charBtn" type="button" hidden></button>
 </header>
 <div class="demobar" id="demobar" hidden></div>
 
@@ -431,16 +506,16 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
     <!-- コード表示 -->
     <div id="vCode" class="mview">
       <b id="mTitle" class="mt">あなたのぴたリスト診断コード</b>
-      <div class="code" id="mCode">AISI-0000</div>
+      <div class="code" id="mCode">PITA-0000</div>
       <div class="perkbox" id="mPerk" hidden></div>
       <p id="mText"></p>
       <ol class="steps" id="mSteps">
         <li><b>LINEを開いて友だち追加</b><span>画面上の「追加」を押してから、そのまま送信</span></li>
-        <li><b>AISIが日時を聞いて、お店に確認</b><span>メニューと希望の日時を、ボタンで選ぶだけ</span></li>
+        <li><b>ぴたリストが日時を聞いて、お店に確認</b><span>メニューと希望の日時を、ボタンで選ぶだけ</span></li>
         <li><b>お店の返事で予約が確定</b><span>返事の目安は24時間以内（営業時間外は、次の営業時間）</span></li>
       </ol>
       <a class="btn line linkbtn" id="mLine" href="#" target="_blank" rel="noopener">LINEで空きを聞いてみる（500円引き）</a>
-      <p class="fine" id="mLineNote">返事が遅いときは、AISIからほかの候補もご案内します。</p>
+      <p class="fine" id="mLineNote">返事が遅いときは、ぴたリストからほかの候補もご案内します。</p>
       <a class="btn more linkbtn" id="mSave" href="#" target="_blank" rel="noopener" hidden>LINEに診断結果を保存して、あとで予約する</a>
       <button class="btn more" id="mReq" type="button">メールで予約する</button>
       <a class="btn more linkbtn" id="mLink" href="#" target="_blank" rel="noopener">ホットペッパーで予約する（要望欄にコードを入力）</a>
@@ -479,7 +554,7 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
         <small>画像は、予約が確定したときにお店に届きます。顔が写っている場合は、できれば隠してください。</small></div>
       <label for="fNote">ご要望（任意）<textarea id="fNote" rows="3" maxlength="300" placeholder="例：前髪は短めにしたい"></textarea></label>
       <div class="share" id="fShare"><b>お店に伝える内容（予約が確定したあとに届きます）</b>
-        <small>AISIの診断で答えたことを、カウンセリングの参考としてお店に伝えます。<b>お店のスタッフのLINEにも届きます。</b>伝えたくない項目は「伝えない」にしてください。</small>
+        <small>診断で答えたことを、カウンセリングの参考としてお店に伝えます。<b>お店のスタッフのLINEにも届きます。</b>伝えたくない項目は「伝えない」にしてください。</small>
         <div id="fShareList"></div></div>
       <label class="agree" for="fAgree"><input type="checkbox" id="fAgree"> 予約のため、入力した内容をこのお店に伝えること（お名前・電話番号・メールアドレスは、予約が確定したあとにだけ伝わります。<a href="privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>）に同意します。ご希望の日時でお受けできない場合があり、お店からの返信メールで確定することも了解しました。<br><b>前日・当日の変更・キャンセルはイエローカード（3枚でご利用停止）、連絡なしのキャンセルは1回でご利用停止</b>になる<a href="user-terms/" target="_blank" rel="noopener">ご利用のきまり</a>にも同意します</label>
       <p class="ferr" id="fErr" hidden></p>
@@ -488,7 +563,7 @@ th{color:var(--silver);font-weight:500;font-size:.75rem}
     </form>
     <!-- 送信完了 -->
     <div id="vDone" class="mview" hidden>
-      <b class="mt">リクエストを送りました</b>
+      <img class="mimg" data-pose="tears" alt=""><b class="mt">リクエストを送りました</b>
       <p id="dText"></p>
       <p class="fine">まだ予約は確定していません。お店から返信メールが届くまでお待ちください。届かない場合は迷惑メールフォルダもご確認ください。</p>
       <div class="row"><button class="btn book" data-close type="button">閉じる</button></div>
@@ -517,13 +592,38 @@ const DEMO = (() => { try { return new Date() < new Date(CONFIG.BOOK_START + "T0
 const PRE = (() => { try { return new Date() < new Date(CONFIG.LAUNCH + "T00:00:00+09:00"); } catch (e) { return false; } })();   /* 本番前（中央区だけ） */
 const LAUNCH_TEXT = "2027年2月15日（月）", BOOK_TEXT = "2月15日（月）";
 
-/* ============ AISI 画像 ============ */
-const POSES = {
-  shrug:"img/aisi_shrug.webp", open:"img/aisi_open.webp", pocket:"img/aisi_pocket.webp", think:"img/aisi_think.webp",
-  peace:"img/aisi_peace.webp", thumb:"img/aisi_thumb.webp", point:"img/aisi_point.webp"
+/* ============ 案内役（こはく／マシロ） ============
+   場面ごとのポーズ：open＝はじめまして（手を振る・羽を広げる）／think＝質問中／pocket＝メモしながら聞く／point＝大事な説明／
+   shrug＝困り顔（合うお店が少ない・エラー）／tears＝うれし涙（結果・予約完了）／peace・thumb＝よろこぶ／magic＝見つけた／
+   search＝さがし中（パソコン）／read＝じっくり質問（本）／note＝書きとめる／tea＝ひと休み／jump＝はじまり／fly＝LINEへ／sleep＝おやすみ */
+const CHARS = {
+  kohaku:{name:"こはく", kind:"キタキツネ", tone:"casual", desc:"元気で明るい", pick:"きみにぴったりの美容師さん、<br>いっしょに探そう！"},
+  mashiro:{name:"マシロ", kind:"シマエナガ", tone:"polite", desc:"おっとりやさしい", pick:"ゆっくりで大丈夫ですよ。<br>あなたに合う美容師さんを、<br>いっしょに見つけましょうね。"},
+  poro:{name:"ぽろ", kind:"白いこぐま", tone:"slow", desc:"のんびりおおらか", pick:"ゆっくりでいいからね〜。<br>きみに合う美容師さん、<br>いっしょに探そうね。"}
 };
+const CHAR_ORDER = ["kohaku","mashiro","poro"];
+const HELLO = {
+  kohaku:"こんにちは、こはくだよ！<br>札幌で、きみにぴったりの美容師さんを<br>いっしょに探そう！",
+  mashiro:"こんにちは、マシロです。<br>札幌で、あなたに合う美容師さんを<br>ゆっくり、いっしょに見つけましょうね。",
+  poro:"こんにちは、ぽろだよ〜。<br>ゆっくりでいいからね。<br>札幌で、きみに合う美容師さん、いっしょに探そうね。"
+};
+const POSE_KEYS = ["open","think","pocket","point","shrug","tears","peace","thumb","magic","search","read","note","tea","jump","fly","sleep"];
+const POSE_FILE = {pocket:"note"};   /* 同じ絵を使うポーズ */
+let CHAR = null;
+try { CHAR = localStorage.getItem("pt_char") || null; } catch (e) {}
+if (!CHARS[CHAR]) CHAR = null;
+function poseUrl(k, c){ c = c || CHAR || "kohaku"; if (POSE_KEYS.indexOf(k) < 0) k = "think"; return "img/chara/" + c + "_" + (POSE_FILE[k] || k) + ".webp"; }
+const POSES = new Proxy({}, { get:(_, k) => poseUrl(String(k)) });
+function charName(){ return CHARS[CHAR || "kohaku"].name; }
+function applyChar(){
+  document.body.dataset.char = CHAR || "kohaku";
+  document.querySelectorAll("[data-pose]").forEach(i => i.src = poseUrl(i.dataset.pose));
+  const b = document.getElementById("charBtn");
+  if (b){ b.hidden = !CHAR; if (CHAR) b.innerHTML = `<img src="${poseUrl("think")}" alt="">案内役：${charName()} ⇄`; }
+}
+function preloadChar(c){ ["open","think","pocket","point","shrug","tears","peace","thumb"].forEach(k => { const i = new Image(); i.src = poseUrl(k, c); }); }
 const QPOSES = ["open","think","pocket","think","peace","open","think","thumb","pocket","think","open","think","peace","pocket","think","open","thumb","think","pocket","think"];
-Object.values(POSES).forEach(u=>{ const i=new Image(); i.src=u; });
+if (CHAR) preloadChar(CHAR);
 
 /* サンプル店舗（GASにつながると、スプレッドシートの店舗に置き換わります） */
 let SALONS = [
@@ -1145,19 +1245,33 @@ if (DEMO || PRE) { const db = document.getElementById("demobar"); if (db){ db.hi
 /* ============ 状態と描画 ============ */
 const $app = document.getElementById("app");
 
-/* ===== 年代で、AISIの話し方を変える（30代以上は、ていねいな話し方） =====
+/* ===== 話し方：こはく＝元気なタメ口／マシロ＝やさしい丁寧語（12/24〜 年代ではなく、選んだ案内役で決まる） =====
    画面に出す文章（$app に入れるHTML）を、ていねいな言い方に置き換える。置き換え表は POLITE（長い文から順に） */
 const MATURE_AGES = ["30代","40代","50代以上"];
 let TONE = null;   /* 画面の「話し方」ボタンで選んだもの（"polite"／"casual"）。選んでいなければ年代で決める */
 try { TONE = localStorage.getItem("pt_tone") || null; } catch (e) {}
-function mature(){ if (TONE) return TONE === "polite"; const a = (typeof S !== "undefined" && S && S.cond && S.cond.age) || (typeof draft !== "undefined" && draft && draft.age) || ""; return MATURE_AGES.includes(a); }
+function mature(){ return CHAR === "mashiro"; const a = (typeof S !== "undefined" && S && S.cond && S.cond.age) || (typeof draft !== "undefined" && draft && draft.age) || ""; return MATURE_AGES.includes(a); }
 const POLITE = [["モデル（カット・カラーなど）の募集があるかは、予約のときにお店が確かめてくれるよ。予約のリクエストに「モデル希望」と伝わるから、そのまま進めてね。", "モデル（カット・カラーなど）の募集があるかは、予約のときにお店が確かめてくれます。予約のリクエストに「モデル希望」と伝わるので、そのまま進めてください。"], ["ここからは、美容室で直接は言いにくいこと。俺が先に聞いて、予約が決まったらお店にそっと伝えておくね。", "ここからは、美容室では直接言いにくいことです。私が先にお聞きして、予約が決まったらお店にそっと伝えておきますね。"], ["たくさん答えるほど、君に合う担当者まで細かく選べるよ。結果を見たあとで、続きを答えることもできる", "たくさん答えるほど、あなたに合う担当者まで細かく選べます。結果を見たあとで、続きを答えることもできます"], ["年が近いかどうかは気にしないんだね。じゃあ……担当スタッフは、経験10年以上のベテランがいい？", "年が近いかどうかは、気にされないのですね。では……担当スタッフは、経験10年以上のベテランがいいですか？"], ["日にちが決まってなくても大丈夫。結果はぴたリストのLINEに保存して、あとから予約できるよ。", "日にちが決まっていなくても大丈夫です。結果はぴたリストのLINEに保存して、あとから予約できます。"], ["日にちが決まってなくても大丈夫。2月15日からは、気になった店をそのまま予約できるよ。", "日にちが決まっていなくても大丈夫です。2月15日からは、気になった店をそのまま予約できます。"], ["もし自分に必要だって分かったら、サロンのシャンプーやトリートメントも試してみたい？", "もしご自分に必要だと分かったら、サロンのシャンプーやトリートメントも試してみたいですか？"], ["今日・明日は、人気の店ほど埋まりがち。「空きあり」の店や直前に強い店を優先するね。", "今日・明日は、人気の店ほど埋まりがちです。「空きあり」の店や、直前の予約に強い店を優先しますね。"], ["原因が分からないのが、いちばん不安だよね。ちゃんと髪を診てくれる人を探すよ。", "原因が分からないのが、いちばん不安ですよね。きちんと髪を診てくれる人を探します。"], ["それ、すごく嫌だったよね。切る前に長さをしっかり確認してくれる人を選ぶ。", "それは、とても嫌でしたよね。切る前に長さをしっかり確認してくれる人をお選びします。"], ["迷ったら、いちばんのおすすめから。2位・3位も、君の条件に近いお店だよ。", "迷ったら、いちばんのおすすめからどうぞ。2位・3位も、あなたの条件に近いお店です。"], ["なるほど。モデルの募集があるかは、予約のときにお店が確かめてくれるよ。", "なるほど。モデルの募集があるかは、予約のときにお店が確かめてくれます。"], ["スタイリングはやめたくない。だから、髪の守り方を知りたいってことだね。", "スタイリングはやめたくない。だから、髪の守り方を知りたいということですね。"], ["色って、言葉だけだとズレやすいんだ。写真ですり合わせてくれる人がいい。", "色は、言葉だけだとズレやすいんです。写真ですり合わせてくれる人がいいですね。"], ["久しぶりの美容室って、ちょっと勇気いるよね。安心して行けるお店にする。", "久しぶりの美容室は、少し勇気がいりますよね。安心して行けるお店にします。"], ["教えてくれてありがとう。それ、お店にとってすごく大事な情報なんだ。", "教えてくださってありがとうございます。それは、お店にとってとても大事な情報なんです。"], ["軽くはしたい、でもすかれすぎるのは怖い。そこ、ちゃんと伝えるね。", "軽くはしたい、でもすかれすぎるのは怖い。そこは、きちんとお伝えしますね。"], ["短くなりすぎるのが怖いんだね。切る前に確認してくれる人を選ぶよ。", "短くなりすぎるのが怖いのですね。切る前に確認してくれる人をお選びします。"], ["久しぶりなんだね。今の髪の状態から、ちゃんと見てくれる人を選ぶ。", "久しぶりなのですね。今の髪の状態から、きちんと見てくれる人をお選びします。"], ["正直に教えてくれてありがとう。乾かし方のコツも聞けるといいね。", "正直に教えてくださってありがとうございます。乾かし方のコツも聞けるといいですね。"], ["いいね、本気だ。髪の歴史から毎日のことまで、じっくり聞かせて。", "いいですね、本気ですね。髪の歴史から毎日のことまで、じっくりお聞かせください。"], ["くせは伸ばしたい、でも不自然にはしたくない。そこ、分かるよ。", "くせは伸ばしたい、でも不自然にはしたくない。そのお気持ち、よく分かります。"], ["ここからは、じっくり質問。まずは、君の髪のこれまでを教えて。", "ここからは、じっくりお聞きします。まずは、あなたの髪のこれまでを教えてください。"], ["色を楽しんできたんだね。今の髪の状態まで見てくれる人を選ぶ。", "色を楽しんでこられたのですね。今の髪の状態まで見てくれる人をお選びします。"], ["シャンプーやカラーを塗るのは、アシスタントさんでも大丈夫？", "シャンプーやカラーを塗るのは、アシスタントの方でも大丈夫ですか？"], ["好きな色は続けたい、でも傷ませたくない……ってことだよね。", "好きな色は続けたい、でも傷ませたくない……ということですね。"], ["それ、気になるよね。髪と頭皮の両方から見てくれる人がいい。", "それは気になりますよね。髪と頭皮の両方から見てくれる人がいいですね。"], ["たまの冒険、いいじゃん。いつもと違う良さがある店を探そう。", "たまの冒険、いいですね。いつもと違う良さがあるお店を探しましょう。"], ["最初から最後まで同じ人がいい。それも、ちゃんと伝えておく。", "最初から最後まで同じ人がいいのですね。それも、きちんと伝えておきます。"], ["ハイトーンやインナーカラー、ちょっと攻めた色に興味ある？", "ハイトーンやインナーカラーなど、少し攻めた色に興味はありますか？"], ["染めてる感じは出さずに、自然になじませたいってことだね。", "染めている感じは出さずに、自然になじませたいということですね。"], ["年齢や生活が変わっても、ずっと相談できる人がいいんだね。", "年齢や生活が変わっても、ずっと相談できる人がいいのですね。"], ["簡単には決めさせてくれないね。あと少しだけ、付き合って。", "簡単には決めさせてくれませんね。あと少しだけ、お付き合いください。"], ["それなら、プロに理由つきで教えてもらうのがいちばん早い。", "それなら、プロに理由つきで教えてもらうのがいちばんの近道です。"], ["全部じゃなくて、気になるところだけ何とかしたいんだね。", "全部ではなく、気になるところだけ何とかしたいのですね。"], ["白髪とも上手につきあっていきたい。いい考え方だと思う。", "白髪とも上手につきあっていきたい。いい考え方だと思います。"], ["担当スタッフは、自分と年の近い人のほうが話しやすい？", "担当スタッフは、ご自分と年の近い人のほうが話しやすいですか？"], ["前の美容室を変えたくなった理由に、いちばん近いのは？", "前の美容室を変えたくなった理由に、いちばん近いものはどれですか？"], ["いいね。じゃあ、腕だけじゃなくて「人」も見て選ぶよ。", "いいですね。では、腕だけでなく「人」も見てお選びします。"], ["手間をかけずにまとまる髪。いちばん大事なところだね。", "手間をかけずにまとまる髪。いちばん大事なところですね。"], ["納得できれば試したい。いちばん健全な選び方だと思う。", "納得できれば試したい。いちばん健全な選び方だと思います。"], ["自分で決めるより、似合うスタイルを提案してほしい？", "ご自分で決めるより、似合うスタイルを提案してほしいですか？"], ["いちばんの目的は、眠ってしまうくらい癒されること？", "いちばんの目的は、眠ってしまうくらい癒されることですか？"], ["いいね。通うほど楽になる、相性のいいお店を選ぶよ。", "いいですね。通うほど楽になる、相性のいいお店をお選びします。"], ["言いにくいよね。お店に伝えて、気づかってもらおう。", "言いにくいですよね。お店に伝えて、気づかってもらいましょう。"], ["生涯の美容師を探してるなら、ここは聞いておきたい。", "生涯の美容師を探しているなら、ここはお聞きしておきたいです。"], ["担当スタッフは、経験10年以上のベテランがいい？", "担当スタッフは、経験10年以上のベテランがいいですか？"], ["ブリーチを使った、明るい色やハイトーンにしたい？", "ブリーチを使った、明るい色やハイトーンにしたいですか？"], ["インナーカラーみたいに、ポイントで色を入れたい？", "インナーカラーのように、ポイントで色を入れたいですか？"], ["いくつでも。そのメニューが一押しのお店から探すよ", "いくつでも選べます。そのメニューが一押しのお店から探します"], ["いくつでも。日付が決まっていれば、日付でもいいよ", "いくつでも選べます。日付が決まっていれば、日付でも大丈夫です"], ["天気に振り回されない髪にしたい、ってことだよね。", "天気に振り回されない髪にしたい、ということですね。"], ["今の髪型から、そろそろ抜け出したいってことだね。", "今の髪型から、そろそろ抜け出したいということですね。"], ["それ、なかなか言えないよね。ちゃんと伝えておく。", "それは、なかなか言えませんよね。きちんと伝えておきます。"], ["君の髪に合うホームケアを、理由つきで教えてくれる", "あなたの髪に合うホームケアを、理由つきで教えてくれる"], ["お湯をたっぷり使う、ウェットタイプのスパがいい？", "お湯をたっぷり使う、ウェットタイプのスパがいいですか？"], ["しっかりしたカールが、長持ちするパーマがいい？", "しっかりしたカールが長持ちするパーマがいいですか？"], ["目の疲れや、スマホ・パソコンの疲れが気になる？", "目の疲れや、スマホ・パソコンの疲れが気になりますか？"], ["シャンプー台で、首や腰がつらくなることはある？", "シャンプー台で、首や腰がつらくなることはありますか？"], ["サロンの日だけじゃなくて、毎日のことだもんね。", "サロンの日だけでなく、毎日のことですものね。"], ["分かる。会計のときにドキッとするの、嫌だよね。", "分かります。会計のときにドキッとするのは、嫌ですよね。"], ["履歴を分かったうえで施術してくれる人がいいね。", "これまでの履歴を分かったうえで施術してくれる人がいいですね。"], ["好きな色を、ちゃんと形にしてくれる人がいいね。", "好きな色を、きちんと形にしてくれる人がいいですね。"], ["顔まわりにレイヤーを入れて、小顔に見せたい？", "顔まわりにレイヤーを入れて、小顔に見せたいですか？"], ["根元をふんわりさせて、ボリュームを出したい？", "根元をふんわりさせて、ボリュームを出したいですか？"], ["広がりやうねりを抑えて、まとまる髪にしたい？", "広がりやうねりを抑えて、まとまる髪にしたいですか？"], ["自分の髪に合うケアを、診断して選んでほしい？", "ご自分の髪に合うケアを、診断して選んでほしいですか？"], ["夜中や朝早くに、目が覚めてしまうことがある？", "夜中や朝早くに、目が覚めてしまうことはありますか？"], ["この頃、疲れが抜けにくい・頭が重いと感じる？", "最近、疲れが抜けにくい・頭が重いと感じますか？"], ["今回は、どんな気持ちでヘッドスパを探してる？", "今回は、どんなお気持ちでヘッドスパを探していますか？"], ["いつものお店に、ちょっと足りないものって何？", "いつものお店に、少し足りないものは何ですか？"], ["自分で髪を染めたこと（セルフカラー）はある？", "ご自分で髪を染めたこと（セルフカラー）はありますか？"], ["次の予約や、次回のおすすめはどうしてほしい？", "次の予約や、次回のおすすめは、どうしてほしいですか？"], ["前の施術のダメージから、立て直したいんだね。", "以前の施術のダメージから、立て直したいのですね。"], ["いいね。今のケアを活かしてくれる人を選ぶよ。", "いいですね。今のケアを活かしてくれる人をお選びします。"], ["伝わらないのって、いちばんモヤモヤするよね。", "伝わらないのは、いちばんモヤモヤしますよね。"], ["よかった。その感じのまま、いいお店を選ぶね。", "よかったです。その感じのまま、いいお店をお選びしますね。"], ["了解。色の重なり方まで見てくれる人がいいね。", "承知しました。色の重なり方まで見てくれる人がいいですね。"], ["変えたばかりなんだね。今の形を育てていこう。", "変えたばかりなのですね。今の形を育てていきましょう。"], ["毎日のことだから、少しでも楽になるといいね。", "毎日のことですから、少しでも楽になるといいですね。"], ["了解。疲れたときに、すっと行けるお店にする。", "承知しました。疲れたときに、すっと行けるお店にします。"], ["了解。通いやすさと気軽さ、ちゃんと見ておく。", "承知しました。通いやすさと気軽さを、しっかり見ておきます。"], ["マッチ率85%以上のお店が、3軒見つかった。", "マッチ率85%以上のお店が、3軒見つかりました。"], ["たまには贅沢な空間で、ゆっくり過ごしたい？", "たまには贅沢な空間で、ゆっくり過ごしたいですか？"], ["乾かすだけでまとまる、ゆるいパーマがいい？", "乾かすだけでまとまる、ゆるいパーマがいいですか？"], ["ツイストや波巻きみたいな、メンズのパーマ？", "ツイストや波巻きのような、メンズのパーマですか？"], ["ピンとしすぎない、自然なストレートがいい？", "ピンとしすぎない、自然なストレートがいいですか？"], ["個室や半個室で、人目を気にせず過ごしたい？", "個室や半個室で、人目を気にせず過ごしたいですか？"], ["広がりやすい髪、どうなるのがいちばんいい？", "広がりやすい髪、どうなるのがいちばんいいですか？"], ["冬の乾燥や静電気で、髪がまとまらなくなる？", "冬の乾燥や静電気で、髪がまとまらなくなりますか？"], ["次の美容室までの間隔は、どのくらいがいい？", "次の美容室までの間隔は、どのくらいがいいですか？"], ["1回の施術時間、どのくらいまでなら大丈夫？", "1回の施術時間は、どのくらいまでなら大丈夫ですか？"], ["いいね。初めてでも安心できるお店を選ぶよ。", "いいですね。初めてでも安心できるお店をお選びします。"], ["朝の時間を取り戻したいんだね。それ、大事。", "朝の時間を取り戻したいのですね。それは大事なことです。"], ["新しい場所で、新しい自分で始めたいんだね。", "新しい場所で、新しい自分で始めたいのですね。"], ["似合うかどうか、それがいちばん大事だよね。", "似合うかどうか、それがいちばん大事ですよね。"], ["肩の力を抜いて過ごせるのがいちばん、だね。", "肩の力を抜いて過ごせるのがいちばん、ですね。"], ["居心地も、仕上がりと同じくらい大事だよね。", "居心地も、仕上がりと同じくらい大事ですよね。"], ["たまには違う景色を見たい。それで十分だよ。", "たまには違う景色を見たい。それで十分です。"], ["まっさらな髪だね。いろんなことができるよ。", "まっさらな髪ですね。いろいろなことができます。"], ["似合う色、一緒に見つけてくれる人がいいね。", "似合う色を、一緒に見つけてくれる人がいいですね。"], ["君の条件に、いちばん素直に応えてくれる店。", "あなたの条件に、いちばん素直に応えてくれるお店です。"], ["いつものお店があるなら、ちょっと聞かせて。", "いつものお店があるなら、少しお聞かせください。"], ["完璧な一軒は、まだ札幌にないかもしれない。", "完璧な一軒は、まだ札幌にないかもしれません。"], ["長さはあまり変えずに、ロングを保ちたい？", "長さはあまり変えずに、ロングを保ちたいですか？"], ["少人数の、隠れ家みたいなお店が落ち着く？", "少人数の、隠れ家のようなお店が落ち着きますか？"], ["骨格に合わせて、扱いやすく切ってほしい？", "骨格に合わせて、扱いやすく切ってほしいですか？"], ["派手さより、透明感やツヤのある色がいい？", "派手さより、透明感やツヤのある色がいいですか？"], ["前にかけた縮毛矯正で、傷んだことがある？", "以前の縮毛矯正で、髪が傷んだことはありますか？"], ["頭皮のかゆみ・乾燥・べたつきが気になる？", "頭皮のかゆみ・乾燥・べたつきが気になりますか？"], ["頭皮の状態を、スコープなどで見てほしい？", "頭皮の状態を、スコープなどで見てほしいですか？"], ["1回の予算は、7,000円以内にしたい？", "1回の予算は、7,000円以内にしたいですか？"], ["今回は、どんな気持ちで美容室を探してる？", "今回は、どんなお気持ちで美容室を探していますか？"], ["長く通うなら、いちばん大事にしたいのは？", "長く通うなら、いちばん大事にしたいことは何ですか？"], ["家でのケア、自分の髪に合ってる自信ある？", "ご自宅でのケア、ご自分の髪に合っている自信はありますか？"], ["前に美容室で、イメージと違ったことある？", "以前美容室で、イメージと違ったことはありますか？"], ["仕事や学校で、髪色や髪型のきまりはある？", "お仕事や学校で、髪色や髪型のきまりはありますか？"], ["サクッといこう。大事なところだけ聞くね。", "手短にいきましょう。大事なところだけお聞きします。"], ["なぜ似合うのか、理由まで知りたいんだね。", "なぜ似合うのか、理由まで知りたいのですね。"], ["通うたびに、新しい自分に会いたいんだね。", "通うたびに、新しい自分に会いたいのですね。"], ["OK。チームで見てくれるお店も選べるね。", "承知しました。チームで見てくれるお店も選べますね。"], ["ブリーチ毛の扱いに慣れてる人、大事だね。", "ブリーチ毛の扱いに慣れている人が大事ですね。"], ["伸ばしかけの時期も、きれいに見せたいね。", "伸ばしかけの時期も、きれいに見せたいですね。"], ["いくつでも。選ばなければ札幌市内どこでも", "いくつでも選べます。選ばなければ札幌市内どこでも"], ["新しい街で、新しい行きつけを見つけよう。", "新しい街で、新しい行きつけを見つけましょう。"], ["予約は、前日や当日に入れることが多い？", "予約は、前日や当日に入れることが多いですか？"], ["カットは、サッと短い時間で済ませたい？", "カットは、短い時間でさっと済ませたいですか？"], ["白髪をなじませたり、ぼかしたりしたい？", "白髪をなじませたり、ぼかしたりしたいですか？"], ["いちばんは、ツヤと手触りをよくしたい？", "いちばんは、ツヤと手触りをよくしたいですか？"], ["頭皮の状態を、チェックしてもらいたい？", "頭皮の状態を、チェックしてもらいたいですか？"], ["首や肩のこりも、一緒にほぐしてほしい？", "首や肩のこりも、一緒にほぐしてほしいですか？"], ["くせでいちばんつらいのは、どんなとき？", "くせでいちばんつらいのは、どんなときですか？"], ["変わりたいって思った、きっかけはある？", "変わりたいと思った、きっかけはありますか？"], ["気軽に行くとき、いちばんうれしいのは？", "気軽に行くとき、いちばんうれしいことは何ですか？"], ["当日、思ったより料金が上がるのは不安？", "当日、思ったより料金が上がるのは不安ですか？"], ["前に美容室へ行ったのは、どのくらい前？", "前回美容室へ行ったのは、どのくらい前ですか？"], ["君、なかなか手強いね。でも、もう少し。", "なかなか手強いですね。でも、もう少しです。"], ["髪を変えると、気持ちも切り替わるよね。", "髪を変えると、気持ちも切り替わりますよね。"], ["しっかり隠して、すっきりしたいんだね。", "しっかり隠して、すっきりしたいのですね。"], ["言葉だけより、目で見て決めたいんだね。", "言葉だけより、目で見て決めたいのですね。"], ["相性って、長く通うほど大事になるよね。", "相性は、長く通うほど大事になりますよね。"], ["時間をかけずに、さっと整えたいんだね。", "時間をかけずに、さっと整えたいのですね。"], ["そろそろ、新しい自分に会いたいんだね。", "そろそろ、新しい自分に会いたいのですね。"], ["任せてもらえると、美容師も腕がなるよ。", "任せていただけると、美容師も腕が鳴ります。"], ["そこは大事にしよう。ちゃんと伝えるね。", "そこは大事にしましょう。きちんとお伝えしますね。"], ["なんとなく選んでる人、すごく多いんだ。", "なんとなく選んでいる方は、とても多いんです。"], ["仕上がりで、ちゃんと満足したいんだね。", "仕上がりで、きちんと満足したいのですね。"], ["会計のときにドキッとするの、嫌だよね。", "会計のときにドキッとするのは、嫌ですよね。"], ["人と同じじゃつまらない、ってことだね。", "人と同じではつまらない、ということですね。"], ["ツヤは、髪のいちばんのおしゃれだよね。", "ツヤは、髪のいちばんのおしゃれですよね。"], ["きまりの中で、いちばんかわいくしよう。", "きまりの中で、いちばん素敵にしましょう。"], ["毎日の熱から、髪を守ることも考えよう。", "毎日の熱から、髪を守ることも考えましょう。"], ["車で行けて、駐車場があるほうがいい？", "車で行けて、駐車場があるほうがいいですか？"], ["1回の予算は、1万円以内に抑えたい？", "1回の予算は、1万円以内に抑えたいですか？"], ["パーマやゆるいカール、気になってる？", "パーマやゆるいカールが、気になっていますか？"], ["朝は、乾かすだけで決まる髪型がいい？", "朝は、乾かすだけで決まる髪型がいいですか？"], ["頭皮ケアやヘッドスパにも、興味ある？", "頭皮ケアやヘッドスパにも、興味はありますか？"], ["伸ばしたいのは、前髪や顔まわりだけ？", "伸ばしたいのは、前髪や顔まわりだけですか？"], ["眠ってしまうくらい、ゆったりしたい？", "眠ってしまうくらい、ゆったりしたいですか？"], ["目や首・肩の疲れも、ほぐしてほしい？", "目や首・肩の疲れも、ほぐしてほしいですか？"], ["寝ても、疲れが取れていない気がする？", "寝ても、疲れが取れていない気がしますか？"], ["抜け毛や、髪のボリュームが気になる？", "抜け毛や、髪のボリュームが気になりますか？"], ["施術中は、話さずに静かに過ごしたい？", "施術中は、話さずに静かに過ごしたいですか？"], ["アロマなど、香りを選べたらうれしい？", "アロマなど、香りを選べたらうれしいですか？"], ["60分以上、ゆっくり時間をとりたい？", "60分以上、ゆっくり時間をとりたいですか？"], ["短くするとき、いちばん不安なことは？", "短くするとき、いちばん不安なことは何ですか？"], ["これまで、髪にどんなことをしてきた？", "これまで、髪にどんなことをしてきましたか？"], ["朝、髪にかけられる時間はどのくらい？", "朝、髪にかけられる時間はどのくらいですか？"], ["なりたい雰囲気に、いちばん近いのは？", "なりたい雰囲気に、いちばん近いものはどれですか？"], ["来店のあと、髪のことで気になったら？", "来店のあと、髪のことで気になることがあったら？"], ["了解。ちゃんと見て、ちゃんと選ぶよ。", "承知しました。しっかり見て、しっかりお選びします。"], ["会計のときにドキッとしたくないよね。", "会計のときに、ドキッとしたくないですよね。"], ["大丈夫。無理にすすめない人を選ぶね。", "大丈夫です。無理にすすめない人をお選びしますね。"], ["動きがあると、ぐっとあか抜けるよね。", "動きがあると、ぐっとあか抜けますよね。"], ["長くもつ髪型にしてくれる人を選ぶね。", "長くもつ髪型にしてくれる人をお選びしますね。"], ["髪がはっきり写った、別の写真はある？", "髪がはっきり写った、別の写真はありますか？"], ["美容室って、ちょっと緊張するほう？", "美容室は、少し緊張するほうですか？"], ["夜、なかなか寝つけないことがある？", "夜、なかなか寝つけないことはありますか？"], ["白髪とは、どうつきあっていきたい？", "白髪とは、どうつきあっていきたいですか？"], ["ボリュームの悩み、いちばんはどこ？", "ボリュームの悩みは、どこがいちばんですか？"], ["モデルの条件で、いちばん近いのは？", "モデルの条件で、いちばん近いものはどれですか？"], ["髪の長さを最後に大きく変えたのは？", "髪の長さを最後に大きく変えたのは、いつですか？"], ["毎日の髪、どうしていることが多い？", "毎日の髪は、どうしていることが多いですか？"], ["トップにふんわり感がほしいんだね。", "トップにふんわり感がほしいのですね。"], ["もう一歩、満足したいってことだね。", "もう一歩、満足したいということですね。"], ["ずっと同じだと、変え方に迷うよね。", "ずっと同じだと、変え方に迷いますよね。"], ["忙しいんだね。手際のいい人を選ぶ。", "お忙しいのですね。手際のいい人をお選びします。"], ["先まで考えてくれる人、心強いよね。", "先まで考えてくれる人は、心強いですよね。"], ["その「なんとなく」、大事にしよう。", "その「なんとなく」を、大事にしましょう。"], ["ちょっと、個人的なこと聞いていい？", "少し、個人的なことをお聞きしてもいいですか？"], ["は、そういうお客さんが得意なんだ。", "は、そういうお客さまが得意なんです。"], ["モデルで行くなら、先に確認させて。", "モデルで行くなら、先に確認させてください。"], ["撮影もOKなら、お店も喜ぶと思う。", "撮影もOKなら、お店も喜ぶと思います。"], ["ほかの2軒も、近いところを選んだ。", "ほかの2軒も、近いところを選びました。"], ["今回は、ガラッと変わりたい気分？", "今回は、ガラッと変わりたい気分ですか？"], ["頭皮が敏感で、薬剤のしみが心配？", "頭皮が敏感で、薬剤がしみないか心配ですか？"], ["施術中は、静かに過ごしたいほう？", "施術中は、静かに過ごしたいほうですか？"], ["今回は、ショートやボブにしたい？", "今回は、ショートやボブにしたいですか？"], ["それって、どこから来てると思う？", "それは、どこから来ていると思いますか？"], ["長く任せられる、確かな技術だね。", "長く任せられる、確かな技術ですね。"], ["時間に余裕があるのは、大きいね。", "時間に余裕があるのは、大きいですね。"], ["そのときの気分で、ってことだね。", "そのときの気分で、ということですね。"], ["スタイリングを楽しんでるんだね。", "スタイリングを楽しんでいるのですね。"], ["結んでもきれいな髪型、大事だね。", "結んでもきれいな髪型、大事ですね。"], ["乾かすだけで決まる髪、いいよね。", "乾かすだけで決まる髪、いいですよね。"], ["えらい。それだけで髪は変わるよ。", "すばらしいです。それだけで髪は変わります。"], ["前髪で印象は大きく変わるからね。", "前髪で、印象は大きく変わりますからね。"], ["落ち着いた色、品があっていいね。", "落ち着いた色、品があっていいですね。"], ["あとから聞ける安心感、いいよね。", "あとから聞ける安心感、いいですよね。"], ["もう1軒も、近いところを選んだ。", "もう1軒も、近いところを選びました。"], ["残りは、それ以外で近いお店だよ。", "残りは、それ以外で近いお店です。"], ["髪の量が多くて、広がりやすい？", "髪の量が多くて、広がりやすいですか？"], ["髪が細くて、ぺたんとしやすい？", "髪が細くて、ぺたんとしやすいですか？"], ["前髪の形には、こだわりがある？", "前髪の形に、こだわりはありますか？"], ["施術時間は、短めだとうれしい？", "施術時間は、短めだとうれしいですか？"], ["子どもを連れて行くことがある？", "お子さまを連れて行くことはありますか？"], ["メンズのスタイルを相談したい？", "メンズのスタイルを相談したいですか？"], ["髪のツヤやうるおいも、ほしい？", "髪のツヤやうるおいも、ほしいですか？"], ["仕上がりの質感は、どれが好き？", "仕上がりの質感は、どれがお好きですか？"], ["札幌の冬、髪にはきびしいよね。", "札幌の冬は、髪にはきびしいですよね。"], ["一緒に決めてくれる人がいいね。", "一緒に決めてくれる人がいいですね。"], ["なりたい髪型の写真、持ってる？", "なりたい髪型の写真は、お持ちですか？"], ["仕上げまで楽しめる髪にしよう。", "仕上げまで楽しめる髪にしましょう。"], ["白髪、少し気になり始めてる？", "白髪が、少し気になり始めていますか？"], ["くせやうねり、気になってる？", "くせやうねりが、気になっていますか？"], ["髪のダメージ、気になってる？", "髪のダメージが、気になっていますか？"], ["担当スタッフは、男性がいい？", "担当スタッフは、男性がいいですか？"], ["仕事帰りなど、夜に行きたい？", "仕事帰りなど、夜に行きたいですか？"], ["学生時代、部活は何をしてた？", "学生時代、部活は何をしていましたか？"], ["どんなふうに提案してほしい？", "どんなふうに提案してほしいですか？"], ["髪を乾かすのは、どんな感じ？", "髪を乾かすのは、どんな感じですか？"], ["まずは知るところから、だね。", "まずは知るところから、ですね。"], ["話しながら過ごしたいんだね。", "話しながら過ごしたいのですね。"], ["落ち着いたまとまり、いいね。", "落ち着いたまとまり、いいですね。"], ["なるほど。輪郭が見えてきた。", "なるほど。輪郭が見えてきました。"], ["ここからは、家での髪のこと。", "ここからは、ご自宅での髪のことです。"], ["ちょうどいい明るさを探そう。", "ちょうどいい明るさを探しましょう。"], ["了解。仕上がり優先でいこう。", "承知しました。仕上がりを優先しましょう。"], ["自分のペース、大事にしよう。", "ご自分のペースを、大事にしましょう。"], ["ピンとこない。もう少し聞いて", "ピンとこない。もう少し聞いてほしい"], ["どのくらい、じっくり探す？", "どのくらい、じっくり探しますか？"], ["今回、やりたいメニューは？", "今回、やりたいメニューはどれですか？"], ["施術中の会話、どうしたい？", "施術中の会話は、どうしたいですか？"], ["やりたいメニューを選んでね", "やりたいメニューを選んでください"], ["冬のケアも聞けるといいね。", "冬のケアも聞けるといいですね。"], ["……なるほど、つながった。", "……なるほど、つながりました。"], ["ヘッドスパの専門店がいい？", "ヘッドスパの専門店がいいですか？"], ["いちばん合うのはこのお店。", "いちばん合うのは、このお店です。"], ["ショートやボブにしたい？", "ショートやボブにしたいですか？"], ["髪の色は、どう決めたい？", "髪の色は、どう決めたいですか？"], ["ちょうどいいペースだね。", "ちょうどいいペースですね。"], ["朝は1分でも惜しいよね。", "朝は1分でも惜しいですよね。"], ["自然体がいちばん、だね。", "自然体がいちばん、ですね。"], ["こまめに整えたいんだね。", "こまめに整えたいのですね。"], ["……もう少しで、見える。", "……もう少しで、見えてきます。"], ["最後の詰め。ここが大事。", "最後の詰めです。ここが大事です。"], ["」って答えてくれたよね。", "」と答えてくださいましたね。"], ["うまく読み取れなかった。", "うまく読み取れませんでした。"], ["だから、話も弾むと思う。", "だから、話も弾むと思います。"], ["大人っぽさ、似合いそう。", "大人っぽさ、お似合いになりそうです。"], ["今回、カラーもしたい？", "今回は、カラーもしたいですか？"], ["ヘッドスパは、初めて？", "ヘッドスパは、初めてですか？"], ["安定感がほしいんだね。", "安定感がほしいのですね。"], ["まめに整えてるんだね。", "まめに整えているのですね。"], ["ちょうどいい時間だね。", "ちょうどいい時間ですね。"], ["明るい色、楽しいよね。", "明るい色、楽しいですよね。"], ["……だいたい分かった。", "……だいたい分かりました。"], ["」って話も覚えてるよ。", "」というお話も覚えています。"], ["分かった、ありがとう。", "承知しました、ありがとうございます。"], ["好みのことも聞かせて。", "お好みのことも聞かせてください。"], ["最後に、通い方のこと。", "最後に、通い方のことです。"], ["次は、毎日の髪のこと。", "次は、毎日の髪のことです。"], ["前髪は、どうしたい？", "前髪は、どうしたいですか？"], ["かっこいい、いいね。", "かっこいい雰囲気、いいですね。"], ["軽やかなの、いいね。", "軽やかな質感、いいですね。"], ["……あと一歩なんだ。", "……あと一歩です。"], ["」って言ってたよね。", "」とおっしゃっていましたね。"], ["」なら、ここも強い。", "」なら、ここも得意です。"], ["かわいい、いいね。", "かわいらしい雰囲気、いいですね。"], ["じゃあ、聞かせて。", "では、お聞かせください。"], ["いつ頃行きたい？", "いつ頃行きたいですか？"], ["行けるエリアは？", "行けるエリアはどこですか？"], ["ここからが本番。", "ここからが本番です。"], ["行ける曜日は？", "行ける曜日はいつですか？"], ["答えを選んでね", "答えを選んでください"], ["自由なんだね。", "自由なのですね。"], ["……見えたよ。", "……見えました。"], ["推しはいる？", "推しはいますか？"], ["出身はどこ？", "ご出身はどちらですか？"], ["……見せて。", "……見せてください。"], ["を伝えるね。", "をお伝えしますね。"], ["を決めたい。", "を決めたいと思います。"], ["が一番近い。", "がいちばん近いお店です。"], ["時間帯は？", "時間帯はいつがいいですか？"], ["分かったよ", "承知しました"], ["いいね。", "いいですね。"], ["いいね", "いいですね"]];
 const REACT_POLITE = {"いいね":"いいですね","うん":"はい","なるほど":"なるほど","大丈夫":"大丈夫です","OK":"承知しました","分かったよ":"承知しました","了解":"承知しました","ドキッ":"ドキッ"};
+const CHAR_LINES = [["AISIが先に聞いておくね", "こはくが先に聞いておくね", "マシロが先にお聞きしますね", "ぽろが先に聞いておくね〜"], ["ここまでで、君の好みの輪郭が見えてきた。", "ここまでで、きみの好みがだんだん分かってきたよ！", "ここまでで、あなたの好みが少しずつ分かってきました。", "ここまでで、きみの好みがゆっくり見えてきたよ〜"], ["なるほど。輪郭が見えてきた。", "なるほど！だんだん見えてきたよ。", "なるほど。少しずつ見えてきました。", "なるほどね〜。だんだん見えてきたよ"], ["……もう少しで、見える。", "もう少しで見えてきそう！", "もう少しで、見えてきそうです。", "もう少しで見えてきそうだよ〜"], ["簡単には決めさせてくれないね。あと少しだけ、付き合って。", "あと少しだけ、いっしょにがんばろう！", "あと少しだけ、お付き合いくださいね。", "あとちょっとだけ、つきあってくれるとうれしいな"], ["ここからが本番。", "ここからが大事なところだよ。", "ここからが、大事なところです。", "ここからが大事なところだよ〜"], ["君、なかなか手強いね。でも、もう少し。", "たくさん答えてくれてありがとう！もう少しだよ。", "たくさん答えてくださって、ありがとうございます。もう少しです。", "たくさん答えてくれて、ありがとうね。もうちょっとだよ"], ["最後の詰め。ここが大事。", "いよいよ最後の仕上げ！", "いよいよ、最後の仕上げです。", "いよいよ最後だよ〜"], ["……だいたい分かった。", "ありがとう、だいたい分かったよ！", "ありがとうございます、だいたい分かりました。", "ありがとう、だいたい分かったよ〜"], ["を決めたい。<br>ちょっと、個人的なこと聞いていい？", "を決めたいな。<br>ちょっとだけ、きみのことを聞いてもいい？", "を決めたいです。<br>少しだけ、あなたのことをお聞きしてもいいですか？", "を決めたいな〜。<br>ちょっとだけ、きみのことも聞いていい？"], ["……見せて。", "見せて見せて！", "拝見しますね。", "見せて見せて〜"], ["……なるほど、つながった。", "なるほど、分かってきた！", "なるほど、よく分かりました。", "なるほどね〜、分かってきたよ"], ["……見えたよ。", "見つかったよ！", "見つかりました。", "見つかったよ〜"], ["……あと一歩なんだ。", "あと一歩なんだ！", "あと一歩なんです。", "あと一歩なんだよね〜"], ["分かった、ありがとう。<br>じゃあ、君に合うお店と", "教えてくれてありがとう！<br>じゃあ、きみに合うお店と", "教えてくださって、ありがとうございます。<br>では、あなたに合うお店と", "教えてくれてありがとうね。<br>じゃあ、きみに合うお店と"], ["と、私の話し方を合わせるのに使います", "に使います", "に使います", "に使います"], ["って言ってたよね。", "って言ってたよね。", "とおっしゃっていましたね。", "って言ってたよね。"], ["AISIから君へ", "こはくから、きみへ", "マシロから、あなたへ", "ぽろから、きみへ"]];
+const REACT_SLOW = {"いいね":"いいね〜","うん":"うんうん","なるほど":"なるほど〜","大丈夫":"だいじょうぶ〜","OK":"おっけ〜","分かったよ":"わかったよ〜","了解":"りょうかい〜"};
 function toneText(s){
-  if (!s || !mature()) return s;
+  if (!s) return s;
   let t = String(s);
+  const m = mature(), slow = CHAR === "poro", col = m ? 2 : slow ? 3 : 1;
+  for (const L of CHAR_LINES) if (t.indexOf(L[0]) >= 0) t = t.split(L[0]).join(L[col]);
+  if (!m){
+    t = t.replace(/AISI(?!-\d)/g, charName()).replace(/君、/g,"きみ、").replace(/君/g,"きみ").replace(/俺/g,"ぼく");
+    /* ぽろ：のんびりした言い方（「〜だよ！」→「〜だよ〜」） */
+    if (slow) t = t.replace(/(よ|ね|う|た|な)！/g, "$1〜").replace(/！/g, "。");
+    return t;
+  }
   for (const [a, b] of POLITE) if (t.indexOf(a) >= 0) t = t.split(a).join(b);
-  return t.replace(/君の/g,"あなたの").replace(/君に/g,"あなたに").replace(/君が/g,"あなたが").replace(/君は/g,"あなたは").replace(/君を/g,"あなたを").replace(/君、/g,"").replace(/君/g,"あなた").replace(/俺/g,"私");
+  t = t.replace(/AISI(?!-\d)/g, charName());
+  /* 置き換え表にない問いかけも、ていねいな言い方に（「〜いい？」→「〜いいですか？」など） */
+  t = t.replace(/いい？/g, "いいですか？").replace(/のは？/g, "のはどれですか？").replace(/ある？/g, "ありますか？")
+       .replace(/(したい|ほしい|やりたい|行きたい|みたい|たい)？/g, "$1ですか？").replace(/てる？/g, "ていますか？").replace(/(気になる|できる|使う|好き)？/g, (m0, a) => ({"気になる":"気になりますか","できる":"できますか","使う":"使いますか","好き":"お好きですか"}[a]) + "？");
+  return t.replace(/君の/g,"あなたの").replace(/君に/g,"あなたに").replace(/君が/g,"あなたが").replace(/君は/g,"あなたは").replace(/君を/g,"あなたを").replace(/君、/g,"").replace(/君/g,"あなた").replace(/俺/g,"わたし");
 }
 (function(){ const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
   Object.defineProperty($app, "innerHTML", { configurable:true, get(){ return d.get.call(this); }, set(v){ d.set.call(this, toneText(v)); window.__shownAt = Date.now(); } }); })();
@@ -1174,7 +1288,7 @@ function aisiImg(key){
   if (!u) return `<div class="ph">AISI</div>`;
   /* 画面が変わっても揺れが途切れないように、揺れの位置を時計に合わせる */
   const phase = ((performance.now() / 1000) % 4.2).toFixed(2);
-  return `<div class="sway" style="animation-delay:-${phase}s"><div class="hop"><img class="pose enter" src="${u}" alt="AISI" data-k="${key}"><img class="pose alt off" alt=""></div></div><div class="fxl"></div>`;
+  return `<div class="sway" style="animation-delay:-${phase}s"><div class="hop"><img class="pose enter" src="${u}" alt="${charName()}" data-k="${key}"><img class="pose alt off" alt=""></div></div><div class="fxl"></div>`;
 }
 /* ===== AISIの反応 ===== */
 const FXSVG = (()=>{ const S='fill="none" stroke-linecap="round" stroke-linejoin="round"'; return {
@@ -1206,7 +1320,7 @@ function aisiReact(kind){
   if (r.pose && hop){
     const cur = hop.querySelector("img.pose:not(.off)"), nxt = hop.querySelector("img.pose.off");
     const k = pick(r.pose);
-    if (cur && nxt && cur.dataset.k !== k){ nxt.src = POSES[k]; nxt.dataset.k = k; nxt.alt = "AISI"; cur.classList.remove("enter"); cur.classList.add("off"); cur.alt = ""; nxt.classList.remove("off","enter"); }
+    if (cur && nxt && cur.dataset.k !== k){ nxt.src = POSES[k]; nxt.dataset.k = k; nxt.alt = charName(); cur.classList.remove("enter"); cur.classList.add("off"); cur.alt = ""; nxt.classList.remove("off","enter"); }
   }
   if (r.move && hop){ hop.classList.remove("yes","no","tilt","wow","nod"); void hop.offsetWidth; hop.classList.add(r.move); }
   const fxl = box.querySelector(".fxl"); if (!fxl) return;
@@ -1217,7 +1331,7 @@ function aisiReact(kind){
     fxl.appendChild(el); requestAnimationFrame(()=>el.classList.add("in"));
   });
   if (r.word){
-    const w = document.createElement("div"); w.className = "fxs word" + (r.pink ? " pink" : ""); { const wd = pick(r.word); w.textContent = mature() ? (REACT_POLITE[wd] || wd) : wd; }
+    const w = document.createElement("div"); w.className = "fxs word" + (r.pink ? " pink" : ""); { const wd = pick(r.word); w.textContent = mature() ? (REACT_POLITE[wd] || wd) : CHAR === "poro" ? (REACT_SLOW[wd] || wd) : wd; }
     w.style.left = r.pink ? "8%" : "4%"; w.style.top = r.pink ? "6%" : "14%";
     fxl.appendChild(w); requestAnimationFrame(()=>w.classList.add("in"));
   }
@@ -1233,15 +1347,34 @@ function typeVoice(el, speed){
   typeVoice.i = 0; walk(el);
 }
 function newSid(){ return "d" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-function newCode(){ return "AISI-" + String(Math.floor(1000+Math.random()*9000)); }
+function newCode(){ return "PITA-" + String(Math.floor(1000+Math.random()*9000)); }
 
+/* ============ 案内役を選ぶ（はじめて開いたとき・右上のボタンから） ============ */
+function renderChara(change){
+  view = "chara"; location.hash = "";
+  const card = c => `<button class="pickc ${c}" type="button" data-c="${c}">
+      <img src="${poseUrl("open", c)}" alt="${CHARS[c].name}">
+      <b>${CHARS[c].name}</b><small>${CHARS[c].kind}・${CHARS[c].desc}</small>
+      <span class="pv">${CHARS[c].pick}</span><span class="go">${CHARS[c].name}と探す</span></button>`;
+  $app.innerHTML = `<section class="pick">
+    <h1 class="pick-h">${change ? "案内役を変えますか？" : "いっしょに探す案内役を、選んでください"}</h1>
+    <p class="pick-lead">だれを選んでも、診断の中身は同じです。話し方と雰囲気が変わります。</p>
+    <div class="pick-cards">${CHAR_ORDER.map(card).join("")}</div>
+    <p class="pick-note">あとから、右上のボタンでいつでも変えられます。</p></section>`;
+  document.body.dataset.char = CHAR || "kohaku";
+  $app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+    const c = b.dataset.c; CHAR = c; try { localStorage.setItem("pt_char", c); } catch (e) {}
+    preloadChar(c); applyChar(); b.classList.add("on"); b.querySelector("img").src = poseUrl("jump", c);
+    setTimeout(() => { const f = change && CHAR_BACK; CHAR_BACK = null; f ? f() : renderTheme(); }, 650);
+  });
+}
 function renderTheme(){
   view="theme"; location.hash="";
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("shrug")}</div>
+    <div class="aisi">${aisiImg("open")}</div>
     <div class="panel">
-      <div class="bubble"><p class="voice">……迷ってるね。<br>いいよ、俺が見つけてあげる。<br>札幌で、君に合う一軒を。</p></div>
+      <div class="bubble"><p class="voice">${HELLO[CHAR || "kohaku"]}</p></div>
       <p class="tagline" style="margin:2px 0 4px;font-weight:700;color:var(--accent);font-size:1rem">美容室を探すから、合う美容師と出会うへ。</p>
       <p class="note" style="font-size:.85rem;color:var(--paper)">次は、何を見つけようか。</p>
       <div class="choices">
@@ -1517,7 +1650,7 @@ function renderFavs(){
   const list = favs().map(f => { const s = (typeof SALONS!=="undefined" ? SALONS : []).find(x => x.id === f.s); const st = s && s.staff.find(x => x.name === f.n); return {f, s, st}; });
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("thumb")}</div>
+    <div class="aisi">${aisiImg("tea")}</div>
     <div class="panel">
       <div class="bubble"><p class="voice">${list.length ? "君のお気に入りの担当者だよ。<br>会いたくなったら、ここからどうぞ。" : "お気に入りは、まだいないみたい。<br>診断結果の「♡ お気に入り」を押すと、ここに入るよ。"}</p></div>
       <div class="favs">${list.map(x => { const st = x.st, s = x.s;
@@ -1601,7 +1734,7 @@ function renderPhoto(msg){
   view="photo";
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("think")}</div>
+    <div class="aisi">${aisiImg("search")}</div>
     <div class="panel">
       <div class="bubble">
         <p class="qno">質問 ${S.n+1}<span style="opacity:.6"> / 最大${C().max} ・ 切り札</span></p>
@@ -1623,7 +1756,7 @@ function renderPhoto(msg){
 async function runPhoto(file){
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("think")}</div>
+    <div class="aisi">${aisiImg("search")}</div>
     <div class="panel">
       <div class="bubble"><p class="qno">分析中</p><p class="voice">……見せて。</p></div>
       <div class="photo-prev"><img id="pv" alt="選んだ写真"><div class="scan"></div></div>
@@ -1642,7 +1775,7 @@ async function runPhoto(file){
   S.meter = nextMeter(S.meter, S.answers, S.theme);
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("peace")}</div>
+    <div class="aisi">${aisiImg("magic")}</div>
     <div class="panel">
       <div class="bubble"><p class="qno">写真から読み取ったこと</p><p class="voice">${esc(r.summary)}。<br>……なるほど、つながった。</p></div>
       <div class="choices"><button class="choice primary" type="button" id="goOn">続ける</button></div>
@@ -1823,7 +1956,7 @@ function startPersonal(){
   view="aff-intro";
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("pocket")}</div>
+    <div class="aisi">${aisiImg("note")}</div>
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
@@ -1864,7 +1997,7 @@ function personalDone(){
   view="aff-done";
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg("thumb")}</div>
+    <div class="aisi">${aisiImg("jump")}</div>
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble"><p class="voice">分かった、ありがとう。<br>じゃあ、君に合うお店と、担当${ROLE()}を伝えるね。</p></div>
@@ -2369,7 +2502,7 @@ function pointOf(ask){
 /* お店に伝えるかどうかを、お客様が項目ごとに選ぶ（GASの SHARE_ITEMS と同じ並び・同じキー） */
 const SHARE_ITEMS = [["tension","探し方（どんな気持ちで探しているか）"],["wants","今回の希望（メニュー・髪の悩み）"],["hair","髪の悩みのくわしいこと"],["jikkuri","髪の履歴・毎日のこと・好み"],
   ["visit","通い方の希望"],["home","家でのケア・ケア用品のこと"],["talk","施術中の会話の希望"],["fail","前にうまくいかなかったこと"],["flow","料金の説明・担当の希望"],
-  ["body","体への配慮（理由は伝えません）"],["common","担当との共通点"],["reasons","AISIが選んだ理由"]];
+  ["body","体への配慮（理由は伝えません）"],["common","担当との共通点"],["reasons","ぴたリストが選んだ理由"]];
 const TALK_LEAD_ID = "t_talk";
 function talkQueue(){
   const ten = S.cond && S.cond.tension, allow = C().talk;
@@ -2596,7 +2729,7 @@ function renderJikkuri(){
   const say = S.say; S.say = "";
   $app.innerHTML = `
   <section class="stage">
-    <div class="aisi">${aisiImg(jkIdx%2 ? "think" : "pocket")}</div>
+    <div class="aisi">${aisiImg(jkIdx%2 ? "read" : "note")}</div>
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
@@ -2647,7 +2780,7 @@ function renderResult(){
   $app.innerHTML = `
   <section class="results">
     <div class="reveal">
-      <div class="aisi">${aisiImg("point")}</div>
+      <div class="aisi">${aisiImg(reached ? "tears" : "shrug")}</div>
       <div class="panel">
         <div class="bubble">
           <p class="qno">${esc(COURSES[S.course].label)} ・ ${S.n}問で判定 ・ ${esc(condText(S.cond))}</p>
@@ -2962,11 +3095,13 @@ document.getElementById("vForm").onsubmit=async(e)=>{
   showView("vDone");
 };
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>document.getElementById("modal").hidden=true);
-/* 話し方の切り替え（年代とは別に、いつでも選べる。次の画面から反映） */
-(function(){ const b = document.createElement("button"); b.type = "button"; b.className = "tonebtn";
-  const label = () => b.textContent = "話し方：" + (mature() ? "ていねい" : "フレンドリー") + " ⇄";
-  b.onclick = () => { TONE = mature() ? "casual" : "polite"; try { localStorage.setItem("pt_tone", TONE); } catch (e) {} label(); b.textContent += "（次の画面から）"; setTimeout(label, 1800); };
-  label(); document.body.appendChild(b); setInterval(() => { if (!/次の画面/.test(b.textContent)) label(); }, 1500); })();
+/* 案内役の切り替え（右上のボタン） */
+/* 途中で変えたときは、いた画面にもどる（質問・結果などは、その画面をそのまま描き直す） */
+let CHAR_BACK = null;
+document.getElementById("charBtn").onclick = () => {
+  const R = {q:renderQ, result:renderResult, talk:renderTalk, jk:renderJikkuri, aff:renderAff, favs:renderFavs, follow:null, photo:null};
+  CHAR_BACK = R[view] || null; renderChara(true);
+};
 document.getElementById("mCopy").onclick=async(e)=>{
   const b=e.currentTarget;
   try{ await navigator.clipboard.writeText(S.code); b.textContent="コピーしました"; }
@@ -2977,7 +3112,8 @@ document.getElementById("home").onclick=renderTheme;
 
 /* ============ 起動 ============ */
 loadData();
-renderTheme();
+applyChar();
+CHAR ? renderTheme() : renderChara();
 </script>
 </body>
 </html>

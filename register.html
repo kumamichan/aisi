@@ -88,7 +88,7 @@ textarea{min-height:84px;resize:vertical}
 .msg.err{color:var(--warn);font-weight:700}
 .center{padding:60px 16px;text-align:center;color:var(--ink-soft)}
 .warnline{color:var(--warn)!important;font-weight:700}
-/* AISIと話しながら入力する */
+/* 質問に答えて入力する */
 .wz-open{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--night);color:var(--paper);border-radius:10px;padding:14px;border:0;font:inherit;text-align:left;cursor:pointer}
 .wz-open img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%;background:var(--night-2)}
 .wz-open b{display:block;font-size:1rem}
@@ -99,8 +99,7 @@ textarea{min-height:84px;resize:vertical}
 .wz-h{gap:8px}
 .wz-h button{font:inherit;background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;cursor:pointer}
 .wz-log{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:640px;width:100%;margin:0 auto}
-.wz-m{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:end}
-.wz-m img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;background:var(--night-2)}
+.wz-m{display:block;max-width:92%}
 .wz-m p{margin:0;background:var(--paper);color:var(--ink);border-radius:14px 14px 14px 4px;padding:10px 13px;font-family:var(--font-voice);font-size:.95rem;line-height:1.7}
 .wz-me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-radius:14px 14px 4px 14px;padding:8px 13px;font-size:.88rem;font-weight:700;max-width:85%}
 .wz-sum{background:#fff6e5;color:var(--ink);border:1px solid #ecd3a4;border-radius:10px;padding:12px;font-size:.9rem;line-height:1.8}
@@ -160,9 +159,8 @@ textarea{min-height:84px;resize:vertical}
 .wiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .panels{display:grid;gap:16px;min-width:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
-.say{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}
-.say img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:var(--night-2);border:2px solid var(--accent)}
-.say p{margin:0;background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 13px;font-size:.92rem;line-height:1.75}
+.say{display:block}
+.say p{margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 13px;font-size:.92rem;line-height:1.75}
 .say p b{color:#8a6a2e}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
 .nav .btn{padding:11px 18px}
@@ -344,8 +342,8 @@ function wireFeats(){ document.querySelectorAll("[data-f]").forEach(b=>b.onclick
  *  髪の質問（お客さまの「じっくり質問」とつながるj01〜j18）の代わりに、その業種の深掘りの質問（d_〜）を聞く */
 const BIZ_LIST = [["hair","美容室"],["spa","ヘッドスパ"],["nail","ネイルサロン"],["eye","まつげ・アイブロウ"],["esthe","エステ"]];
 const OPT_HAIR = {tech: OPT.tech, worry: OPT.worry, please: OPT.please, value: OPT.value};
-const D1 = (key, q, opts, say) => ({key, g:"tech", q, type:"one", opts:opts.map(x=>[x,x]), say: say || (v => "なるほど。")});
-const DM = (key, q, opts, say) => ({key, g:"tech", q: q + "（いくつでも）", type:"many", opts:opts.map(x=>[x,x]), say: say || (a => "了解。")});
+const D1 = (key, q, opts, say) => ({key, g:"tech", q, type:"one", opts:opts.map(x=>[x,x]), say: say || (v => "ありがとうございます。")});
+const DM = (key, q, opts, say) => ({key, g:"tech", q: q + "（いくつでも）", type:"many", opts:opts.map(x=>[x,x]), say: say || (a => "ありがとうございます。")});
 const BIZ = {
   hair: {job:"美容師", spec:"例：透明感カラー・くせ毛カット", line:"例：くせ毛で悩んでいる人ほど、ぜひ一度。乾かすだけでまとまる髪を一緒につくります。"},
   spa: {job:"スパニスト", spec:"例：寝落ちするドライヘッドスパ・眼精疲労ケア", line:"例：頭が重い、眠りが浅い…そんな方にこそ。力加減を合わせながら、ゆっくりほぐします。",
@@ -354,39 +352,39 @@ const BIZ = {
     please:["ぐっすり眠れた","目がすっきりした","頭が軽くなった","力加減がちょうどいい","頭皮がすっきりした","フェイスラインが上がった","香りに癒された","特別な時間を過ごせた"],
     value:["最初に力加減と好みを確認する","施術中は話しかけすぎない","頭皮の状態を正直に伝える","寝てしまっても大丈夫な雰囲気をつくる","無理なすすめはしない","家でできるセルフケアを教える","最初から最後まで自分が担当する","衛生・清潔を徹底する"],
     deep:[
-      DM("d_pressure","得意な力加減は？",["ソフト・やさしめ","ふつう","しっかり・強め","お客さまに合わせて細かく調整"], a => "力加減の好みが合うお客さまとつなぐね。"),
-      DM("d_style","どんな施術が得意？",["寝落ちするほど静かな施術","こりをしっかりほぐす施術","頭皮ケア・クレンジング重視","リフトアップなど美容重視"], a => `「${a[0]}」が得意、と。`),
-      D1("d_time","いちばん多いコースの時間は？",["30分以内","45〜60分","70〜90分","90分以上"], v => "時間の希望に合うお客さまの参考にするね。"),
+      DM("d_pressure","得意な力加減は？",["ソフト・やさしめ","ふつう","しっかり・強め","お客さまに合わせて細かく調整"], a => "力加減の好みが合うお客さまとおつなぎします。"),
+      DM("d_style","どんな施術が得意？",["寝落ちするほど静かな施術","こりをしっかりほぐす施術","頭皮ケア・クレンジング重視","リフトアップなど美容重視"], a => `「${a[0]}」が得意なのですね。`),
+      D1("d_time","いちばん多いコースの時間は？",["30分以内","45〜60分","70〜90分","90分以上"], v => "時間の希望に合うお客さまの参考にします。"),
       DM("d_tool","施術で使う道具・機器は？",["ハンドのみ","炭酸泉","マイクロスコープ","スチーマー","ホットストーン・温め","オイル・アロマ"]),
-      D1("d_sleep","施術中に寝てしまうお客さまには？",["そのまま寝てもらう","ポイントだけ声をかける","起きている前提で進める"], v => /寝てもらう/.test(v) ? "ゆっくり休みたい人には、うれしい人だね。" : "了解。"),
-      DM("d_cert","持っている資格・受けた講習は？",["美容師免許","ヘッドスパの民間資格","リラクゼーション系の資格","アロマの資格","メーカー・ディーラーの講習","特になし"], a => "了解。安心材料として伝えるね。")]},
+      D1("d_sleep","施術中に寝てしまうお客さまには？",["そのまま寝てもらう","ポイントだけ声をかける","起きている前提で進める"], v => /寝てもらう/.test(v) ? "ゆっくり休みたい方には、うれしい担当ですね。" : "ありがとうございます。"),
+      DM("d_cert","持っている資格・受けた講習は？",["美容師免許","ヘッドスパの民間資格","リラクゼーション系の資格","アロマの資格","メーカー・ディーラーの講習","特になし"], a => "ありがとうございます。安心材料としてお伝えします。")]},
   nail: {job:"ネイリスト", spec:"例：ニュアンスネイル・自爪にやさしいジェル", line:"例：爪が薄くて悩んでいた方ほど、ぜひ。持ちと爪の健康、どちらも大事にします。",
     tech:["ジェル（ワンカラー）","グラデーション","フレンチ","手描きアート","ニュアンスネイル","マグネットネイル","ストーン・パーツ","3Dアート","長さ出し（スカルプ・チップ）","フィルイン","ケア（甘皮・ファイル）","フットネイル","メンズネイル","自爪育成","ブライダルネイル"],
     worry:["爪が薄い・割れやすい","二枚爪","すぐ浮く・取れる","深爪","爪が小さい・短い","手元を上品に見せたい","仕事で派手にできない","オフで爪が傷んだ","デザインが決められない","足の爪が気になる"],
     please:["持ちがいい","デザインがかわいい","爪にやさしい","オフが丁寧","提案が上手","仕上がりがきれい","施術が早い","手元が上品になる"],
     value:["デザインを写真で確認してから始める","爪の状態を正直に伝える","削りすぎない","持ちを考えた長さ・形を提案する","追加料金は事前に説明する","無理なすすめはしない","家でのケア方法を教える","道具の消毒・衛生を徹底する"],
     deep:[
-      DM("d_taste","得意なデザインの雰囲気は？",["シンプル・オフィス向け","トレンド・ニュアンス","かわいい・ガーリー","派手・個性的","上品・大人っぽい","韓国風"], a => `「${a[0]}」が好きなお客さまとつなぐね。`),
+      DM("d_taste","得意なデザインの雰囲気は？",["シンプル・オフィス向け","トレンド・ニュアンス","かわいい・ガーリー","派手・個性的","上品・大人っぽい","韓国風"], a => `「${a[0]}」が好きなお客さまとおつなぎします。`),
       D1("d_time","ワンカラーの施術時間は？",["60分以内","60〜90分","90分以上"]),
       D1("d_offother","ほかのお店のジェルのオフは？",["対応する","爪の状態を見て相談","していない"]),
-      D1("d_trouble","浮き・欠けのお直しは？",["期間内は無料で直す","内容によって相談","していない"], v => "了解。安心材料になるね。"),
+      D1("d_trouble","浮き・欠けのお直しは？",["期間内は無料で直す","内容によって相談","していない"], v => "ありがとうございます。お客さまの安心材料になります。"),
       DM("d_foot","フットや特別な日のネイルは？",["フットネイル","ブライダル","成人式・卒業式","イベント・推し活ネイル"]),
-      DM("d_cert","持っている資格は？",["ネイリスト技能検定","ジェルネイル技能検定","ネイルサロン衛生管理士","特になし"], a => "了解。安心材料として伝えるね。")]},
+      DM("d_cert","持っている資格は？",["ネイリスト技能検定","ジェルネイル技能検定","ネイルサロン衛生管理士","特になし"], a => "ありがとうございます。安心材料としてお伝えします。")]},
   eye: {job:"アイリスト", spec:"例：自然に盛れるまつげパーマ・似合わせ眉", line:"例：すっぴんに自信が持てるように。目元の形に合わせて、自然に仕上げます。",
     tech:["まつげエクステ（シングル）","ボリュームラッシュ","フラットラッシュ","カラーエクステ","まつげパーマ（ラッシュリフト）","下まつげ","眉ワックス","眉カット・眉スタイリング","眉毛パーマ（ブロウリフト）","メンズ眉","まつげ・眉のケア提案"],
     worry:["まつげが少ない・短い","まつげが下向き","一重・奥二重","目が小さく見える","左右差が気になる","眉の形が決まらない","眉が薄い","すっぴんに自信がない","すぐ取れる・持ちが悪い","目元が敏感"],
     please:["自然な仕上がり","持ちがいい","目が大きく見える","似合わせのデザイン","施術中の安心感","メイクの時間が短くなった","左右がそろう","しみない・痛くない"],
     value:["最初にデザインを一緒に決める","目元の状態を正直に伝える","まつげの負担を考えた本数・長さにする","しみない・痛くない施術","無理なすすめはしない","家でのケア方法を教える","道具の消毒・衛生を徹底する","肌に合うかの確認を大事にする"],
     deep:[
-      DM("d_taste","得意な仕上がりは？",["ナチュラル","キュート（丸目）","クール（切れ長）","華やか・ボリューム","韓国風"], a => `「${a[0]}」が好きなお客さまとつなぐね。`),
-      D1("d_first","まつげエクステ・パーマが初めてのお客さまには？",["流れと注意点をしっかり説明する","少なめの本数から提案する","写真で仕上がりを見せる"], v => "初めての人も安心だね。"),
+      DM("d_taste","得意な仕上がりは？",["ナチュラル","キュート（丸目）","クール（切れ長）","華やか・ボリューム","韓国風"], a => `「${a[0]}」が好きなお客さまとおつなぎします。`),
+      D1("d_first","まつげエクステ・パーマが初めてのお客さまには？",["流れと注意点をしっかり説明する","少なめの本数から提案する","写真で仕上がりを見せる"], v => "初めての方も安心ですね。"),
       D1("d_time","いちばん多い施術時間は？",["45分以内","45〜60分","60〜90分","90分以上"]),
       D1("d_sensitive","目元が敏感なお客さまには？",["低刺激の材料に変える","事前に確認して相談する","特に変えていない"]),
       DM("d_brow","眉の施術は？",["眉ワックス","眉毛パーマ","眉カット","メンズ眉","していない"]),
-      D1("d_hitoe","一重・奥二重のお客さまの似合わせは？",["一重・奥二重の似合わせが得意","対応できる","あまり経験がない"], v => /得意/.test(v) ? "一重・奥二重で悩んでいる人に、うれしい人だね。" : "了解。"),
-      DM("d_lasting","持ちをよくするために、していることは？",["持ちのいいグルー・材料を選ぶ","コーティングをすすめる","まつげの状態に合わせて本数を調整","家でのケアを伝える"], a => "持ちを大事にしたいお客さまの参考にするね。"),
+      D1("d_hitoe","一重・奥二重のお客さまの似合わせは？",["一重・奥二重の似合わせが得意","対応できる","あまり経験がない"], v => /得意/.test(v) ? "一重・奥二重で悩んでいる方に、うれしい担当ですね。" : "ありがとうございます。"),
+      DM("d_lasting","持ちをよくするために、していることは？",["持ちのいいグルー・材料を選ぶ","コーティングをすすめる","まつげの状態に合わせて本数を調整","家でのケアを伝える"], a => "持ちを大事にしたいお客さまの参考にします。"),
       D1("d_room","施術する場所は？",["個室","半個室","オープンスペース"]),
-      DM("d_cert","持っている資格・受けた講習は？",["美容師免許","まつげエクステの技術認定","アイブロウの技術認定","メーカー講習","特になし"], a => "了解。安心材料として伝えるね。")]},
+      DM("d_cert","持っている資格・受けた講習は？",["美容師免許","まつげエクステの技術認定","アイブロウの技術認定","メーカー講習","特になし"], a => "ありがとうございます。安心材料としてお伝えします。")]},
   esthe: {job:"エステティシャン", spec:"例：毛穴ケアのフェイシャル・むくみケア", line:"例：鏡を見るのが少し楽しみになるように。肌の状態を見ながら、無理なくケアします。",
     tech:["フェイシャル","毛穴ケア","エイジングケア","リフトアップ","ハーブピーリング","痩身・ボディ","リンパの流れを意識した手技","脱毛","ブライダルエステ","メンズエステ","デコルテ","マタニティ"],
     worry:["毛穴・黒ずみ","くすみ","乾燥","ニキビあとが気になる","たるみ・ほうれい線","むくみ","セルライト","体型が気になる","ムダ毛","肌がゆらぎやすい"],
@@ -395,13 +393,13 @@ const BIZ = {
     deep:[
       DM("d_style","施術のスタイルは？",["ハンド中心","機器も使う","ハンドと機器の両方"]),
       DM("d_pressure","得意な力加減は？",["ソフト・やさしめ","ふつう","しっかり・強め","お客さまに合わせて調整"]),
-      D1("d_course","通う回数の提案は？",["1回ごとに相談","目安の回数を伝える","回数券・コースを案内する"], v => /1回ごと/.test(v) ? "気軽に試したいお客さまには安心だね。" : "了解。"),
+      D1("d_course","通う回数の提案は？",["1回ごとに相談","目安の回数を伝える","回数券・コースを案内する"], v => /1回ごと/.test(v) ? "気軽に試したいお客さまには安心ですね。" : "ありがとうございます。"),
       D1("d_time","いちばん多い施術時間は？",["60分以内","60〜90分","90分以上"]),
       DM("d_target","得意なお客さまは？",["はじめてのエステ","敏感肌","メンズ","ブライダル前","産後"]),
       DM("d_machine","使える機器は？",["ラジオ波","キャビテーション","EMS","光（フォト）","スチーマー・吸引","機器は使わない"]),
-      DM("d_skin","とくに得意な肌の悩みは？",["毛穴・黒ずみ","乾燥・くすみ","ニキビ・肌荒れ","たるみ・ほうれい線","敏感肌"], a => `「${a[0]}」で悩んでいるお客さまとつなぐね。`),
+      DM("d_skin","とくに得意な肌の悩みは？",["毛穴・黒ずみ","乾燥・くすみ","ニキビ・肌荒れ","たるみ・ほうれい線","敏感肌"], a => `「${a[0]}」で悩んでいるお客さまとおつなぎします。`),
       D1("d_room","施術する場所は？",["個室","半個室","オープンスペース"]),
-      DM("d_cert","持っている資格は？",["エステティシャンの認定資格","美容師免許","アロマの資格","特になし"], a => "了解。安心材料として伝えるね。")]}
+      DM("d_cert","持っている資格は？",["エステティシャンの認定資格","美容師免許","アロマの資格","特になし"], a => "ありがとうございます。安心材料としてお伝えします。")]}
 };
 let BZ = BIZ.hair, BIZ_KEY = "hair";
 function setBiz(k){
@@ -409,7 +407,7 @@ function setBiz(k){
   ["tech","worry","please","value"].forEach(o => OPT[o] = BZ[o] || OPT_HAIR[o]);
   WZ = BIZ_KEY === "hair" ? WZ_HAIR : bizWZ(BZ);
   WZ_TOTAL = WZ.length;
-  WZ_HINT.tech = BIZ_KEY === "hair" ? WZ_HINT_TECH_HAIR : "答えると、技術や悩みで探すお客さまに「〇〇が得意」と出やすくなるよ。";
+  WZ_HINT.tech = BIZ_KEY === "hair" ? WZ_HINT_TECH_HAIR : "答えると、技術や悩みで探すお客さまに「〇〇が得意」と表示されやすくなります。";
 }
 
 const q = new URLSearchParams(location.search);
@@ -459,8 +457,8 @@ function flow3(now){
   if (solo && now > 2) now = 2;
   return `<ol class="flow3${L.length===2?" two":""}">${L.map(([t,s],i)=>`<li class="${i+1===now?"now":i+1<now?"done":""}"><b>${i+1}</b><span>${t}<small>${s}</small></span></li>`).join("")}</ol>`;
 }
-/* AISIのひとこと（各画面のいちばん上） */
-function aisiSay(t, img){ return `<div class="say"><img src="img/aisi_face.webp" alt="AISI" onerror="this.src='img/${img||"aisi_point"}.webp'"><p>${t}</p></div>`; }
+/* 案内のひとこと（各画面のいちばん上・キャラクターなし） */
+function aisiSay(t){ return `<div class="say"><p>${t}</p></div>`; }
 /* 保存（silent＝「次へ」などでの自動保存） */
 let saving = false;
 async function doSave(silent){
@@ -480,14 +478,14 @@ async function doSave(silent){
 
 /* ---------------- お店（管理者）：5つの画面＋もっと選ばれるために＋スタッフ ---------------- */
 const SALON_STEPS = [
-  {k:"photo", t:"写真", hl:"photo", say:"まずは<b>お店の外観の写真を1枚</b>。診断結果のいちばん上に、大きく出るよ。店内の写真は、あとからでも大丈夫。"},
-  {k:"basic", t:"基本", hl:"basic", say:"次は、<b>住所と営業時間</b>。行ける日・時間で探すお客さまに、ちゃんと届けるために使うね。住所はお客さまには見せないよ。"},
-  {k:"menu", t:"一押しメニュー", hl:"menu", say:"お客さまは最初に「今回やりたいメニュー」を選ぶんだ。<b>まず1つ、名前と料金と種類</b>だけ入れて。"},
-  {k:"concept", t:"ひとこと", hl:"concept", say:"<b>お店をひとことで</b>言うと？　雰囲気もタップで選んで。結果カードの紹介文になるよ。"},
-  {k:"feat", t:"得意なこと", hl:"feat", say:"<b>得意なものだけタップ</b>して。していないものは2回タップ。ここが「このお店をすすめる理由」になるよ。"},
-  {k:"more", t:"もっと選ばれるために", hl:"", say:"ここからは<b>あとからでも大丈夫</b>。入れるほど、お客さまとの共通点が見つかりやすくなるよ。"},
-  {k:"staff", t:"スタッフを招待", hl:"staff", say:"次は、<b>スタッフの名前を追加して、招待</b>しよう。スタッフは自分のスマホで、自分のことを入力するよ。"},
-  {k:"preview", t:"プレビューと掲載", hl:"", say:"最後に、<b>お客さまからどう見えるか</b>を確かめよう。準備がそろったら「この内容で掲載する」を押すと、診断結果に出るようになるよ。"}
+  {k:"photo", t:"写真", hl:"photo", say:"まずは<b>お店の外観の写真を1枚</b>お願いします。診断結果のいちばん上に、大きく表示されます。店内の写真は、あとからでも大丈夫です。"},
+  {k:"basic", t:"基本", hl:"basic", say:"次は、<b>住所と営業時間</b>です。行ける日・時間で探すお客さまに、きちんと届けるために使います。住所はお客さまには表示されません。"},
+  {k:"menu", t:"一押しメニュー", hl:"menu", say:"お客さまは最初に「今回やりたいメニュー」を選びます。<b>まず1つ、名前と料金と種類</b>だけ入力してください。"},
+  {k:"concept", t:"ひとこと", hl:"concept", say:"<b>お店をひとことで</b>言うと、どんなお店ですか？　雰囲気もタップで選んでください。結果カードの紹介文になります。"},
+  {k:"feat", t:"得意なこと", hl:"feat", say:"<b>得意なものだけタップ</b>してください。していないものは2回タップします。ここが「このお店をすすめる理由」になります。"},
+  {k:"more", t:"もっと選ばれるために", hl:"", say:"ここからは<b>あとからでも大丈夫</b>です。入力するほど、お客さまとの共通点が見つかりやすくなります。"},
+  {k:"staff", t:"スタッフを招待", hl:"staff", say:"次は、<b>スタッフの名前を追加して、招待</b>しましょう。スタッフは自分のスマホで、自分のことを入力します。"},
+  {k:"preview", t:"プレビューと掲載", hl:"", say:"最後に、<b>お客さまからどう見えるか</b>を確かめましょう。準備がそろったら「この内容で掲載する」を押すと、診断結果に表示されるようになります。"}
 ];
 const PUB_I = 7, STAFF_I = 6;
 let sStep = 0;
@@ -508,8 +506,8 @@ function featChip(k, l, v){ const s = v===""||v==null ? "" : (v>=.75?1:v<=.25?0:
 function featVals(){ const f={}; document.querySelectorAll("[data-f]").forEach(b=>{ const v=b.dataset.v; f[b.dataset.f] = v===""?"":Number(v); }); return f; }
 function renderSalon(){
   $("kind").textContent = D.solo ? "個人の掲載" : "お店の登録"; $("title").textContent=D.name;
-  if (D.solo){ SALON_STEPS[6].t = "あなたのプロフィール"; SALON_STEPS[6].say = "個人で掲載するときは、<b>あなた自身のプロフィール</b>も入れよう。最初の3つ（顔写真・得意なこと・ひとこと）だけで、診断に出られるよ。";
-    SALON_STEPS[1].say = "次は、<b>施術する場所の住所と、あなたの連絡先</b>。住所と電話番号は、お客さまには見せないよ。自宅の住所はいらないからね。"; }
+  if (D.solo){ SALON_STEPS[6].t = "あなたのプロフィール"; SALON_STEPS[6].say = "個人で掲載するときは、<b>あなた自身のプロフィール</b>も入力しましょう。最初の3つ（顔写真・得意なこと・ひとこと）だけで、診断に出られます。";
+    SALON_STEPS[1].say = "次は、<b>施術する場所の住所と、あなたの連絡先</b>です。住所と電話番号は、お客さまには表示されません。自宅の住所は必要ありません。"; }
   $("meterBox").hidden = true;
   const m = D.menus;
   const panel = (k, inner) => { const st = SALON_STEPS.find(x=>x.k===k), i = SALON_STEPS.indexOf(st);
@@ -645,7 +643,7 @@ function staffState(s){
   if (s.line === "none") return ["inv", "招待中", "まだLINEで登録していません。招待メッセージを送ってください。"];
   if (s.line === "wait") return ["wait", "承認待ち", "招待以外の方法で登録した人です。サロンさま窓口LINEに届いた「承認する」を押してください。"];
   if (!s.photo || !s.spec || s.done < 15) return ["doing", "入力中", `入力 ${s.done}%：顔写真・得意なこと・ひとことが入ると、診断に出られます。`];
-  return s.on ? ["ok", "診断に出ています", `入力 ${s.done}%：AISIとの会話に答えるほど、選ばれやすくなります。`] : ["off", "診断に出していません", "「診断に出す」にチェックを入れると出ます。"];
+  return s.on ? ["ok", "診断に出ています", `入力 ${s.done}%：プロフィールの質問に答えるほど、選ばれやすくなります。`] : ["off", "診断に出していません", "「診断に出す」にチェックを入れると出ます。"];
 }
 function dirtyNow(){ return $("msg").textContent.startsWith("変更があります"); }
 async function goStep(i, fromNav){
@@ -705,7 +703,7 @@ function renderPub(){
   const shown = (D.staff||[]).filter(s=>s.on);
   const staffHtml = shown.map(s=>{
     const ok = s.ready && (D.solo || s.line==="ok");
-    const why = s.line!=="ok" && !D.solo ? "LINE登録がまだ" : !s.photo ? "顔写真がまだ" : !s.spec ? "得意なことがまだ" : !s.word ? "ひとことがまだ（AISIとの会話の最後に入ります）" : "";
+    const why = s.line!=="ok" && !D.solo ? "LINE登録がまだ" : !s.photo ? "顔写真がまだ" : !s.spec ? "得意なことがまだ" : !s.word ? "ひとことがまだ（プロフィールの質問の最後に入ります）" : "";
     return `<div class="pst-c ${ok?"":"no"}">${s.face?`<img src="${esc(s.face)}" alt="">`:`<span class="av0">${esc((s.name||"?")[0])}</span>`}
       <div><b>${esc(s.name)} さん</b>${s.years?`<small>歴${esc(s.years)}年</small>`:""}
       ${s.specText?`<p class="sp">得意：${esc(s.specText)}</p>`:""}${s.word?`<p>${esc(s.word)}</p>`:""}
@@ -764,11 +762,11 @@ function collectSalon(){
 function pubBox(key){ const off=(D.hidden||[]).includes(key); return `<label class="pub"><input type="checkbox" data-pub="${key}" ${off?"":"checked"}> 公開</label>`; }
 /* 章ごとの「答えると、どうなるか」 */
 const WZ_HINT = {
-  tech:"答えると、技術や髪の悩みで探すお客さまに「〇〇が得意」と出やすくなるよ。",  /* 業種で setBiz() が差し替える */
-  work:"お客さまが大事にしていることと重なると、「すすめる理由」にあなたの考え方が出るよ。",
-  serve:"「静かに過ごしたい」「提案してほしい」など、過ごし方の合うお客さまとつながりやすくなるよ。",
-  guest:"あなたが得意なタイプのお客さまと、マッチしやすくなるよ。",
-  you:"出身・部活・推しなどの共通点で、「話しやすい担当」として選ばれやすくなるよ。"
+  tech:"答えると、技術や髪の悩みで探すお客さまに「〇〇が得意」と表示されやすくなります。",  /* 業種で setBiz() が差し替える */
+  work:"お客さまが大事にしていることと重なると、「すすめる理由」にあなたの考え方が表示されます。",
+  serve:"「静かに過ごしたい」「提案してほしい」など、過ごし方の合うお客さまとつながりやすくなります。",
+  guest:"あなたが得意なタイプのお客さまと、マッチしやすくなります。",
+  you:"出身・部活・推しなどの共通点で、「話しやすい担当」として選ばれやすくなります。"
 };
 const WZ_HINT_TECH_HAIR = WZ_HINT.tech;
 const wzSaved = () => (D.wz && typeof D.wz === "object") ? D.wz : {};
@@ -777,8 +775,8 @@ function wzPgOf(A){ A = A && typeof A === "object" ? A : {}; const o = {}; Objec
 const wzHas = (A, st) => { const v = A[st.key]; return Array.isArray(v) || (v != null && v !== ""); };
 function staffMeter(){
   const A = wzSaved(), n = WZ.filter(st => wzHas(A, st)).length;
-  meter(Math.round(n / WZ_TOTAL * 100), n >= WZ_TOTAL ? "AISIとの会話：全部答えました。ありがとう！" : `AISIとの会話：${n} / ${WZ_TOTAL}問。あと${WZ_TOTAL-n}問で、もっと選ばれやすくなります（全部答えなくても診断に出られます）。`);
-  const mh = document.querySelector(".meter-h span"); if (mh) mh.textContent = "AISIとの会話";
+  meter(Math.round(n / WZ_TOTAL * 100), n >= WZ_TOTAL ? "プロフィールの質問：全部答えました。ありがとうございます！" : `プロフィールの質問：${n} / ${WZ_TOTAL}問。あと${WZ_TOTAL-n}問で、もっと選ばれやすくなります（全部答えなくても診断に出られます）。`);
+  const mh = document.querySelector(".meter-h span"); if (mh) mh.textContent = "プロフィールの質問";
 }
 function quickDone(){ return { photo: !!D.photo, spec: !!($("spec") && $("spec").value.trim()), line: !!($("line") && $("line").value.trim()), agree: !!($("agree") && $("agree").checked) }; }
 function renderStaff(){
@@ -790,7 +788,7 @@ function renderStaff(){
   $("app").innerHTML = `
   ${flow3(3)}
   <section class="panel quick">
-    ${aisiSay(`${esc(D.name)}さん、はじめまして。AISIです。<b>まずは3つだけ</b>（顔写真・得意なこと・ひとこと）。これだけで、診断に出られるよ。`)}
+    ${aisiSay(`${esc(D.name)}さん、はじめまして。ぴたリストです。<b>まずは3つだけ</b>（顔写真・得意なこと・ひとこと）入力してください。これだけで、診断に出られます。`)}
     <div class="agree"><input type="checkbox" id="agree" ${D["同意日"]?"checked":""}><label for="agree">ここで入力した内容をぴたリストのマッチングに使い、「公開」にした項目がお客さまに表示されることに同意する（あとからいつでも外せます）</label></div>
     <div class="q3">
       <div class="q3i"><b><i>1</i>顔写真</b>
@@ -802,13 +800,13 @@ function renderStaff(){
         <div class="chips sm" id="specTap">${OPT.tech.map(t=>`<button type="button" class="chip">${esc(t)}</button>`).join("")}</div></div>
       <div class="q3i"><b><i>3</i>お客さまへのひとこと<small>120字まで</small></b>
         <textarea id="line" maxlength="120" placeholder="${esc(BZ.line)}">${esc(D["AISIのひとこと"])}</textarea>
-        <small class="tip">思いつかなければ空けておいて大丈夫。AISIとの会話の最後に、AISIが文章をつくるよ。</small></div>
+        <small class="tip">思いつかなければ空けておいて大丈夫。プロフィールの質問の最後に、文章を自動でつくります。</small></div>
     </div>
     <div class="nav"><span class="q3s" id="q3s"></span><button class="btn" type="button" id="q3save">保存する</button></div>
   </section>
 
   <section class="panel">
-    ${aisiSay("ここからは<b>AISIとの会話</b>。5つの章に分かれていて、1章3〜5分。好きな章から、1章ずつで大丈夫。")}
+    ${aisiSay("ここからは<b>プロフィールの質問</b>です。5つの章に分かれていて、1章3〜5分。好きな章から、1章ずつで大丈夫です。")}
     <div class="chap">${groups.map(({g,n,done},i)=>`<div class="ch ${done>=n?"done":""}">
       <div class="ch-h"><b>${i+1}. ${esc(WZ_GROUPS[g])}</b><span>${done} / ${n}問</span></div>
       <div class="sbar"><i style="width:${Math.round(done/n*100)}%"></i></div>
@@ -904,7 +902,7 @@ function previewStaff(){
   $("pv").innerHTML = `<article class="pc">
     <div class="pc-b">
       <div class="pc-st"><span class="av">${D.photo?`<img src="${esc(D.photo)}" alt="">`:esc((D.name||"?")[0])}</span><span><b>担当：${esc(D.name)} さん</b><small>経験${esc(v("years")||"〇")}年 ・ ${esc(v("spec")||"得意なこと")}</small></span></div>
-      <div class="pc-why"><b>${esc(D.name)}さんをすすめる理由</b><ul>${(rs.length?rs:["AISIとの会話に答えると、ここに理由が出ます"]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="pc-why"><b>${esc(D.name)}さんをすすめる理由</b><ul>${(rs.length?rs:["プロフィールの質問に答えると、ここに理由が出ます"]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
       ${v("line")?`<div class="pc-c"><p>「${esc(v("line"))}」</p></div>`:""}
       ${prof.length?`<div class="pc-t">${prof.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
       <div class="pc-btn">${esc(D.name)}さんで予約する</div>
@@ -932,7 +930,7 @@ function renderDetail(){
   box.innerHTML = ks.length ? `<b class="fl">もう少しくわしく<small style="font-weight:400;display:block">お客さまと同じものが好きだと、診断結果に「共通点」として出ます。いくつでも選べます</small></b>` + ks.map(k => {
     const d = AFF_DETAIL.D[k], cur = DET[k] || [];
     return `<div class="dblock" data-dk="${esc(k)}"><p class="dq">${esc(d.q)}</p>${d.opts.length ? `<div class="chips">${d.opts.map(o => `<button type="button" class="chip ${cur.includes(o) ? "on" : ""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>` : ""}
-      <input type="text" maxlength="80" placeholder="${d.opts.length ? "ほかにあれば名前を入れてね（「、」で区切る）" : "名前を入れてね（「、」で区切る）"}" value="${esc(cur.filter(x => !d.opts.includes(x)).join("、"))}">
+      <input type="text" maxlength="80" placeholder="${d.opts.length ? "ほかにあれば名前を入力してください（「、」で区切る）" : "名前を入力してください（「、」で区切る）"}" value="${esc(cur.filter(x => !d.opts.includes(x)).join("、"))}">
       ${AFF_DETAIL.canVoice() ? `<button type="button" class="mic">🎤 話して入力</button>` : `<small style="color:#6b7280">キーボードのマイクのボタンでも入力できます</small>`}</div>`; }).join("") : "";
   box.querySelectorAll(".dblock .chip").forEach(b => b.onclick = () => { b.classList.toggle("on"); collectDetail(); dirty(); });
   box.querySelectorAll(".dblock input").forEach(i => i.addEventListener("input", () => { collectDetail(); dirty(); }));
@@ -962,28 +960,27 @@ function collectStaff(){
  ・j01〜j18 は、お客様の「じっくり質問」と1対1でつながっている（番号と選択肢のキーは index.html の JK とそろえてください）
  ・途中で保存して、続きはあとから答えられる（まとまりが変わるときにも自動で保存）。答えた数が充実度になる
  ・最後に、第三者から見た紹介文（AISIのひとこと・120字まで）と「得意なこと」をAISIがまとめる */
-const WZ_IMG = ["img/aisi_think.webp","img/aisi_open.webp","img/aisi_pocket.webp","img/aisi_thumb.webp","img/aisi_peace.webp"];
 const pickOne = a => a[Math.floor(Math.random()*a.length)];
 const WZ_GROUPS = {tech:"技術と得意", work:"仕事の価値観", serve:"接客のスタイル", guest:"得意なお客様", you:"あなた自身"};
 /* お客様の「じっくり質問」とつながる選択肢（スタッフ側の言葉） */
 const STAFF_JK = {"j01":[["m1","毎月きっちり通ってくれるお客さんが多い"],["m3","2〜3か月ごとに来るお客さんが多い"],["m6","半年ぶりくらいのお客さんにも、すぐ合わせられる"],["y1","1年以上ぶりの美容室で緊張しているお客さんも得意"]],"j02":[["virgin","カラー・パーマをほとんどしていない髪"],["color","カラーを繰り返している髪"],["bleach","ブリーチ毛"],["straight","縮毛矯正・パーマを繰り返している髪"]],"j03":[["recent","最近セルフカラーをした髪の色直し"],["past","昔のセルフカラーが残った髪の色ムラ直し"]],"j04":[["recent","長さを変えたばかりの髪を、整え直すのが得意"],["same","ずっと同じ髪型の人に、無理のない変化を提案できる"]],"j05":[["finish","前のお店の仕上がりに不満がある人を、満足させられる"],["mood","居心地を大事にする人に、落ち着ける時間をつくれる"],["price","料金を事前にしっかり説明している"],["move","引っ越し・転勤で初めて来た人にも、すぐなじんでもらえる"]],"j06":[["m5","朝5分で決まる髪型をつくれる"],["m15","朝10〜15分で整う髪型をつくれる"],["m30","スタイリングを楽しみたい人に、アレンジまで教えられる"]],"j07":[["iron","毎日アイロン・コテを使う人に合わせた提案ができる"],["tie","結ぶことが多い人に合わせた長さ・カットができる"],["wax","スタイリング剤の使い方まで教えられる"],["dry","乾かすだけで決まる髪型が得意"]],"j08":[["strict","きまりの中で、いちばん似合う髪型・色を提案できる"],["strict_dark","暗め・控えめでも、きれいに見える色が得意"],["strict_temp","休日だけ明るく・就活前に戻すなどの相談にのれる"]],"j09":[["yes","冬の乾燥・静電気を抑えるケアやトリートメントを提案できる"],["yes_home","冬向けのホームケア（乾かし方・アイテム）を教えられる"],["yes_cut","広がりにくいカット・質感の調整が得意"]],"j10":[["half","自然乾燥でもまとまる髪型が得意"],["long","乾かす時間を短くするカット・ケアが得意"]],"j11":[["cute","かわいい雰囲気"],["cool","かっこいい・クールな雰囲気"],["elegant","大人っぽい・上品な雰囲気"],["natural","ナチュラルな雰囲気"],["unique","個性的な雰囲気"]],"j12":[["make","前髪を作る・似合わせるのが得意"],["grow","前髪を伸ばしている途中の扱いが得意"],["ask","迷っている人に、似合う前髪を提案できる"]],"j13":[["airy","ふんわり軽め"],["calm","しっとりまとまる"],["shine","ツヤ"],["move","動き・束感"]],"j14":[["suggest","似合う色を提案するのが得意"],["fav","お客さんの好きな色を、そのとおりに再現できる"],["dark","暗めで落ち着いた色"],["bright","明るい色・透け感のある色"]],"j15":[["m1","1か月ごとに整える前提のスタイル"],["m2","2か月くらいもつスタイル"],["m3","3か月以上もつスタイル"]],"j16":[["h1","1時間くらいで仕上げられる（カットなど）"],["h2","2時間くらいまでで仕上げられる（カラー・パーマなど）"]],"j17":[["plan","次回の時期やメニューを、こちらから提案している"],["self","お客さんのペースに合わせて、無理にすすめない"]],"j18":[["line","来店後もLINEなどで、気軽な相談にのれる"],["line_care","帰り際に、次回までの扱い方をくわしく伝えている"]]};
-const jkSay = a => a.length ? `「${a[0]}」${a.length>1?"ほか":""}、と。同じことを求めているお客さんと、ちゃんとつなぐね。` : "了解。無理に選ばなくて大丈夫。";
+const jkSay = a => a.length ? `「${a[0]}」${a.length>1?"ほか":""}ですね。同じことを求めているお客さまと、きちんとおつなぎします。` : "承知しました。無理に選ばなくて大丈夫です。";
 const JQ = (id, g, q) => ({key:id, g, q: q + "（いくつでも）", type:"many", jk:1, none:"どれも当てはまらない", opts:()=>STAFF_JK[id].map(([k,l])=>[l,k]), say:jkSay});
-const O1 = (key, g, q, opts, say, extra) => Object.assign({key, g, q, type:"one", opts:opts.map(x=>[x,x]), say: say || (v => "なるほど。")}, extra||{});
-const OM = (key, g, q, opts, say, extra) => Object.assign({key, g, q, type:"many", opts:opts.map(x=>[x,x]), say: say || (a => "了解。")}, extra||{});
+const O1 = (key, g, q, opts, say, extra) => Object.assign({key, g, q, type:"one", opts:opts.map(x=>[x,x]), say: say || (v => "ありがとうございます。")}, extra||{});
+const OM = (key, g, q, opts, say, extra) => Object.assign({key, g, q, type:"many", opts:opts.map(x=>[x,x]), say: say || (a => "ありがとうございます。")}, extra||{});
 const WZ_HAIR = [
   /* ===== 技術と得意（12） ===== */
-  {key:"years", g:"tech", q:"まずは基本から。美容師になって、何年？", type:"one",
+  {key:"years", g:"tech", q:"まずは基本から。美容師になって、何年ですか？", type:"one",
    opts:[["1〜2年",2],["3〜5年",4],["6〜9年",7],["10〜14年",12],["15年以上",16]],
-   say:v => v>=10 ? "たくさんの髪を見てきた人だね。その経験、ちゃんと伝わるようにする。" : v>=6 ? "腕も感覚も、いちばん乗ってくる時期だね。" : "お客さんと一緒に成長していける人、ってことだね。"},
-  {key:"tech", g:"tech", q:"得意な技術を教えて。いくつでもいいよ。", type:"many", opts:()=>OPT.tech,
-   say:a => `${a.slice(0,2).join("と")}${a.length>2?"、ほかにも":""}が得意、と。技術で選ぶお客さんに、ちゃんと届けるね。`},
-  {key:"mensLv", g:"tech", q:"メンズカットは、どのくらい得意？", type:"one", opts:()=>OPT.mensLv.map(x=>[x,x]),
-   say:v => v==="得意" ? "メンズ得意、と。メンズのお客さんに、ちゃんと届けるね。" : v==="できる" ? "了解。メンズのお客さんにも出すね。" : "了解。無理にはつながないようにするね。"},
+   say:v => v>=10 ? "たくさんの髪を見てこられたのですね。その経験がきちんと伝わるようにします。" : v>=6 ? "腕も感覚も、いちばん充実している時期ですね。" : "お客さまと一緒に成長していける方なのですね。"},
+  {key:"tech", g:"tech", q:"得意な技術を教えてください。いくつでも選べます。", type:"many", opts:()=>OPT.tech,
+   say:a => `${a.slice(0,2).join("と")}${a.length>2?"、ほかにも":""}が得意なのですね。技術で選ぶお客さまに、きちんとお届けします。`},
+  {key:"mensLv", g:"tech", q:"メンズカットは、どのくらい得意ですか？", type:"one", opts:()=>OPT.mensLv.map(x=>[x,x]),
+   say:v => v==="得意" ? "メンズが得意なのですね。メンズのお客さまに、きちんとお届けします。" : v==="できる" ? "承知しました。メンズのお客さまにも表示します。" : "承知しました。無理にはおつなぎしないようにします。"},
   {key:"mensSk", g:"tech", q:"できるメンズの技術は？（いくつでも）", type:"many", none:"どれも当てはまらない", opts:()=>OPT.mensSk.map(x=>[x,x]),
-   say:a => a.length ? `「${a[0].replace(/（.*）/,"")}」ができる、と。指名の理由になるよ。` : "了解。"},
-  {key:"worry", g:"tech", q:"お客さんのどんな悩みを解決するのが得意？", type:"many", opts:()=>OPT.worry,
-   say:a => `「${a[0]}」で困ってる人が、あなたに会えたら安心するね。`},
+   say:a => a.length ? `「${a[0].replace(/（.*）/,"")}」ができるのですね。指名の理由になります。` : "ありがとうございます。"},
+  {key:"worry", g:"tech", q:"お客さまのどんな悩みを解決するのが得意ですか？", type:"many", opts:()=>OPT.worry,
+   say:a => `「${a[0]}」で困っている方が、あなたに出会えたら安心しますね。`},
   JQ("j02","tech","得意な髪の状態は？"),
   JQ("j03","tech","セルフカラーの髪の直し、得意なものは？"),
   JQ("j13","tech","得意な質感は？"),
@@ -994,76 +991,76 @@ const WZ_HAIR = [
   JQ("j07","tech","毎日の髪の扱い方に合わせて、できることは？"),
   JQ("j10","tech","乾かし方の悩みに、できることは？"),
   /* ===== 仕事の価値観（12） ===== */
-  {key:"please", g:"work", q:"お客さんに、いちばん喜ばれるのはどんなところ？　3つまで選んで。", type:"many", max:3, opts:()=>OPT.please,
-   say:a => `つまり、「${a[0]}」で選ばれる美容師ってことだね。`},
+  {key:"please", g:"work", q:"お客さまに、いちばん喜ばれるのはどんなところですか？　3つまで選んでください。", type:"many", max:3, opts:()=>OPT.please,
+   say:a => `「${a[0]}」で選ばれる美容師なのですね。`},
   {key:"value", g:"work", q:"施術で、必ず大事にしていることは？", type:"many", opts:()=>OPT.value,
-   say:a => `「${a[0]}」。それ、お客さんが美容師に直接は言いにくいところなんだ。大事にしてる人だって伝えるね。`},
-  {key:"homecare", g:"work", q:"ホームケアやサロンの商品は、どうしてる？", type:"one", opts:()=>OPT.homecare.map(x=>[x,x]),
-   say:v => /しっかり/.test(v) ? "家でのケアまで面倒を見てくれる人。必要な理由が分かれば試したいお客さんと合いそうだ。" : /聞かれたら/.test(v) ? "押しつけない。でも聞けば教えてくれる。ちょうどいい距離感だね。" : "商品をすすめられるのが苦手なお客さんには、安心できる人だね。"},
-  O1("b_why","work","美容師になったきっかけに、いちばん近いのは？", ["人を笑顔にしたかった","ものづくりが好きだった","身近な美容師に憧れた","おしゃれが好きだった","ほかの仕事から転身した"],
-   v => `「${v}」。その気持ち、きっとお客さんにも伝わってるよ。`),
+   say:a => `「${a[0]}」。お客さまが美容師に直接は言いにくいところです。大事にしている方だとお伝えします。`},
+  {key:"homecare", g:"work", q:"ホームケアやサロンの商品は、どうしていますか？", type:"one", opts:()=>OPT.homecare.map(x=>[x,x]),
+   say:v => /しっかり/.test(v) ? "家でのケアまで見てくれる方なのですね。必要な理由が分かれば試したいお客さまと合いそうです。" : /聞かれたら/.test(v) ? "押しつけず、聞けば教えてくれる。ちょうどいい距離感ですね。" : "商品をすすめられるのが苦手なお客さまには、安心できる担当ですね。"},
+  O1("b_why","work","美容師になったきっかけに、いちばん近いものは？", ["人を笑顔にしたかった","ものづくりが好きだった","身近な美容師に憧れた","おしゃれが好きだった","ほかの仕事から転身した"],
+   v => `「${v}」。その気持ちは、きっとお客さまにも伝わっています。`),
   O1("b_motto","work","仕事でいちばん大切にしている考えに近いのは？", ["一人ひとりに丁寧に","似合うを一緒に見つける","髪の健康が第一","来たときより笑顔で帰ってもらう","正直に、誠実に"],
-   v => `「${v}」。いい言葉だね。`),
-  O1("b_learn","work","技術の勉強は、どのくらいしてる？", ["月に何度も講習や練習","月に1回くらい","気になる技術があるときに","今は現場での経験が中心"],
-   v => /何度も|1回/.test(v) ? "学び続けてる人は、お客さんにも分かるよ。" : "現場で積み上げた経験も、立派な武器だね。"),
+   v => `「${v}」。すてきな言葉ですね。`),
+  O1("b_learn","work","技術の勉強は、どのくらいしていますか？", ["月に何度も講習や練習","月に1回くらい","気になる技術があるときに","今は現場での経験が中心"],
+   v => /何度も|1回/.test(v) ? "学び続けている方だということは、お客さまにも伝わります。" : "現場で積み上げた経験も、立派な強みですね。"),
   O1("b_redo","work","ほかのお店でうまくいかなかった髪の相談は？", ["得意。どんどん任せてほしい","状態を見て、正直に相談しながら","できる範囲で対応する"],
-   v => /得意/.test(v) ? "頼もしい。困ってるお客さんの駆け込み先になれるね。" : "正直に話してくれる人、お客さんはすごく安心するんだ。"),
-  JQ("j05","work","前のお店から変えてきたお客さんに、できることは？"),
-  O1("b_counsel","work","カウンセリングは、どんな感じ？", ["時間をかけてじっくり","要点をしっかり、手短に","施術しながら少しずつ"],
-   v => /じっくり/.test(v) ? "最初にちゃんと聞いてくれる人、ってことだね。" : /手短/.test(v) ? "忙しいお客さんにはありがたい進め方だね。" : "話しながら形にしていくタイプだね。"),
-  JQ("j08","work","仕事や学校の髪色・髪型のきまりがあるお客さんに、できることは？"),
-  JQ("j09","work","冬の乾燥や静電気で困っているお客さんに、できることは？"),
+   v => /得意/.test(v) ? "頼もしいです。困っているお客さまの駆け込み先になれますね。" : "正直に話してくれる担当だと、お客さまはとても安心します。"),
+  JQ("j05","work","前のお店から変えてきたお客さまに、できることは？"),
+  O1("b_counsel","work","カウンセリングは、どのように進めていますか？", ["時間をかけてじっくり","要点をしっかり、手短に","施術しながら少しずつ"],
+   v => /じっくり/.test(v) ? "最初にしっかり聞いてくれる方なのですね。" : /手短/.test(v) ? "忙しいお客さまにはありがたい進め方ですね。" : "話しながら形にしていくタイプなのですね。"),
+  JQ("j08","work","仕事や学校の髪色・髪型のきまりがあるお客さまに、できることは？"),
+  JQ("j09","work","冬の乾燥や静電気で困っているお客さまに、できることは？"),
   O1("b_goal","work","これからの目標に近いのは？", ["指名で通い続けてもらえる美容師","専門の技術を極める","お店や後輩を育てる","自分のお店を持つ"],
-   v => `「${v}」。応援してる。`),
+   v => `「${v}」。応援しています。`),
   /* ===== 接客のスタイル（8） ===== */
-  {key:"talk", g:"serve", q:"施術中の会話は、どんな感じが多い？", type:"one",
+  {key:"talk", g:"serve", q:"施術中の会話は、どんな感じが多いですか？", type:"one",
    opts:[["ほとんど話さない",1],["聞かれたら話す",2],["お客さんに合わせる",3],["けっこう話す",4],["たくさん話す",5]],
-   say:v => v<=2 ? "静かに過ごしたいお客さんにとって、ありがたい人だね。" : v===3 ? "相手を見て合わせられる人。これ、できそうでできないんだ。" : "話していて楽しい人、ってことだね。"},
-  {key:"prop", g:"serve", q:"スタイルの決め方は、どっちに近い？", type:"one",
+   say:v => v<=2 ? "静かに過ごしたいお客さまにとって、ありがたい担当ですね。" : v===3 ? "相手を見て合わせられるのは、できそうでなかなかできないことです。" : "話していて楽しい方なのですね。"},
+  {key:"prop", g:"serve", q:"スタイルの決め方は、どちらに近いですか？", type:"one",
    opts:[["お客さんの希望に寄り添う",1],["少しだけ提案する",2],["半分ずつ",3],["積極的に提案する",4],["どんどん提案する",5]],
-   say:v => v>=4 ? "迷っているお客さんの背中を押せる人だね。" : v<=2 ? "お客さんの「こうしたい」を、ちゃんと形にする人だね。" : "聞くことも、提案することもできる人だね。"},
+   say:v => v>=4 ? "迷っているお客さまの背中を押せる方ですね。" : v<=2 ? "お客さまの「こうしたい」を、きちんと形にする方ですね。" : "聞くことも、提案することもできる方ですね。"},
   O1("b_assist","serve","施術の進め方は？", ["最初から最後まで自分で担当","アシスタントとチームで","どちらもできる"],
-   v => /最初から/.test(v) ? "ずっと同じ人に見てほしいお客さん、けっこう多いんだ。" : "チームで見てくれるのも、安心感があるね。"),
-  OM("b_photo","serve","仕上がりのイメージは、どうやってすり合わせる？（いくつでも）", ["写真を一緒に見る","自分のスタイル写真を見せて提案","言葉でじっくり確認","切る前に長さを指で示す"],
-   a => "イメージのずれが少ない人、ってことだね。"),
-  O1("b_nervous","serve","美容室が苦手・緊張しているお客さんには？", ["話しかけすぎず、ゆっくり","明るく話して緊張をほぐす","最初に流れを説明して安心してもらう"],
-   v => "そういう気づかい、初めてのお客さんにはすごく大きいよ。"),
+   v => /最初から/.test(v) ? "ずっと同じ人に見てほしいお客さまは、意外と多いです。" : "チームで見てくれるのも、安心感がありますね。"),
+  OM("b_photo","serve","仕上がりのイメージは、どうやってすり合わせていますか？（いくつでも）", ["写真を一緒に見る","自分のスタイル写真を見せて提案","言葉でじっくり確認","切る前に長さを指で示す"],
+   a => "イメージのずれが少ない方なのですね。"),
+  O1("b_nervous","serve","美容室が苦手・緊張しているお客さまには？", ["話しかけすぎず、ゆっくり","明るく話して緊張をほぐす","最初に流れを説明して安心してもらう"],
+   v => "その気づかいは、初めてのお客さまにとってとても大きいです。"),
   JQ("j16","serve","1回の施術時間について、当てはまるものは？"),
   JQ("j17","serve","次回のすすめ方は？"),
   JQ("j18","serve","来店後のフォローは？"),
   /* ===== 得意なお客様（8） ===== */
-  OM("b_age","guest","得意なお客さんの年代は？（いくつでも）", ["10代","20代","30代","40代","50代以上"], a => `${a.join("・")}のお客さんに強い、と。`),
-  OM("b_gender","guest","得意なお客さんは？（いくつでも）", ["女性","男性","キッズ"], a => "了解。"),
-  JQ("j01","guest","お客さんの通い方について、当てはまるものは？"),
+  OM("b_age","guest","得意なお客さまの年代は？（いくつでも）", ["10代","20代","30代","40代","50代以上"], a => `${a.join("・")}のお客さまが得意なのですね。`),
+  OM("b_gender","guest","得意なお客さまは？（いくつでも）", ["女性","男性","キッズ"], a => "ありがとうございます。"),
+  JQ("j01","guest","お客さまの通い方について、当てはまるものは？"),
   JQ("j04","guest","髪の長さの変化について、得意なことは？"),
   JQ("j15","guest","どのくらいもつスタイルが得意？"),
-  O1("b_type","guest","こんなお客さんに来てほしい、に近いのは？", ["髪の悩みを根本から解決したい人","おしゃれを楽しみたい人","忙しくて手間をかけられない人","長く通ってくれる人"],
-   v => `「${v}」と出会えるように、ちゃんとつなぐね。`),
-  O1("b_model","guest","カットモデル・カラーモデルの募集は？", ["している","時期によってしている","していない"], v => "了解。モデル希望のお客さんの参考にするね。"),
-  O1("b_event","guest","結婚式や就活など、特別な日の髪の相談は？", ["得意","対応できる","あまりしていない"], v => /得意/.test(v) ? "特別な日を任せられる人、心強いね。" : "了解。"),
+  O1("b_type","guest","「こんなお客さまに来てほしい」に近いものは？", ["髪の悩みを根本から解決したい人","おしゃれを楽しみたい人","忙しくて手間をかけられない人","長く通ってくれる人"],
+   v => `「${v}」と出会えるように、きちんとおつなぎします。`),
+  O1("b_model","guest","カットモデル・カラーモデルの募集は？", ["している","時期によってしている","していない"], v => "ありがとうございます。モデル希望のお客さまの参考にします。"),
+  O1("b_event","guest","結婚式や就活など、特別な日の髪の相談は？", ["得意","対応できる","あまりしていない"], v => /得意/.test(v) ? "特別な日を任せられる担当は心強いですね。" : "ありがとうございます。"),
   /* ===== あなた自身（10） ===== */
-  {key:"age", g:"you", q:"ここからは、あなた自身のこと。年代は？", type:"one", opts:()=>OPT.age.map(x=>[x,x]), skip:true, say:v => "了解。年の近い担当を探しているお客さんの参考にするね。"},
-  {key:"home", g:"you", q:"出身はどこ？", type:"one", opts:()=>OPT.home.map(x=>[x,x]), skip:true,
-   say:v => `${v}出身ね。同じ出身のお客さん、きっと話が弾むよ。`},
-  {key:"club", g:"you", q:"学生時代、部活は何をしてた？", type:"one", opts:()=>OPT.club.map(x=>[x,x]), skip:true,
-   say:v => v==="帰宅部" ? "帰宅部仲間、意外と多いんだ。それも立派な共通点。" : `${v}か。同じ部活だった人とは、一気に距離が縮まるね。`},
-  {key:"hobby", g:"you", q:"好きなことや趣味は？　いくつでも。", type:"many", opts:()=>OPT.hobby, skip:true,
-   say:a => `${a.slice(0,2).join("と")}。施術中の話題には困らなそうだ。`},
-  {key:"oshiG", g:"you", q:"推しはいる？", type:"one", opts:()=>OPT.oshi.map(x=>[x,x]), skip:true,
-   say:v => v==="いない" ? "了解。推しがなくても、話題はほかにもたくさんあるよ。" : "推しが同じお客さんと出会えたら、それだけで特別な時間になるね。"},
-  {key:"pets", g:"you", q:"ペットは飼ってる？（いくつでも）", type:"many", opts:()=>OPT.pets, skip:true, say:a => a[0]==="いない" ? "了解。" : `${a[0]}好きのお客さんとは、すぐ仲良くなれそうだ。`},
-  {key:"holiday", g:"you", q:"休日は、どう過ごすことが多い？", type:"many", opts:()=>OPT.holiday, skip:true, say:a => "いい休日だね。"},
-  {key:"music", g:"you", q:"よく聴く音楽は？", type:"many", opts:()=>OPT.music, skip:true, say:a => `${a[0]}好きのお客さん、きっといるよ。`},
-  O1("b_self","you","まわりから、どんな人だと言われる？", ["話しやすい","落ち着いている","明るい・元気","職人気質","面倒見がいい"], v => `「${v}」人、ってことだね。`, {skip:true}),
-  {key:"hpbStyle", g:"you", q:"最後に、あなたのスタイル写真を見せたい。ホットペッパービューティーか Instagram、どちらで見せる？", type:"url", skip:true,
-   say:v => "ありがとう。マッチしたお客さんが、あなたのスタイルを見てから予約できるようにするね。"}
+  {key:"age", g:"you", q:"ここからは、あなた自身のことです。年代は？", type:"one", opts:()=>OPT.age.map(x=>[x,x]), skip:true, say:v => "ありがとうございます。年の近い担当を探しているお客さまの参考にします。"},
+  {key:"home", g:"you", q:"出身はどちらですか？", type:"one", opts:()=>OPT.home.map(x=>[x,x]), skip:true,
+   say:v => `${v}出身なのですね。同じ出身のお客さまとは、きっと話が弾みます。`},
+  {key:"club", g:"you", q:"学生時代、部活は何をしていましたか？", type:"one", opts:()=>OPT.club.map(x=>[x,x]), skip:true,
+   say:v => v==="帰宅部" ? "帰宅部だった方は意外と多いです。それも立派な共通点です。" : `${v}なのですね。同じ部活だった方とは、一気に距離が縮まりますね。`},
+  {key:"hobby", g:"you", q:"好きなことや趣味は？　いくつでも選べます。", type:"many", opts:()=>OPT.hobby, skip:true,
+   say:a => `${a.slice(0,2).join("と")}。施術中の話題には困らなそうですね。`},
+  {key:"oshiG", g:"you", q:"推しはいますか？", type:"one", opts:()=>OPT.oshi.map(x=>[x,x]), skip:true,
+   say:v => v==="いない" ? "ありがとうございます。推しがいなくても、話題はほかにもたくさんあります。" : "推しが同じお客さまと出会えたら、それだけで特別な時間になりますね。"},
+  {key:"pets", g:"you", q:"ペットは飼っていますか？（いくつでも）", type:"many", opts:()=>OPT.pets, skip:true, say:a => a[0]==="いない" ? "ありがとうございます。" : `${a[0]}好きのお客さまとは、すぐ仲良くなれそうですね。`},
+  {key:"holiday", g:"you", q:"休日は、どう過ごすことが多いですか？", type:"many", opts:()=>OPT.holiday, skip:true, say:a => "すてきな休日ですね。"},
+  {key:"music", g:"you", q:"よく聴く音楽は？", type:"many", opts:()=>OPT.music, skip:true, say:a => `${a[0]}好きのお客さまも、きっといます。`},
+  O1("b_self","you","まわりから、どんな人だと言われますか？", ["話しやすい","落ち着いている","明るい・元気","職人気質","面倒見がいい"], v => `「${v}」方なのですね。`, {skip:true}),
+  {key:"hpbStyle", g:"you", q:"最後に、あなたのスタイル写真をお客さまに見せましょう。ホットペッパービューティーと Instagram、どちらで見せますか？", type:"url", skip:true,
+   say:v => "ありがとうございます。マッチしたお客さまが、あなたのスタイルを見てから予約できるようにします。"}
 ];
 let WZ = WZ_HAIR, WZ_TOTAL = WZ.length;
 /* 美容室以外：髪の質問を外し、言葉を業種に合わせ、技術の章に深掘りの質問を入れる */
 function bizWZ(B){
   const job = B.job, rw = t => String(t).replace(/美容師/g, job).replace(/美容室/g, "サロン").replace(/髪の相談/g, "相談").replace(/特別な日の相談/g, "特別な日の前の相談");
   const over = {
-    years: {q:`まずは基本から。${job}になって、何年？`, say:v => v>=10 ? "たくさんのお客さんを見てきた人だね。その経験、ちゃんと伝わるようにする。" : v>=6 ? "腕も感覚も、いちばん乗ってくる時期だね。" : "お客さんと一緒に成長していける人、ってことだね。"},
+    years: {q:`まずは基本から。${job}になって、何年ですか？`, say:v => v>=10 ? "たくさんのお客さまを見てこられたのですね。その経験がきちんと伝わるようにします。" : v>=6 ? "腕も感覚も、いちばん充実している時期ですね。" : "お客さまと一緒に成長していける方なのですね。"},
     b_why: {opts:["人を笑顔にしたかった","人を癒やしたかった","身近な人に憧れた","美容が好きだった","ほかの仕事から転身した"]},
     b_motto: {opts:["一人ひとりに丁寧に","似合うを一緒に見つける","無理をさせない","来たときより笑顔で帰ってもらう","正直に、誠実に"]},
     b_redo: {q:"ほかのお店でうまくいかなかったお客さまの相談は？"},
@@ -1071,8 +1068,8 @@ function bizWZ(B){
     b_type: {opts:["悩みを根本から解決したい人","自分へのごほうびを楽しみたい人","忙しくて時間がない人","長く通ってくれる人"]},
     b_model: {q:"練習・作品撮りのモデル募集は？"},
     b_event: {q:"結婚式や大事な予定の前の相談は？"},
-    prop: {q:"メニューや仕上がりの決め方は、どっちに近い？"},
-    b_nervous: {q:"サロンが初めて・緊張しているお客さんには？"}
+    prop: {q:"メニューや仕上がりの決め方は、どちらに近いですか？"},
+    b_nervous: {q:"サロンが初めて・緊張しているお客さまには？"}
   };
   const out = [];
   WZ_HAIR.forEach(st => {
@@ -1086,8 +1083,8 @@ function bizWZ(B){
     out.push(c);
     if (st.key === "worry") (B.deep || []).forEach(d => out.push(d));
   });
-  out.push({key:"hpbStyle", g:"you", q:"最後に、あなたの施術の写真を見せたい。ホットペッパービューティーか Instagram、どちらで見せる？（なければ飛ばしてOK）", type:"url", skip:true,
-    say:v => "ありがとう。マッチしたお客さんが、あなたの写真を見てから予約できるようにするね。"});
+  out.push({key:"hpbStyle", g:"you", q:"最後に、あなたの施術の写真をお客さまに見せましょう。ホットペッパービューティーと Instagram、どちらで見せますか？（なければ飛ばして大丈夫です）", type:"url", skip:true,
+    say:v => "ありがとうございます。マッチしたお客さまが、あなたの写真を見てから予約できるようにします。"});
   return out;
 }
 let wzI = 0, wzA = {}, wzOnly = "", wzDetQ = [];
@@ -1099,7 +1096,7 @@ function wzAskDetail(){
   wzLog(d.q + (/^(oshi|music):/.test(k) ? "（グループ名や名前まで教えて）" : ""));
   const box = $("wzAns");
   box.innerHTML = `${d.opts.length ? `<div class="chips">${d.opts.map(o => `<button type="button" class="chip ${cur.includes(o) ? "on" : ""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>` : ""}
-    <input type="text" id="wzDet" maxlength="80" placeholder="${d.opts.length ? "ほかにあれば名前を入れてね（「、」で区切る）" : "名前を入れてね（「、」で区切る）"}" value="${esc(cur.filter(x => !d.opts.includes(x)).join("、"))}">
+    <input type="text" id="wzDet" maxlength="80" placeholder="${d.opts.length ? "ほかにあれば名前を入力してください（「、」で区切る）" : "名前を入力してください（「、」で区切る）"}" value="${esc(cur.filter(x => !d.opts.includes(x)).join("、"))}">
     <div class="row"><button class="btn skip" type="button" id="wzDetSkip">飛ばす</button><button class="btn" type="button" id="wzDetGo">これで決定</button></div>`;
   box.querySelectorAll(".chip").forEach(b => b.onclick = () => b.classList.toggle("on"));
   $("wzDetSkip").onclick = () => { wzLog("飛ばす", true); box.innerHTML = ""; setTimeout(wzNextStep, 300); };
@@ -1113,14 +1110,14 @@ function wzAskDetail(){
 const wzAnswered = () => WZ.filter(st => { const v = wzA[st.key]; return Array.isArray(v) ? true : v != null && v !== ""; }).length;
 function wzLog(html, me){ const log = $("wzLog"); const d = document.createElement("div");
   if (me){ d.className = "wz-me"; d.textContent = html; }
-  else { d.className = "wz-m"; d.innerHTML = `<img src="${pickOne(WZ_IMG)}" alt=""><p>${esc(html)}</p>`; }
+  else { d.className = "wz-m"; d.innerHTML = `<p>${esc(html)}</p>`; }
   log.appendChild(d); log.scrollTop = log.scrollHeight; }
 function wzProgress(){ const el = $("wzPg"); if (el) el.textContent = `${wzAnswered()} / ${WZ_TOTAL}問`; }
 function openWizard(g){
   const saved = (D.wz && typeof D.wz === "object") ? D.wz : {};
   wzI = 0; wzA = {}; wzOnly = WZ_GROUPS[g] ? g : "";
-  const el = document.createElement("div"); el.className = "wz"; el.id = "wz"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","AISIと話しながら入力する");
-  el.innerHTML = `<div class="wz-h"><span>AISIと話しながら入力 <small id="wzPg" style="opacity:.7"></small></span><span class="wz-hb"><button type="button" id="wzSave">保存して、続きはあとで</button><button type="button" id="wzClose">閉じる</button></span></div><div class="wz-log" id="wzLog"></div><div class="wz-a"><div class="wz-ain" id="wzAns"></div></div>`;
+  const el = document.createElement("div"); el.className = "wz"; el.id = "wz"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","質問に答えて入力する");
+  el.innerHTML = `<div class="wz-h"><span>質問に答えて入力 <small id="wzPg" style="opacity:.7"></small></span><span class="wz-hb"><button type="button" id="wzSave">保存して、続きはあとで</button><button type="button" id="wzClose">閉じる</button></span></div><div class="wz-log" id="wzLog"></div><div class="wz-a"><div class="wz-ain" id="wzAns"></div></div>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden";
   $("wzClose").onclick = closeWizard;
   $("wzSave").onclick = () => wzSave(false);
@@ -1130,23 +1127,23 @@ function openWizard(g){
       wzA = Object.assign({}, saved); delete wzA._i;
       const qs = WZ.map((st,i)=>[st,i]).filter(([st])=>st.g===wzOnly), rest = qs.filter(([st])=>!wzHas(wzA, st));
       wzI = (rest[0] || qs[0])[1];
-      wzLog(`「${WZ_GROUPS[wzOnly]}」の章だよ。${qs.length}問${rest.length && rest.length < qs.length ? `（残り${rest.length}問）` : ""}。答えたくないものは飛ばしていいからね。`);
+      wzLog(`「${WZ_GROUPS[wzOnly]}」の章です。${qs.length}問${rest.length && rest.length < qs.length ? `（残り${rest.length}問）` : ""}。答えたくないものは飛ばして大丈夫です。`);
       wzProgress(); setTimeout(wzAsk, 350); return;
     }
     if (startAt > 0 && startAt < WZ_TOTAL){
-      wzLog(`${D.name}さん、おかえり。前回は ${startAt}問目まで答えてくれたよ。続きから始める？`);
+      wzLog(`${D.name}さん、おかえりなさい。前回は ${startAt}問目まで答えていただきました。続きから始めますか？`);
       $("wzAns").innerHTML = `<div class="row"><button class="btn skip" type="button" id="wzFresh">最初から</button><button class="btn" type="button" id="wzCont">続きから</button></div>`;
       $("wzCont").onclick = () => { wzA = Object.assign({}, saved); delete wzA._i; wzI = startAt; wzLog("続きから", true); wzProgress(); setTimeout(wzAsk, 300); };
       $("wzFresh").onclick = () => { wzA = Object.assign({}, saved); delete wzA._i; wzI = 0; wzLog("最初から", true); wzProgress(); setTimeout(wzAsk, 300); };
       return;
     }
     wzA = Object.assign({}, saved); delete wzA._i;
-    wzLog(`${D.name}さん、はじめまして。AISIです。全部で${WZ_TOTAL}問、5つのテーマで聞いていくね。答えたくないものは飛ばしていいし、途中で保存して、続きはあとからでも大丈夫。答えた数が、そのままプロフィール充実度になるよ。`);
+    wzLog(`${D.name}さん、はじめまして。ぴたリストです。全部で${WZ_TOTAL}問、5つのテーマでお聞きします。答えたくないものは飛ばしてよく、途中で保存して続きをあとから答えることもできます。答えた数が、そのままプロフィール充実度になります。`);
     wzProgress(); setTimeout(wzAsk, 350);
   };
   /* 保存には同意が必要なので、まだのときは最初に確認する */
   if (!$("agree").checked){
-    wzLog("始める前に1つだけ。ここで答えた内容は、ぴたリストのマッチングに使い、「公開する」にした項目はお客さんに表示されるよ。同意してくれる？（公開したくない項目は、あとからいつでも外せる）");
+    wzLog("始める前に1つだけ。ここで答えた内容はぴたリストのマッチングに使い、「公開する」にした項目はお客さまに表示されます。同意いただけますか？（公開したくない項目は、あとからいつでも外せます）");
     $("wzAns").innerHTML = `<div class="row"><button class="btn skip" type="button" id="wzNo">やめておく</button><button class="btn" type="button" id="wzAgree">同意して始める</button></div>`;
     $("wzNo").onclick = closeWizard;
     $("wzAgree").onclick = () => { $("agree").checked = true; dirty(); wzLog("同意して始める", true); $("wzAns").innerHTML = ""; setTimeout(begin, 300); };
@@ -1159,11 +1156,11 @@ async function wzChapterEnd(){
   await wzSave(true);
   const left = order.filter(x => WZ.some(st => st.g === x && !wzHas(wzA, st)));
   const next = order.slice(order.indexOf(g) + 1).concat(order).find(x => x !== g && left.includes(x));
-  wzLog(`「${WZ_GROUPS[g]}」の章はここまで。保存したよ。おつかれさま！`);
-  $("wzAns").innerHTML = `<div class="row"><button class="btn skip" type="button" id="wzEnd">閉じる</button>${next ? `<button class="btn" type="button" id="wzNext">次の章へ（${esc(WZ_GROUPS[next])}）</button>` : `<button class="btn" type="button" id="wzSum">AISIにまとめてもらう</button>`}</div>`;
+  wzLog(`「${WZ_GROUPS[g]}」の章はここまでです。保存しました。おつかれさまでした！`);
+  $("wzAns").innerHTML = `<div class="row"><button class="btn skip" type="button" id="wzEnd">閉じる</button>${next ? `<button class="btn" type="button" id="wzNext">次の章へ（${esc(WZ_GROUPS[next])}）</button>` : `<button class="btn" type="button" id="wzSum">自動でまとめる</button>`}</div>`;
   $("wzEnd").onclick = closeWizard;
   if (next) $("wzNext").onclick = () => { wzOnly = next; const qs = WZ.map((st,i)=>[st,i]).filter(([st])=>st.g===next), rest = qs.filter(([st])=>!wzHas(wzA, st));
-    wzI = (rest[0] || qs[0])[1]; wzLog(`次の章へ`, true); setTimeout(() => { wzLog(`「${WZ_GROUPS[next]}」の章だよ。`); wzAsk(); }, 300); };
+    wzI = (rest[0] || qs[0])[1]; wzLog(`次の章へ`, true); setTimeout(() => { wzLog(`「${WZ_GROUPS[next]}」の章です。`); wzAsk(); }, 300); };
   else $("wzSum").onclick = () => { wzLog("まとめて", true); wzSummary(); };
 }
 function wzAsk(){
@@ -1191,9 +1188,9 @@ function wzAsk(){
       box.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
       $("wzSkip").onclick = () => { wzLog("あとで", true); box.innerHTML = ""; wzI++; setTimeout(wzAsk, 300); };
       $("wzGo").onclick = () => { const v = $("wzUrl").value.trim(), m = $("wzUrlMsg");
-        if (isIg){ if (!IG_RE.test(v)){ m.hidden = false; m.textContent = "https://www.instagram.com/アカウント名/ の形で入れてね。"; return; }
+        if (isIg){ if (!IG_RE.test(v)){ m.hidden = false; m.textContent = "https://www.instagram.com/アカウント名/ の形で入力してください。"; return; }
           wzA.igUrl = v; wzA.linkTo = "ig"; return wzDone(st, v, "Instagramを入れました"); }
-        if (!/^https:\/\/beauty\.hotpepper\.jp\//.test(v) || /salonboard/i.test(v)){ m.hidden = false; m.textContent = /salonboard/i.test(v) ? "サロンボードのURLは使えません。お客さまが見るページのURLを入れてね。" : "https://beauty.hotpepper.jp/ で始まるURLを入れてね。"; return; }
+        if (!/^https:\/\/beauty\.hotpepper\.jp\//.test(v) || /salonboard/i.test(v)){ m.hidden = false; m.textContent = /salonboard/i.test(v) ? "サロンボードのURLは使えません。お客さまが見るページのURLを入力してください。" : "https://beauty.hotpepper.jp/ で始まるURLを入力してください。"; return; }
         wzA.linkTo = "hpb"; wzDone(st, v, "URLを入れました"); };
     };
     draw();
@@ -1217,7 +1214,7 @@ function wzAsk(){
 }
 function wzDone(st, v, label){
   wzA[st.key] = v; wzLog(label, true); $("wzAns").innerHTML = ""; wzProgress();
-  const say = Array.isArray(v) && !v.length ? (st.jk ? jkSay([]) : "了解。") : st.say(st.jk ? (Array.isArray(v) ? v.map(k => (STAFF_JK[st.key].find(x=>x[0]===k)||[,k])[1]) : v) : v);
+  const say = Array.isArray(v) && !v.length ? (st.jk ? jkSay([]) : "ありがとうございます。") : st.say(st.jk ? (Array.isArray(v) ? v.map(k => (STAFF_JK[st.key].find(x=>x[0]===k)||[,k])[1]) : v) : v);
   /* 推し・好きな音楽・趣味などを選んだら、「名前」までくわしく聞く（お客さま側と同じ質問。場所は聞かない） */
   const DCAT = {oshiG:"oshi", music:"music", hobby:"hobby", pets:"pets", home:"home"};
   if (DCAT[st.key] && window.AFF_DETAIL) [].concat(v || []).forEach(x => { const k = DCAT[st.key] + ":" + x; if (AFF_DETAIL.D[k] && !wzDetQ.includes(k)) wzDetQ.push(k); });
@@ -1225,27 +1222,27 @@ function wzDone(st, v, label){
 }
 /* 途中保存：答えをフォームに入れて保存し、どこまで答えたかも残す（silent＝テーマの切り替わりでの自動保存） */
 async function wzSave(silent){
-  if (!$("agree").checked){ if (!silent) wzLog("保存するには、ページのいちばん上の同意にチェックが必要だよ。"); return; }
+  if (!$("agree").checked){ if (!silent) wzLog("保存するには、ページのいちばん上の同意にチェックが必要です。"); return; }
   wzApply(null, null);
   D.wz = Object.assign({}, wzA, {_i: wzI});
   const r = await api({type:"save_staff", key:KEY, data:collectStaff()});
   if (r && r.ok){
     if (r.done != null){ $("pct").textContent = r.done + "%"; $("bar").style.width = r.done + "%"; D["プロフィール充実度"] = r.done; }
-    const m = $("msg"); m.className = "msg ok"; m.textContent = `保存しました（AISIとの会話：${wzAnswered()} / ${WZ_TOTAL}問）。診断結果にすぐ反映されます。`;
-    if (!silent){ wzLog(`ここまで保存したよ（${wzAnswered()} / ${WZ_TOTAL}問）。続きは、章のボタンからいつでも再開できる。`); setTimeout(closeWizard, 1600); }
-  } else if (!silent) wzLog("保存できなかった。電波の良いところで、もう一度「保存して、続きはあとで」を押してね。");
+    const m = $("msg"); m.className = "msg ok"; m.textContent = `保存しました（プロフィールの質問：${wzAnswered()} / ${WZ_TOTAL}問）。診断結果にすぐ反映されます。`;
+    if (!silent){ wzLog(`ここまで保存しました（${wzAnswered()} / ${WZ_TOTAL}問）。続きは、章のボタンからいつでも再開できます。`); setTimeout(closeWizard, 1600); }
+  } else if (!silent) wzLog("保存できませんでした。電波の良いところで、もう一度「保存して、続きはあとで」を押してください。");
 }
 /* 第三者から見た紹介文（120字まで）。答えた内容だけで組み立てる */
 function wzBio(){
   const A = wzA, parts = [];
-  const head = (A.years>=10 ? "経験豊富な" : A.years>=6 ? "腕の確かな" : A.years ? "お客さんと一緒に成長していく" : "") + BZ.job + "。";
+  const head = (A.years>=10 ? "経験豊富な" : A.years>=6 ? "腕の確かな" : A.years ? "お客さまと一緒に成長していく" : "") + BZ.job + "。";
   const sub = [];
   if ((A.worry||[]).length) sub.push(`${A.worry[0]}の悩みが得意`);
   if ((A.please||[]).length) sub.push(`「${A.please[0]}」で喜ばれている`);
   parts.push(sub.length ? sub.join("で、") + "、" + head : head);
   if ((A.value||[]).length) parts.push(`施術では「${A.value[0]}」を大事にしている。`);
   if (A.b_motto) parts.push(`モットーは「${A.b_motto}」。`);
-  if (A.talk) parts.push(A.talk<=2 ? "静かに過ごしたい人も安心。" : A.talk===3 ? "会話はお客さんに合わせてくれる。" : "話していて楽しい人。");
+  if (A.talk) parts.push(A.talk<=2 ? "静かに過ごしたい人も安心。" : A.talk===3 ? "会話はお客さまに合わせてくれる。" : "話していて楽しい人。");
   if (A.b_self) parts.push(`まわりからは「${A.b_self}」と言われる。`);
   let out = "";
   for (const p of parts){ if ((out + p).length > 120) continue; out += p; }
@@ -1253,15 +1250,15 @@ function wzBio(){
 }
 function wzSummary(){
   const bio = wzBio(), spec = (wzA.tech||[]).slice(0,2).join("・");
-  wzLog(`おつかれさま。${wzAnswered()} / ${WZ_TOTAL}問 答えてくれたよ。聞いた話から、お客さんから見たあなたをまとめてみた。`);
+  wzLog(`おつかれさまでした。${wzAnswered()} / ${WZ_TOTAL}問 答えていただきました。お聞きした内容から、お客さまから見たあなたをまとめました。`);
   const log = $("wzLog"), d = document.createElement("div"); d.className = "wz-sum";
   d.innerHTML = `<b>第三者から見た${esc(D.name)}さん</b><br>${esc(bio || "（答えが少なかったので、まとめられませんでした）")}${spec?`<br><small>得意なこと：${esc(spec)}</small>`:""}`;
   log.appendChild(d); log.scrollTop = log.scrollHeight;
-  setTimeout(() => wzLog("こんな感じの人だよね。これで大丈夫？　「お客さまへのひとこと」に入れておくね。あとからいつでも直せるよ。"), 300);
+  setTimeout(() => wzLog("このような内容でよろしいですか？　「お客さまへのひとこと」に入れておきます。あとからいつでも直せます。"), 300);
   $("wzAns").innerHTML = `<div class="row"><button class="btn skip" type="button" id="wzRedo">最初からやり直す</button><button class="btn" type="button" id="wzOk">これでOK</button></div>`;
   $("wzRedo").onclick = () => { D.wz = Object.assign({}, wzA, {_i: 0}); closeWizard(); openWizard("tech"); };
   $("wzOk").onclick = async () => { wzApply(bio, spec); D.wz = Object.assign({}, wzA, {_i: WZ_TOTAL}); await doSave(true); closeWizard();
-    const m = $("msg"); m.className = "msg ok"; m.textContent = "AISIのまとめを「お客さまへのひとこと」に入れて、保存しました。いつでも直せます。"; };
+    const m = $("msg"); m.className = "msg ok"; m.textContent = "まとめた文章を「お客さまへのひとこと」に入れて、保存しました。いつでも直せます。"; };
 }
 /* 会話の答えを、フォームに入れる（bio・spec は最後のまとめのときだけ） */
 function wzApply(bio, spec){
