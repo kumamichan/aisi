@@ -1285,7 +1285,7 @@ let view="theme", S=null;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function aisiImg(key){
   const u = POSES[key];
-  if (!u) return `<div class="ph">AISI</div>`;
+  if (!u) return `<div class="ph">ぴたリスト</div>`;
   /* 画面が変わっても揺れが途切れないように、揺れの位置を時計に合わせる */
   const phase = ((performance.now() / 1000) % 4.2).toFixed(2);
   return `<div class="sway" style="animation-delay:-${phase}s"><div class="hop"><img class="pose enter" src="${u}" alt="${charName()}" data-k="${key}"><img class="pose alt off" alt=""></div></div><div class="fxl"></div>`;
