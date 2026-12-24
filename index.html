@@ -551,6 +551,9 @@ body{background:#f5f6f8!important;background-image:none!important}
 .logo img.lm{height:30px;width:auto;display:block}
 .logo span{color:#5f6670;border-color:#d5d9de}
 .demobar{border-color:#e3e6ea;background:#fff}
+.choice.primary{background:#005afa!important;color:#fff!important;border-color:#005afa!important;font-weight:700}
+.choice.primary[disabled]{background:#c9d6ee!important;border-color:#c9d6ee!important;color:#fff!important;opacity:1}
+.choice.soon{background:#f5f6f8!important;color:#9aa1a9!important}
 </style>
 <script src="js/bx.js"></script>
 <script src="js/aff_detail.js"></script>
@@ -1076,10 +1079,10 @@ const GOAL = 85;
 /* 探し方（気持ち）ごとに、問題数と深さが決まる（12/7〜：最初の質問の「どんな気持ちで探してる？」で自動。コースは聞かない）
    min/max＝本編、fol＝「もう少しだけ」、md＝今回やりたいことの深掘り、talk＝言いにくい本音など、jk＝じっくり質問、personal＝個人的な質問 */
 const COURSES = {
-  light: {label:"気軽に探す", time:"3分",  n:"約15問", min:5, max:6,  fol:0, md:3, talk:["tension","t_leave","t_rule","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
-  model: {label:"モデルで探す", time:"4分", n:"約20問", min:5, max:6,  fol:1, md:4, talk:["tension","t_leave","t_rule","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
-  normal:{label:"ちゃんと探す", time:"6分", n:"約25問", min:8, max:9,  fol:2, md:4, talk:["tension","t_leave","t_rule","t_honest","t_talk","t_price","t_body"], jk:2, personal:3, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
-  deep:  {label:"本気で探す",   time:"10分", n:"約35問", min:8, max:10, fol:3, md:6, talk:["tension","t_leave","t_rule","t_fail","t_honest","t_talk","t_price","t_point","t_photo","t_hc2","t_body"], jk:4, personal:5, say:"いいね、本気だ。髪のこれまでから、言いにくいことまで、じっくり聞かせて。"}
+  light: {label:"気軽に探す", time:"4分",  n:"約25問", min:5, max:6,  fol:0, md:3, talk:["tension","t_leave","t_rule","t_talk","t_price"], jk:0, personal:2, say:"サクッといこう。大事なところだけ聞くね。"},
+  model: {label:"モデルで探す", time:"5分", n:"約33問", min:5, max:6,  fol:1, md:4, talk:["tension","t_leave","t_rule","t_talk","t_fail"], jk:0, personal:3, say:"モデルだね。条件と、合う美容師さんを一緒に見つけよう。"},
+  normal:{label:"ちゃんと探す", time:"6分", n:"約38問", min:8, max:9,  fol:2, md:4, talk:["tension","t_leave","t_rule","t_honest","t_talk","t_price","t_body"], jk:2, personal:3, say:"了解。ちゃんと見て、ちゃんと選ぶよ。"},
+  deep:  {label:"本気で探す",   time:"8分", n:"約50問", min:8, max:10, fol:3, md:6, talk:["tension","t_leave","t_rule","t_fail","t_honest","t_talk","t_price","t_point","t_photo","t_hc2","t_body"], jk:4, personal:5, say:"いいね、本気だ。髪のこれまでから、言いにくいことまで、じっくり聞かせて。"}
 };
 /* 探し方 → コース */
 const COURSE_BY_T = {lifelong:"deep", explore:"normal", model:"model", casual:"light"};
@@ -1226,6 +1229,57 @@ function phase1Done(answers, theme, n){
   if (all[0].score >= PHASE1_GOAL + 4) return true;
   return n >= minQ() + 4;
 }
+
+/* ===== 通し番号：キャラクターを選んだ直後の「何を見つける？」を1問目として、結果まで通しで数える =====
+   まだ聞いていない部分は、選んだ探し方（コース）の問題数で見積もる。進むほど正確になり、最後の質問で「◯ / ◯」がそろう */
+function qCourse(){ if (S) return C(); const k = COURSE_BY_T[draft.tension]; return k ? COURSES[k] : null; }
+function qInfo(){
+  const v = view, introN = introList().length, A = 1 + introN, c = qCourse();
+  /* はじめの質問のあいだは、探し方（コース）が決まったら全体の数を見積もる */
+  const early = () => { if (!c) return null; const tk = c.talk === "all" ? TALK.filter(t => !t.md).length : (c.talk || []).length;
+    const md = draft.menuFree && !draft.menus.length ? 0 : (c.md || 0); return A + md + c.max + (c.fol || 0) + tk + (c.jk || 0) + 1 + (c.personal || 0); };
+  if (v === "theme") return {pos:1, tot:null};
+  if (v === "cond") { const t = early(); return {pos:2 + introIdx, tot:t ? Math.max(t, 2 + introIdx) : null}; }
+  if (!S || !c) return null;
+  const md = S.mdN != null ? S.mdN : 0, fol = Object.keys(S.fol || {}).length;
+  const mainDone = S.mainN != null, main = mainDone ? S.mainN : S.n;
+  const talkN = S.talkN != null ? S.talkN : 0, jkN = S.jkN != null ? S.jkN : 0;
+  let pos;
+  if (v === "talk" && talkPhase === "md") pos = A + talkIdx + 1;
+  else if (v === "q" || v === "photo" || v === "follow") pos = A + md + S.n + fol + 1;
+  else if (v === "talk") pos = A + md + main + fol + talkIdx + 1;
+  else if (v === "jk") pos = A + md + main + fol + talkN + jkIdx + 1;
+  else if (v === "msg") pos = A + md + main + fol + talkN + jkN + 1;
+  else if (v === "aff") pos = A + md + main + fol + talkN + jkN + 1 + affIdx + 1;
+  else pos = A + md + main + fol + talkN + jkN + 1 + (v === "aff-done" ? affQueue.length : 0);
+  /* 合計の見積もり */
+  const estMain = mainDone ? S.mainN : Math.max(S.n + 1, c.max);
+  const estFol = mainDone ? fol : Math.max(fol, Math.min(c.fol, fol + 1));
+  let estTalk = talkN, estJk = jkN;
+  if (S.talkN == null){ try { estTalk = talkQueue().length; } catch (e) { estTalk = 0; } }
+  if (S.jkN == null){ try { estJk = jkQueue().length; } catch (e) { estJk = c.jk || 0; } }
+  const estAff = (v === "aff" || v === "aff-done") ? affQueue.length : (c.personal || 0);
+  const tot = Math.max(pos, A + (S.mdN != null ? S.mdN : (c.md || 0)) + estMain + estFol + estTalk + estJk + 1 + estAff);
+  return {pos, tot, exact:mainDone};
+}
+/* 質問の上の「質問 ◯ / ◯」 */
+function qnoHTML(label){
+  const q = qInfo(); if (!q) return label ? esc(label) : "";
+  const t = q.tot ? `<span style="opacity:.6"> / ${q.exact ? "" : "約"}${q.tot}</span>` : "";
+  return `質問 ${q.pos}${t}${label ? `<span style="opacity:.6"> ・ ${esc(label)}</span>` : ""}`;
+}
+/* 画面のマッチ率：答えるたびに少しずつ上がり、最後の質問で1位のお店の本当のマッチ率に届く（途中で止まらない・下がらない） */
+function dispMeter(){
+  if (!S || !S.answers) return 0;
+  const top = Math.min(99.9, scoreAll(S.answers, S.theme)[0].score);
+  if (view === "aff-done") return (S.pm = Math.round(top * 10) / 10);
+  const q = qInfo(), A = 1 + introList().length;
+  if (!q || !q.tot) return S.pm || 0;
+  const f = Math.min(1, Math.max(0, (q.pos - A - 1) / Math.max(1, q.tot - A)));
+  const v = Math.round(top * Math.pow(f, .85) * 10) / 10;
+  S.pm = Math.max(S.pm || 0, Math.min(top, v));
+  return S.pm;
+}
 /* 画面のマッチ率は下がらない。答えるたびに少しずつ上がり、第1段階は80%手前まで */
 function nextMeter(prev, answers, theme){
   const r = scoreAll(answers, theme);
@@ -1239,7 +1293,7 @@ function nextMeter(prev, answers, theme){
   return Math.max(prev, Math.round(next * 10) / 10);
 }
 function meterHTML(v, label){
-  const n = Math.round(v);
+  const n = Math.round(dispMeter());
   return `<div class="meter" aria-label="${label||"マッチ率"}"><div class="meter-h"><span>${label||"見つけたお店とのマッチ率"}</span><span>${n}%</span></div><div class="bar"><i style="width:${n}%"></i></div></div>`;
 }
 function shouldFinish(answers, theme, n){
@@ -1444,7 +1498,7 @@ function renderTheme(){
   <section class="stage">
     <div class="aisi">${aisiImg("open")}</div>
     <div class="panel">
-      <div class="bubble"><p class="voice">${HELLO[CHAR || "kohaku"]}</p></div>
+      <div class="bubble"><p class="qno">${qnoHTML("")}</p><p class="voice">${HELLO[CHAR || "kohaku"]}</p></div>
       <p class="tagline" style="margin:2px 0 4px;font-weight:700;color:var(--accent);font-size:1rem">美容室を探すから、合う美容師と出会うへ。</p>
       <p class="note" style="font-size:.85rem;color:var(--paper)">次は、何を見つけようか。</p>
       <div class="choices">
@@ -1456,7 +1510,7 @@ function renderTheme(){
           : `<button class="choice soon" type="button" disabled aria-disabled="true">${THEMES[k].label}<span>COMING SOON</span></button>`).join("")}
         ${SOON.map(l=>`<button class="choice soon" type="button" disabled aria-disabled="true">${l}<span>COMING SOON</span></button>`).join("")}
       </div>
-      <p class="note">性格診断や適性診断のように、質問に答えていくだけ。まずは約10問で、AISIが合うお店3軒と担当者を選びます。結果を見たあとで、もっと答えると担当者まで細かく選び直せます。</p>
+      <p class="note">性格診断や適性診断のように、質問に答えていくだけ。答えた内容から、${charName()}が合うお店3軒と担当者を選びます。結果を見たあとで、もっと答えると担当者まで細かく選び直せます。</p>
       ${DEMO?`<p class="warnbox" style="margin-top:4px">いまは<b>デモ体験版</b>です（サンプルのお店）。${BOOK_TEXT}から、札幌のお店の掲載と予約がスタートします。診断は何回でも試せるので、たくさん体験してみてください。</p>`
         : PRE?`<p class="warnbox" style="margin-top:4px">いまは<b>札幌市中央区のお店</b>から先行スタート中です。${LAUNCH_TEXT}から札幌全域のお店に広がります。</p>`:""}
     </div>
@@ -1531,7 +1585,7 @@ function renderIntro(prevSay){
     <div class="aisi">${aisiImg(it.pose)}</div>
     <div class="panel">
       <div class="bubble">
-        <p class="qno">はじめに ${introIdx+1}<span style="opacity:.6"> / ${introList().length}</span></p>
+        <p class="qno">${qnoHTML("はじめに")}</p>
         ${prevSay?`<p class="aside">${esc(prevSay)}</p>`:""}
         <p class="voice">${esc(it.q).replace(/\n/g,"<br>")}</p>
         ${it.sub?`<p class="note" style="margin:6px 0 0;font-size:.8rem">${esc(it.sub)}</p>`:""}
@@ -1659,7 +1713,7 @@ function qText(q){
 }
 function renderQ(){
   prog();
-  view="q";
+  view="q"; S.mainN = null; S.talkN = null; S.jkN = null;
   const n = S.n, q = S.current;
   $app.innerHTML = `
   <section class="stage">
@@ -1667,7 +1721,7 @@ function renderQ(){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">質問 ${n+1}<span style="opacity:.6"> / 最大${C().max}</span></p>
+        <p class="qno">${qnoHTML("")}</p>
         ${S.say?`<p class="aside">${esc(S.say)}</p>`:asideFor(n)?`<p class="aside">${asideFor(n)}</p>`:""}
         <p class="voice">${esc(qText(q)).replace(/\n/g,"<br>")}</p>
       </div>
@@ -1807,7 +1861,7 @@ function renderPhoto(msg){
     <div class="aisi">${aisiImg("search")}</div>
     <div class="panel">
       <div class="bubble">
-        <p class="qno">質問 ${S.n+1}<span style="opacity:.6"> / 最大${C().max} ・ 切り札</span></p>
+        <p class="qno">${qnoHTML("切り札")}</p>
         <p class="voice">${msg || "……あと一歩なんだ。<br>なりたい髪型の写真、持ってる？"}</p>
       </div>
       <div class="choices">
@@ -2012,6 +2066,7 @@ function staffReasons(st, ans){
 let affQueue = [], affIdx = 0, meterStart = 80, meterFinal = 90;
 /* 第2段階：「ちょっと個人的なこと聞いていい？」 */
 function startPersonal(){
+  if (S.mainN == null) S.mainN = S.n;
   if (!S.talkDone) return startTalk();
   if (!S.jkDone) return startJikkuri();
   if (!S.msgDone && !S.affDone) return renderMsg();
@@ -2093,7 +2148,7 @@ function renderAff(){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">${a.detail ? "もう少しくわしく" : "個人的な質問"} ${affIdx+1} / ${affQueue.length}</p>
+        <p class="qno">${qnoHTML(a.detail ? "もう少しくわしく" : "個人的な質問")}</p>
         ${affIdx===0?`<p class="aside">答えたくなければ、飛ばしていいよ。</p>`:a.detail?`<p class="aside">同じものが好きな担当${ROLE()}がいたら、話が弾むからね。いくつでも選んでね。</p>`:""}
         <p class="voice">${esc(a.q)}</p>
       </div>
@@ -2624,7 +2679,7 @@ function renderMsg(){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">美容師さんへのメッセージ（任意）</p>
+        <p class="qno">${qnoHTML("美容師さんへのメッセージ（任意）")}</p>
         <p class="aside">質問になかったことでも大丈夫。予約が決まったときに、お店にそっと伝えるね。</p>
         <p class="voice">ほかに、美容師さんに伝えておきたいことはある？</p>
       </div>
@@ -2705,7 +2760,7 @@ function mdQueue(){
 }
 let talkPhase = "talk", mdQ = [];
 function startMd(){
-  mdQ = mdQueue(); if (!mdQ.length) return false;
+  mdQ = mdQueue(); S.mdN = mdQ.length; if (!mdQ.length) return false;
   talkPhase = "md"; talkQ = mdQ; talkIdx = 0; renderTalk(); return true;
 }
 function endMd(){
@@ -2807,7 +2862,7 @@ function renderFollow(qid){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">もう少しだけ</p>
+        <p class="qno">${qnoHTML("もう少しだけ")}</p>
         <p class="voice">${esc(f.q)}</p>
       </div>
       <div class="choices">${f.opts.map((o,i)=>`<button class="choice" type="button" data-f="${i}">${esc(o.label)}</button>`).join("")}</div>
@@ -2828,7 +2883,7 @@ function renderFollow(qid){
 let talkQ = [], talkIdx = 0;
 function startTalk(){
   S.talkDone = true; talkPhase = "talk";
-  talkQ = talkQueue(); talkIdx = 0;
+  talkQ = talkQueue(); talkIdx = 0; S.talkN = talkQ.length;
   if (!talkQ.length) return startPersonal();
   renderTalk();
 }
@@ -2845,7 +2900,7 @@ function renderTalk(){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">${talkPhase === "md" ? "今回やりたいこと" : "AISIが先に聞いておくね"} ${talkIdx+1} / ${talkQ.length}</p>
+        <p class="qno">${qnoHTML(talkPhase === "md" ? "今回やりたいこと" : "AISIが先に聞いておくね")}</p>
         ${say?`<p class="aside">${esc(say)}</p>`:""}
         ${lead?`<p class="aside">${esc(lead)}</p>`:""}
         <p class="voice">${esc(bz(t.q))}</p>
@@ -2877,7 +2932,7 @@ function renderTalk(){
 let jkQ = [], jkIdx = 0;
 function startJikkuri(){
   S.jkDone = true;
-  jkQ = jkQueue(); jkIdx = 0;
+  jkQ = jkQueue(); jkIdx = 0; S.jkN = jkQ.length;
   if (!jkQ.length) return startPersonal();
   renderJikkuri();
 }
@@ -2893,7 +2948,7 @@ function renderJikkuri(){
     <div class="panel">
       ${meterHTML(S.meter)}
       <div class="bubble">
-        <p class="qno">じっくり質問 ${jkIdx+1} / ${jkQ.length}<span style="opacity:.6"> ・ ${esc(JK_GROUPS[q.g][0])}</span></p>
+        <p class="qno">${qnoHTML("じっくり質問 ・ " + JK_GROUPS[q.g][0])}</p>
         ${say?`<p class="aside">${esc(say)}</p>`:""}
         ${lead?`<p class="aside">${esc(lead)}</p>`:""}
         <p class="voice">${esc(q.q)}</p>
