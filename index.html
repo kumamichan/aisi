@@ -2320,12 +2320,12 @@ const TALK = [
     O("目や首・肩の疲れ", "疲れにも効くスパがあるよ。", {set:{d_spa_eye:1}, ask:"ヘッドスパ：目・首・肩の疲れ"})]},
 
   {id:"m_set", md:"set", pri:10, q:"ヘアセットは、どんなときのため？", opts:[
-    O("結婚式・二次会のお呼ばれ", "お祝いの日だね。きちんと感と華やかさ、両方そろえよう。", {ask:"ヘアセットの目的：結婚式・二次会"}),
-    O("コンサート・推し活", "推しに会う日だね！崩れにくくて、かわいいセットにしよう。", {ask:"ヘアセットの目的：コンサート・推し活"}),
-    O("デート", "特別な日だね。自然にかわいく見えるセットがいいね。", {ask:"ヘアセットの目的：デート"}),
-    O("成人式・卒業式", "一生に一度の日だね。着物や袴に合わせたセットができるお店を選ぶ。", {ask:"ヘアセットの目的：成人式・卒業式"}),
-    O("撮影・イベント・パーティー", "写真に残る日だね。仕上がりの持ちもちゃんと見ておく。", {ask:"ヘアセットの目的：撮影・イベント・パーティー"}),
-    O("その他・まだ決めていない", "了解。お店で相談しながら決めよう。", {ask:"ヘアセットの目的：その他"})]},
+    O("結婚式・二次会のお呼ばれ", "お祝いの日だね。きちんと感と華やかさ、両方そろえよう。", {ill:"set_wedding", ask:"ヘアセットの目的：結婚式・二次会"}),
+    O("コンサート・推し活", "推しに会う日だね！崩れにくくて、かわいいセットにしよう。", {ill:"set_live", ask:"ヘアセットの目的：コンサート・推し活"}),
+    O("デート", "特別な日だね。自然にかわいく見えるセットがいいね。", {ill:"set_date", ask:"ヘアセットの目的：デート"}),
+    O("成人式・卒業式", "一生に一度の日だね。着物や袴に合わせたセットができるお店を選ぶ。", {ill:"set_ceremony", ask:"ヘアセットの目的：成人式・卒業式"}),
+    O("撮影・イベント・パーティー", "写真に残る日だね。仕上がりの持ちもちゃんと見ておく。", {ill:"set_event", ask:"ヘアセットの目的：撮影・イベント・パーティー"}),
+    O("その他・まだ決めていない", "了解。お店で相談しながら決めよう。", {ill:"set_other", ask:"ヘアセットの目的：その他"})]},
 
   /* ===== 美容師には言いにくい本音（予約が決まったら、お店にそっと伝える） ===== */
   {id:"t_leave", pri:9, lead:"ここからは、美容師さんには直接言いにくいこと。俺が先に聞いて、予約が決まったらお店にそっと伝えておくね。", q:"前の美容室に行かなくなった理由に、いちばん近いのは？", opts:[
@@ -2657,6 +2657,8 @@ function illFor(k){
   const suf = i == null ? "" : (m ? ILL_LEN_M : ILL_LEN_F)[i] || "";
   return suf ? k + "_" + suf : k;
 }
+/* ヘアセットのイラストは女性の絵なので、メンズのときは文字だけにする */
+function hasIll(o){ return !!o.need.ill && !(/^set_/.test(o.need.ill) && mensOn()); }
 const MD_ORDER = ["cut","color","perm","straight","treat","spa","set"];
 function mdQueue(){
   if (bizTheme(S.theme)) return [];
@@ -2812,7 +2814,7 @@ function renderTalk(){
         ${lead?`<p class="aside">${esc(lead)}</p>`:""}
         <p class="voice">${esc(bz(t.q))}</p>
       </div>
-      <div class="choices ${t.opts.some(o=>o.need.ill)?"illgrid":""}">${t.opts.map((o,i)=>o.need.only && o.need.only !== (mensOn() ? "m" : "f") ? "" : `<button class="choice ${o.need.ill?"ill":""}" type="button" data-t="${i}">${o.need.ill?`<span class="illimg">${ILL(illFor(o.need.ill))}</span>`:""}<span>${esc(o.label)}</span></button>`).join("")}</div>
+      <div class="choices ${t.opts.some(hasIll)?"illgrid":""}">${t.opts.map((o,i)=>o.need.only && o.need.only !== (mensOn() ? "m" : "f") ? "" : `<button class="choice ${hasIll(o)?"ill":""}" type="button" data-t="${i}">${hasIll(o)?`<span class="illimg">${ILL(illFor(o.need.ill))}</span>`:""}<span>${esc(o.label)}</span></button>`).join("")}</div>
       ${OK_ROW}
       <button class="back" type="button" id="backBtn">← 前の質問に戻る</button>
       ${talkIdx===0?`<p class="note">答えた内容は、合う担当者を選ぶためと、予約が決まったあとにお店へ伝えるためだけに使います。</p>`:""}
@@ -2980,7 +2982,7 @@ function photosOf(s){
   if ((s.photos||[]).filter(Boolean).length) return s.photos.filter(Boolean);
   if (!s.sample) return [];
   const h = hashOf(s.id);
-  return ["img/sample/ex"+(h%3+1)+".svg", "img/sample/in"+(h%3+1)+".svg", "img/sample/in"+((h+1)%3+1)+".svg"];
+  return ["img/sample/ex"+(h%3+1)+".jpg", "img/sample/in"+(h%3+1)+".jpg", "img/sample/in"+((h+1)%3+1)+".jpg"];
 }
 function faceOf(st, s){
   if (st.photo) return st.photo;
