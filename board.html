@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>ぴたリスト 予約ボード</title>
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* Layout: 上にお店の名前と要対応の数、タブ（要対応・今日・明日・今週・すべて）と担当者の絞り込み。下に予約カードを日時順に並べる。
    受付のiPad・パソコンで開きっぱなしにする前提で、1分ごとに自動で更新 */
 :root{
-  --night:#141a26; --night-2:#1e2738; --paper:#f3f1ec; --card:#fbfaf7; --ink:#1b2130; --ink-soft:#5a6274;
-  --line:#ddd8cd; --accent:#d9b77a; --accent-ink:#2a2112; --ok:#2e8b57; --warn:#b23b2a; --wait:#c07a12; --info:#3d6fb6;
+  --night:#1f2328; --night-2:#1f2328; --paper:#f5f6f8; --card:#f5f6f8; --ink:#1f2328; --ink-soft:#5f6670;
+  --line:#e3e6ea; --accent:#ff729d; --accent-ink:#1f2328; --ok:#005afa; --warn:#d63f6f; --wait:#d63f6f; --info:#005afa;
   --font-voice:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
   --font-ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
 }
@@ -25,15 +26,15 @@ header{background:var(--night);color:var(--paper);padding:16px max(16px,env(safe
 .logo{font-family:var(--font-voice);letter-spacing:.1em;font-size:1.1rem}
 .logo small{font-family:var(--font-ui);letter-spacing:.1em;font-size:.68rem;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 6px;margin-left:8px;vertical-align:2px}
 h1{margin:0;font-family:var(--font-voice);font-size:1.3rem}
-.upd{font-size:.75rem;color:#aab2c2;display:flex;gap:8px;align-items:center}
+.upd{font-size:.75rem;color:#b9bfc7;display:flex;gap:8px;align-items:center}
 .upd button{font:inherit;font-size:.75rem;background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;cursor:pointer}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab{font:inherit;font-size:.86rem;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--paper);border-radius:999px;padding:6px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .tab .n{font-size:.72rem;background:rgba(255,255,255,.15);border-radius:999px;padding:0 7px}
-.tab.on .n{background:rgba(0,0,0,.12)}
+.tab.on .n{background:rgba(31,35,40,.12)}
 .tab.alert .n{background:var(--warn);color:#fff}
-.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:#c9ced8}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:#e3e6ea}
 .filters select{font:inherit;font-size:.86rem;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:var(--night-2);color:var(--paper);padding:5px 8px}
 main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 60px;display:grid;gap:14px}
 .day{font-weight:700;font-size:.9rem;color:var(--ink-soft);margin:8px 0 -4px;letter-spacing:.06em}
@@ -55,30 +56,35 @@ main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 .wishes{display:grid;gap:4px;font-size:.86rem}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .btn{font:inherit;font-size:.82rem;border-radius:6px;border:1px solid var(--night-2);background:var(--night-2);color:#fff;padding:7px 12px;font-weight:700;cursor:pointer}
-.btn.sub{background:#fff;color:var(--ink);border-color:#cfc9bd;font-weight:500}
+.btn.sub{background:#fff;color:var(--ink);border-color:#b9bfc7;font-weight:500}
 .btn.ok{background:var(--ok);border-color:var(--ok)}
 .btn.ng{background:#fff;color:var(--warn);border-color:var(--warn)}
 .btn.arm{background:var(--warn);border-color:var(--warn);color:#fff}
 .btn:disabled{opacity:.5;cursor:default}
 .prop{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-select.adj{font:inherit;font-size:.82rem;border:1px solid #cfc9bd;border-radius:6px;padding:6px 6px;background:#fff;margin-left:6px}
-.prop input{font:inherit;font-size:.86rem;border:1px solid #cfc9bd;border-radius:6px;padding:6px 8px}
+select.adj{font:inherit;font-size:.82rem;border:1px solid #b9bfc7;border-radius:6px;padding:6px 6px;background:#fff;margin-left:6px}
+.prop input{font:inherit;font-size:.86rem;border:1px solid #b9bfc7;border-radius:6px;padding:6px 8px}
 .res{font-size:.82rem;margin:0}
 .res.ok{color:var(--ok)}.res.err{color:var(--warn)}
-.sv{font-size:.82rem;background:#f6efe1;border-radius:6px;padding:6px 10px;color:#6b5320}
+.sv{font-size:.82rem;background:#f5f6f8;border-radius:6px;padding:6px 10px;color:#d63f6f}
 .empty{text-align:center;color:var(--ink-soft);padding:40px 10px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
 .center{text-align:center;padding:60px 16px;color:var(--ink-soft)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (max-width:420px){.list{grid-template-columns:minmax(0,1fr)}}
-.about{margin-top:8px;font-size:.85rem;display:grid;gap:2px;background:#f3efe6;border-radius:8px;padding:8px 10px}.about b{font-size:.8rem;color:#5a4318}
+.about{margin-top:8px;font-size:.85rem;display:grid;gap:2px;background:#f5f6f8;border-radius:8px;padding:8px 10px}.about b{font-size:.8rem;color:#d63f6f}
 .imgs{margin-top:8px;font-size:.85rem}.imgs div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.imgs img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+
+/* ===== 清潔感テーマ（12/24〜）：黒（#1F2328）×薄いグレー。ボタンはロゴの青 ===== */
+:root{--night:#1f2328;--night-2:#2b3036;--paper:#f5f6f8;--card:#ffffff;--ink:#1f2328;--ink-soft:#5f6670;--line:#e3e6ea;--accent:#005afa;--accent-ink:#ffffff}
+header .logo small,.logo small{color:#ff9fbd!important;border-color:#ff9fbd!important}
+section,.card{border-color:#e3e6ea}
 </style>
 <script src="js/bx.js"></script>
 </head>
 <body>
 <header><div class="hin">
   <div class="top">
-    <div><div class="logo">ぴたリスト<small>予約ボード</small></div><h1 id="title">読み込み中…</h1></div>
+    <div><div class="logo"><img src="img/logo_mark.png" alt="" style="height:1.45em;width:auto;vertical-align:middle;margin-right:.35em">ぴたリスト<small>予約ボード</small></div><h1 id="title">読み込み中…</h1></div>
     <div class="upd"><span id="upd"></span><button type="button" id="reload">今すぐ更新</button></div>
   </div>
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -160,17 +166,17 @@ function card(q){
   const when = q.state === ST.OK || q.state === ST.VISIT ? (q.when || fmt(q.at)) : q.state === ST.ASK ? ((q.offers||[]).length > 1 ? q.offers.map(fmt).join("／") : fmt(q.prop)) + "（お客様の確認待ち）" : (q.rough||[]).length ? "希望：" + q.rough[0].replace(/^[^：]+：/, "") : "第1希望 " + fmt(q.wishes[0]);
   let acts = "";
   if (q.state === ST.WAIT || q.state === ST.NOREPLY) {
-    acts = `${(q.rough||[]).length ? `<div class="wishes"><b>お客さまの希望（ざっくり）</b>${q.rough.map(l => `<span>${esc(l)}</span>`).join("")}<small style="color:#5a6274">受けられる時間を下で選んで「この日時を提案」を押すと、お客さまが確定できます（LINEの予約カードなら3つまで出せます）。</small></div>` : ""}<div class="wishes">${q.wishes.map((w, i) => `<div class="acts"><button type="button" class="btn ok" data-act="ok" data-n="${i+1}" data-rid="${esc(q.rid)}" data-w="${esc(w)}">第${i+1}希望 ${esc(fmt(w))} でOK</button>
+    acts = `${(q.rough||[]).length ? `<div class="wishes"><b>お客さまの希望（ざっくり）</b>${q.rough.map(l => `<span>${esc(l)}</span>`).join("")}<small style="color:#5f6670">受けられる時間を下で選んで「この日時を提案」を押すと、お客さまが確定できます（LINEの予約カードなら3つまで出せます）。</small></div>` : ""}<div class="wishes">${q.wishes.map((w, i) => `<div class="acts"><button type="button" class="btn ok" data-act="ok" data-n="${i+1}" data-rid="${esc(q.rid)}" data-w="${esc(w)}">第${i+1}希望 ${esc(fmt(w))} でOK</button>
         <select class="adj" data-adj="${esc(q.rid)}-${i+1}" aria-label="第${i+1}希望の時間の調整">${ADJ.map(([m,l])=>`<option value="${m}">${esc(l)}${m ? "（" + esc(hm(shiftIso(w, m))) + "）" : ""}</option>`).join("")}</select></div>`).join("")}</div>
       <div class="prop"><input type="datetime-local" step="1800" aria-label="別の日時" data-dt="${esc(q.rid)}"><button type="button" class="btn sub" data-act="prop" data-rid="${esc(q.rid)}">この日時を提案</button></div>
       <div class="acts"><button type="button" class="btn ng" data-act="ng" data-rid="${esc(q.rid)}">受けられない</button></div>`;
   } else if (q.state === ST.OK) {
     acts = `<div class="acts"><button type="button" class="btn ok" data-act="visit" data-rid="${esc(q.rid)}">来店した</button><button type="button" class="btn sub" data-act="cancel" data-rid="${esc(q.rid)}">前々日までにキャンセルの連絡があった</button><button type="button" class="btn sub" data-act="late" data-rid="${esc(q.rid)}">前日・当日にキャンセルの連絡があった</button><button type="button" class="btn ng" data-act="noshow" data-rid="${esc(q.rid)}">連絡なしで来なかった</button></div>
-      <small style="color:#5a6274;display:block;margin-top:4px">前日・当日のキャンセルはお客さまにイエローカード（3枚で利用停止）、連絡なしは1回で利用停止（3日間はお客さまの事情を確認）になります。</small>`;
+      <small style="color:#5f6670;display:block;margin-top:4px">前日・当日のキャンセルはお客さまにイエローカード（3枚で利用停止）、連絡なしは1回で利用停止（3日間はお客さまの事情を確認）になります。</small>`;
   }
   return `<article class="card ${cls}">
     <div class="c-h"><span class="when">${esc(when)}</span><span class="pill ${pill}">${esc(q.state)}</span></div>
-    <div class="who">${q.hidden ? `<b>受付 ${esc(q.rid)}</b><small style="color:#5a6274">お名前・電話番号は確定後に表示</small>` : `<b>${esc(q.name)} 様</b>`}${q.tel ? `<a href="tel:${esc(q.tel.replace(/[^\d+]/g, ""))}">${esc(q.tel)}</a>` : ""}</div>
+    <div class="who">${q.hidden ? `<b>受付 ${esc(q.rid)}</b><small style="color:#5f6670">お名前・電話番号は確定後に表示</small>` : `<b>${esc(q.name)} 様</b>`}${q.tel ? `<a href="tel:${esc(q.tel.replace(/[^\d+]/g, ""))}">${esc(q.tel)}</a>` : ""}</div>
     <div class="meta">
       <span>担当：<b>${esc(q.staff || "おまかせ")}</b>${q.staff ? (q.omakase ? "（埋まっていればおまかせOK）" : "（指名のみ）") : ""}</span>
       ${q.menu ? `<span>メニュー：<b>${esc(q.menu)}</b>${q.price ? " " + esc(q.price) : ""}</span>` : ""}

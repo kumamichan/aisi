@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ぴたリスト サロンコネクトサービス｜ご紹介</title>
+<link rel="icon" type="image/png" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="SNSを頑張らなくても、プロフィールを書くだけで「あなたに会いたい」お客様が来店する。サロンコネクトサービスぴたリストのご紹介です。">
 <meta property="og:title" content="ぴたリスト サロンコネクトサービス｜ご紹介">
 <meta property="og:description" content="SNSを頑張らなくても、プロフィールを書くだけで「あなたに会いたい」お客様が来店する。サロンコネクトサービスぴたリストのご紹介です。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kumamichan.github.io/aisi/about/">
-<meta property="og:image" content="https://kumamichan.github.io/aisi/img/ogp.jpg">
+<meta property="og:image" content="https://kumamichan.github.io/aisi/img/ogp.jpg?v=20261224b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,8 +19,8 @@
 <style>
 /* Layout: スライド「ご紹介資料」と同じ順番の1枚LP。暗い章と明るい章を交互に、キーワードは大きく色を変える */
 :root{
-  --night:#2f5e53; --night-2:#3a6d61; --paper:#f4f9f2; --sand:#e4f0e3; --card:#fcfdfa; --ink:#2d3d38; --soft:#56685f; --mist:#d4e8de;
-  --line:#d5e6d4; --gold:#f0c36a; --gold-hi:#f6d48a; --gold-ink:#a8742a; --accent:#e07a5f; --mark:#fbd9c6; --line-green:#06c755;
+  --night:#0047c7; --night-2:#0047c7; --paper:#f5f6f8; --sand:#f5f6f8; --card:#ffffff; --ink:#1f2328; --soft:#5f6670; --mist:#e3e6ea;
+  --line:#e3e6ea; --gold:#ff729d; --gold-hi:#ff729d; --gold-ink:#d63f6f; --accent:#ff729d; --mark:#e3e6ea; --line-green:#06c755;
   --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
   --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
@@ -44,9 +45,9 @@ section{padding:clamp(64px,9vw,120px) 0}
 .lead{color:var(--soft);font-size:1.02rem;max-width:760px;margin:22px 0 0}
 .dark .lead{color:var(--mist)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
-.shot{justify-self:center;width:min(340px,100%);filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+.shot{justify-self:center;width:min(340px,100%);filter:drop-shadow(0 24px 40px rgba(31,35,40,.28))}
 .shots2{display:grid;grid-template-columns:1fr 1fr;gap:16px;justify-self:center;width:min(640px,100%)}
-.shots2 img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+.shots2 img{filter:drop-shadow(0 18px 30px rgba(31,35,40,.25))}
 .cap{font-size:.78rem;color:var(--soft);text-align:center;margin-top:8px}
 .dark .cap{color:var(--mist)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
@@ -60,14 +61,14 @@ section{padding:clamp(64px,9vw,120px) 0}
 .ic{width:46px;height:46px;flex:none}
 .row{display:flex;gap:16px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 26px;transition:transform .2s}
-.btn.gold{background:var(--gold);color:#241b0c}
+.btn.gold{background:var(--gold);color:#1f2328}
 .btn.ghost{border:1.5px solid var(--gold);color:var(--paper)}
 .btn.line{background:var(--line-green);color:#fff}
 @media (hover:hover){.btn:hover{transform:translateY(-2px)}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* hero */
-.hero{background:radial-gradient(circle at 78% 40%,#4f8a7b 0%,var(--night) 62%);color:var(--paper);padding:clamp(56px,8vw,96px) 0;overflow:hidden}
+.hero{background:radial-gradient(circle at 78% 40%,#1f2328 0%,var(--night) 62%);color:var(--paper);padding:clamp(56px,8vw,96px) 0;overflow:hidden}
 .hero .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr)}
 .hero .en{font-size:.82rem;letter-spacing:.3em;color:var(--gold);font-weight:700;margin:0}
 @media (max-width:520px){.hero .en{font-size:.72rem;letter-spacing:.14em}}
@@ -111,7 +112,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:8px;align-content:start}
 .plan.best{background:var(--night-2);border-color:var(--night-2);color:var(--paper)}
-.plan .badge{justify-self:start;background:var(--gold);color:#241b0c;border-radius:999px;padding:3px 14px;font-size:.8rem;font-weight:700}
+.plan .badge{justify-self:start;background:var(--gold);color:#1f2328;border-radius:999px;padding:3px 14px;font-size:.8rem;font-weight:700}
 .plan h3{margin:0;font-size:1.15rem}
 .plan .p{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1.1}
 .plan .p small{font-size:1rem;color:var(--soft)}
@@ -126,8 +127,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .limit p{margin:0;color:var(--mist);flex:1;min-width:240px}
 
 /* future */
-.road{margin-top:30px;border-top:1px solid #cfc8b8}
-.road div{display:flex;gap:22px;align-items:baseline;padding:18px 0;border-bottom:1px solid #cfc8b8}
+.road{margin-top:30px;border-top:1px solid #b9bfc7}
+.road div{display:flex;gap:22px;align-items:baseline;padding:18px 0;border-bottom:1px solid #b9bfc7}
 .road .k{font-family:var(--display);font-weight:800;color:var(--gold-ink);font-size:1.4rem;min-width:84px}
 .contact{background:var(--night-2);color:var(--paper);border-radius:20px;padding:28px;margin-top:34px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .contact p{margin:0}
@@ -152,87 +153,90 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 }
 
 /* 初回キャンペーン */
-.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #c9a35c;border-radius:14px;background:#fffaf0;color:#2d3d38}
-.camp .badge{position:absolute;top:-13px;left:18px;background:#c9a35c;color:#241b0c;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #ff729d;border-radius:14px;background:#f5f6f8;color:#1f2328}
+.camp .badge{position:absolute;top:-13px;left:18px;background:#ff729d;color:#1f2328;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 12px;white-space:nowrap}
 .camp h3{margin:2px 0 10px;font-size:clamp(1.3rem,4.6vw,1.7rem);line-height:1.4}
-.camp h3 em{font-style:normal;color:#9a5a24}
+.camp h3 em{font-style:normal;color:#d63f6f}
 .camp ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.92rem;line-height:1.7}
-.camp .ex{margin:12px 0 0;padding:10px 12px;background:#f3ead8;border-radius:8px;font-size:.86rem}
-.camp .fine{margin:10px 0 0;font-size:.78rem;color:#5a6274;line-height:1.7}
+.camp .ex{margin:12px 0 0;padding:10px 12px;background:#e3e6ea;border-radius:8px;font-size:.86rem}
+.camp .fine{margin:10px 0 0;font-size:.78rem;color:#5f6670;line-height:1.7}
 </style>
 <style>
 /* ===== アプリ体験の案内（帯・右下ボタン・モーダル） ===== */
-.tr-band{background:linear-gradient(135deg,#3a6d61,#4a8374);color:#2d3d38;padding:clamp(40px,6vw,64px) 0}
+.tr-band{background:linear-gradient(135deg,#1f2328,#1f2328);color:#1f2328;padding:clamp(40px,6vw,64px) 0}
 .tr-in{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(20px,4vw,48px);align-items:center}
-.tr-k{font-size:.78rem;font-weight:700;letter-spacing:.24em;color:#4d6159;margin:0 0 10px}
+.tr-k{font-size:.78rem;font-weight:700;letter-spacing:.24em;color:#5f6670;margin:0 0 10px}
 .tr-h{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.4;margin:0;word-break:keep-all;overflow-wrap:anywhere}
-.tr-h em{font-style:normal;color:#4d6159}
-.tr-p{color:#4d6159;margin:14px 0 0;line-height:1.8}
+.tr-h em{font-style:normal;color:#5f6670}
+.tr-p{color:#5f6670;margin:14px 0 0;line-height:1.8}
 .tr-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.tr-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:15px 28px;background:#f0c36a;color:#241b0c;box-shadow:0 10px 24px rgba(240,195,106,.35);transition:transform .2s}
-.tr-btn.sub{background:transparent;color:#2d3d38;border:1.5px solid #f0c36a;box-shadow:none;padding:13px 22px}
+.tr-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:15px 28px;background:#ff729d;color:#1f2328;box-shadow:0 10px 24px rgba(255,114,157,.35);transition:transform .2s}
+.tr-btn.sub{background:transparent;color:#1f2328;border:1.5px solid #ff729d;box-shadow:none;padding:13px 22px}
 @media (hover:hover){.tr-btn:hover{transform:translateY(-2px)}}
 .tr-btn svg{width:20px;height:20px;flex:none}
-.tr-phone{justify-self:center;width:min(230px,100%);border-radius:28px;background:#0c111c;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.4);cursor:pointer;position:relative;border:0}
+.tr-phone{justify-self:center;width:min(230px,100%);border-radius:28px;background:#1f2328;padding:8px;box-shadow:0 20px 40px rgba(31,35,40,.4);cursor:pointer;position:relative;border:0}
 .tr-phone img{border-radius:22px;width:100%;height:330px;object-fit:cover;object-position:top;display:block}
-.tr-phone span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#f0c36a;color:#241b0c;font-weight:700;font-size:.82rem;border-radius:999px;padding:6px 14px;white-space:nowrap}
-.tr-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:.92rem;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 12px;background:#2f5e53;color:#2d3d38;box-shadow:0 12px 28px rgba(0,0,0,.35);border:1.5px solid #f0c36a;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.tr-phone span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#ff729d;color:#1f2328;font-weight:700;font-size:.82rem;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.tr-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:.92rem;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 12px;background:#1f2328;color:#1f2328;box-shadow:0 12px 28px rgba(31,35,40,.35);border:1.5px solid #ff729d;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
 .tr-fab.on{opacity:1;transform:none;pointer-events:auto}
-.tr-fab i{width:34px;height:34px;border-radius:50%;background:#f0c36a url("../img/chara/poro_open.webp") center 8%/180% no-repeat;flex:none;position:relative}
-.tr-fab i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #f0c36a;animation:trpulse 2s infinite}
+.tr-fab i{width:34px;height:34px;border-radius:50%;background:#ff729d url("../img/chara/poro_open.webp") center 8%/180% no-repeat;flex:none;position:relative}
+.tr-fab i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff729d;animation:trpulse 2s infinite}
 @keyframes trpulse{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.4)}}
-.tr-ov{position:fixed;inset:0;z-index:60;background:rgba(10,14,22,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.tr-ov{position:fixed;inset:0;z-index:60;background:rgba(31,35,40,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
 .tr-ov.on{display:flex}
-.tr-md{background:#f4f9f2;color:#2d3d38;border-radius:22px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.tr-top{background:#2f5e53;color:#2d3d38;padding:24px 26px 22px;display:flex;gap:16px;align-items:center}
-.tr-top img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#3a6d61;flex:none}
+.tr-md{background:#f5f6f8;color:#1f2328;border-radius:22px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 30px 60px rgba(31,35,40,.4)}
+.tr-top{background:#1f2328;color:#1f2328;padding:24px 26px 22px;display:flex;gap:16px;align-items:center}
+.tr-top img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#1f2328;flex:none}
 .tr-top b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:1.3rem;line-height:1.4}
-.tr-top small{color:#4d6159}
-.tr-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#2d3d38;font-size:1.3rem;cursor:pointer}
+.tr-top small{color:#5f6670}
+.tr-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#1f2328;font-size:1.3rem;cursor:pointer}
 .tr-body{padding:22px 26px 26px;display:grid;gap:18px}
 .tr-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tr-steps div{background:#fcfdfa;border:1px solid #d5e6d4;border-radius:14px;padding:14px}
-.tr-steps b{display:block;font-family:"Zen Maru Gothic",sans-serif;color:#e07a5f;font-size:1.3rem}
+.tr-steps div{background:#ffffff;border:1px solid #e3e6ea;border-radius:14px;padding:14px}
+.tr-steps b{display:block;font-family:"Zen Maru Gothic",sans-serif;color:#ff729d;font-size:1.3rem}
 .tr-steps span{font-size:.88rem;line-height:1.6;display:block}
-.tr-go{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fcfdfa;border:1px solid #d5e6d4;border-radius:16px;padding:16px}
+.tr-go{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#ffffff;border:1px solid #e3e6ea;border-radius:16px;padding:16px}
 .tr-go img{width:140px;height:140px;border-radius:8px}
 .tr-go p{margin:0 0 12px;font-size:.92rem;line-height:1.7}
-.tr-note{background:#fbeee4;border-radius:12px;padding:12px 14px;font-size:.84rem;line-height:1.7;color:#5a3a24}
+.tr-note{background:#f5f6f8;border-radius:12px;padding:12px 14px;font-size:.84rem;line-height:1.7;color:#d63f6f}
 .tr-more{font-size:.86rem;text-align:center}
-.tr-more a{color:#a8742a}
+.tr-more a{color:#d63f6f}
 @media (max-width:760px){.tr-in{grid-template-columns:1fr}.tr-phone{display:none}.tr-steps{grid-template-columns:1fr}.tr-go{grid-template-columns:1fr}.tr-go img{display:none}.tr-fab span{display:none}.tr-fab{padding:10px}.tr-pc{display:none}.tr-top b{font-size:1.08rem}.tr-top{padding-right:56px}}
 @media (prefers-reduced-motion:reduce){.tr-fab i::after{animation:none}}
 
 /* 初回キャンペーン */
-.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #c9a35c;border-radius:14px;background:#fffaf0;color:#2d3d38}
-.camp .badge{position:absolute;top:-13px;left:18px;background:#c9a35c;color:#241b0c;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.camp{position:relative;margin:22px 0 8px;padding:26px 22px 20px;border:2px solid #ff729d;border-radius:14px;background:#f5f6f8;color:#1f2328}
+.camp .badge{position:absolute;top:-13px;left:18px;background:#ff729d;color:#1f2328;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 12px;white-space:nowrap}
 .camp h3{margin:2px 0 10px;font-size:clamp(1.3rem,4.6vw,1.7rem);line-height:1.4}
-.camp h3 em{font-style:normal;color:#9a5a24}
+.camp h3 em{font-style:normal;color:#d63f6f}
 .camp ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.92rem;line-height:1.7}
-.camp .ex{margin:12px 0 0;padding:10px 12px;background:#f3ead8;border-radius:8px;font-size:.86rem}
-.camp .fine{margin:10px 0 0;font-size:.78rem;color:#5a6274;line-height:1.7}
+.camp .ex{margin:12px 0 0;padding:10px 12px;background:#e3e6ea;border-radius:8px;font-size:.86rem}
+.camp .fine{margin:10px 0 0;font-size:.78rem;color:#5f6670;line-height:1.7}
 </style>
 <script src="../js/bx.js"></script>
 <style>
 /* 相談から掲載までの流れ（相談→プラン決定→申し込み確定→登録→掲載開始） */
 .ptflow{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;counter-reset:pf}
 .ptflow li{counter-increment:pf;flex:1 1 110px;min-width:96px;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 10px;font-size:.8rem;line-height:1.5;position:relative;background:rgba(255,255,255,.06)}
-.ptflow li::before{content:counter(pf);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold, #d8b26a);color:#1b1d24;font-weight:700;font-size:.72rem;margin-right:6px}
+.ptflow li::before{content:counter(pf);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold, #ff729d);color:#1f2328;font-weight:700;font-size:.72rem;margin-right:6px}
 .ptflow li b{font-size:.88rem}
 .ptflow li small{display:block;opacity:.8;margin-top:2px}
 
 /* ===== ぽろ（雪どけの森）配色：やわらかいミント×空色、丸ゴシック ===== */
-:root{--night:#dcefe5;--night-2:#ffffff;--night-3:#eef7f1}
+:root{--night:#f5f6f8;--night-2:#ffffff;--night-3:#f5f6f8}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
-.dark,.hero,.card.ink,.chip,.band,.plan.best,.limit,.contact,footer,.tr-band,.tr-top,.tr-md{--paper:#2d3d38;--mist:#5c6f66;--gold:#c27c1e;--gold-hi:#d99032;--steel:#5d8fa0;color:#2d3d38}
-.card.ink,.chip,.band,.plan.best,.limit,.contact{background:#fff;box-shadow:0 10px 28px rgba(63,116,102,.10);border-color:#d5e6d4}
-.dark,.hero,footer,.tr-band{background:linear-gradient(160deg,#e6f5ec 0%,#d7eef0 100%)!important}
-.hero{background:radial-gradient(circle at 76% 40%,#ffffff 0%,#e9f6ee 42%,#d6edef 100%)!important}
-footer{color:#5c6f66!important}
-.tr-top{background:#e6f5ec!important;color:#2d3d38!important}
+.dark,.hero,.card.ink,.chip,.band,.plan.best,.limit,.contact,footer,.tr-band,.tr-top,.tr-md{--paper:#1f2328;--mist:#5f6670;--gold:#d63f6f;--gold-hi:#ff729d;--steel:#005afa;color:#1f2328}
+.card.ink,.chip,.band,.plan.best,.limit,.contact{background:#fff;box-shadow:0 10px 28px rgba(31,35,40,.10);border-color:#e3e6ea}
+.dark,.hero,footer,.tr-band{background:linear-gradient(160deg,#f5f6f8 0%,#e3e6ea 100%)!important}
+.hero{background:radial-gradient(circle at 76% 40%,#ffffff 0%,#f5f6f8 42%,#e3e6ea 100%)!important}
+footer{color:#5f6670!important}
+.tr-top{background:#f5f6f8!important;color:#1f2328!important}
 h1,h2,h3{letter-spacing:.02em}
 
-.btn.gold,.plan .badge{background:#f2c46d!important;color:#3d2c10!important;box-shadow:0 8px 20px rgba(214,160,60,.28)}
+.btn.gold,.plan .badge{background:#ff729d!important;color:#1f2328!important;box-shadow:0 8px 20px rgba(255,114,157,.28)}
+
+/* ===== 清潔感テーマ（12/24〜）：背景は薄いグレーと白、文字はほぼ黒。濃い面は黒、ピンクは強調だけ ===== */
+:root{--navy:#1f2328}
 </style>
 </head>
 <body>
@@ -241,10 +245,10 @@ h1,h2,h3{letter-spacing:.02em}
 <header class="hero">
   <div class="wrap cols">
     <div>
-<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(217,183,122,.7);background:rgba(217,183,122,.14);color:#2d3d38;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#d9b77a;color:#241b0c;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
+<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,114,157,.7);background:rgba(255,114,157,.14);color:#1f2328;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#ff729d;color:#1f2328;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
       <p class="en">BEAUTY SALON CONNECT SERVICE</p>
       <h1>サロン<wbr>コネクトサービス</h1>
-      <p class="logo">ぴたリスト</p>
+      <p class="logo"><img src="../img/logo_mark.png" alt="" style="height:1.45em;width:auto;vertical-align:middle;margin-right:.35em">ぴたリスト</p>
       <hr>
       <p class="by">株式会社Indepe　熊谷 宗洋</p>
       <div class="cta">
@@ -261,7 +265,7 @@ h1,h2,h3{letter-spacing:.02em}
     <div>
       <p class="tr-k">TRY THE APP</p>
       <h2 class="tr-h">まずは、<em>お客様と同じ画面</em>で<br>触ってみてください。</h2>
-      <p class="tr-p">美容室マッチングアプリ「ぴたリスト」は、いま<b style="color:#4d6159">デモ体験版</b>として実際に動いています（2027年2月15日（月）サービス開始）。質問に答えて、3つのお店と担当スタッフが表示されるまでを、スマホでもパソコンでもすぐに体験できます。</p>
+      <p class="tr-p">美容室マッチングアプリ「ぴたリスト」は、いま<b style="color:#5f6670">デモ体験版</b>として実際に動いています（2027年2月15日（月）サービス開始）。質問に答えて、3つのお店と担当スタッフが表示されるまでを、スマホでもパソコンでもすぐに体験できます。</p>
       <div class="tr-btns"><button type="button" class="tr-btn" data-try><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>美容室マッチングアプリはこちら</button></div>
     </div>
     <button type="button" class="tr-phone" data-try aria-label="アプリの体験を開く"><img src="../img/intro_result.webp" alt="アプリの診断結果の画面"><span>タップして体験</span></button>
@@ -275,9 +279,9 @@ h1,h2,h3{letter-spacing:.02em}
     <p class="eyebrow">01　開発の背景</p>
     <h2 class="hl"><span class="s">美容師の</span><span class="b">「自分を伝える手段」<wbr>が、</span><span class="s">SNSの毎日更新に偏り、</span><span class="s" style="margin-top:6px"><span class="mk">個人の負担がとてつもなく大きくなっています。</span></span></h2>
     <div class="grid3">
-      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#3a6d61"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#e4f0e3"/><circle cx="60" cy="105" r="3" fill="#f0c36a"/><path d="M50 52h20M50 62h12" stroke="#b9b2a4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/></svg><div><h3>まったく更新していない</h3><p>技術や人柄が伝わらず、新しい出会いが生まれない</p></div></div>
-      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#3a6d61"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#e4f0e3"/><circle cx="60" cy="105" r="3" fill="#f0c36a"/><path d="M60 72c-10-7-14-12-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 5-4 10-14 17z" fill="none" stroke="#b9b2a4" stroke-width="3"/><path d="M98 34v24M90 50l8 8 8-8" fill="none" stroke="#e07a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>中途半端に更新している</h3><p>見られず反応がなく、モチベーションが下がる</p></div></div>
-      <div class="card ink bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="16" width="52" height="98" rx="10" fill="#0f141e"/><rect x="34" y="28" width="40" height="72" rx="4" fill="#e4f0e3"/><rect x="40" y="36" width="28" height="18" rx="3" fill="#f0c36a"/><rect x="40" y="60" width="28" height="18" rx="3" fill="#f0c36a"/><rect x="40" y="84" width="20" height="8" rx="2" fill="#f0c36a"/><path d="M104 10a16 16 0 1 0 10 26a13 13 0 0 1-10-26z" fill="#f6d48a"/></svg><div><h3>毎日更新している</h3><p>営業後、寝る間を惜しんで投稿・ストーリー更新</p></div></div>
+      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#0047c7"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#f5f6f8"/><circle cx="60" cy="105" r="3" fill="#ff729d"/><path d="M50 52h20M50 62h12" stroke="#b9bfc7" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/></svg><div><h3>まったく更新していない</h3><p>技術や人柄が伝わらず、新しい出会いが生まれない</p></div></div>
+      <div class="card bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="10" fill="#0047c7"/><rect x="40" y="20" width="40" height="78" rx="4" fill="#f5f6f8"/><circle cx="60" cy="105" r="3" fill="#ff729d"/><path d="M60 72c-10-7-14-12-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 5-4 10-14 17z" fill="none" stroke="#b9bfc7" stroke-width="3"/><path d="M98 34v24M90 50l8 8 8-8" fill="none" stroke="#ff729d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>中途半端に更新している</h3><p>見られず反応がなく、モチベーションが下がる</p></div></div>
+      <div class="card ink bgc"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="16" width="52" height="98" rx="10" fill="#1f2328"/><rect x="34" y="28" width="40" height="72" rx="4" fill="#f5f6f8"/><rect x="40" y="36" width="28" height="18" rx="3" fill="#ff729d"/><rect x="40" y="60" width="28" height="18" rx="3" fill="#ff729d"/><rect x="40" y="84" width="20" height="8" rx="2" fill="#ff729d"/><path d="M104 10a16 16 0 1 0 10 26a13 13 0 0 1-10-26z" fill="#ff729d"/></svg><div><h3>毎日更新している</h3><p>営業後、寝る間を惜しんで投稿・ストーリー更新</p></div></div>
     </div>
   </div>
 </section>
@@ -329,7 +333,7 @@ h1,h2,h3{letter-spacing:.02em}
       <span class="x">×</span>
       <div class="card r"><h3>スタッフ個人の情報</h3><ul><li>出身地・趣味・考え方</li><li>得意な技術・得意なメニュー</li><li>推しのアイドル など</li></ul></div>
     </div>
-    <div class="band"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6d48a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><p style="margin:0"><b>お客様との共通点</b>があり、<b>やりたいメニュー</b>が得意。だから<b>「あなたに会いたい」お客様</b>が来店します。</p></div>
+    <div class="band"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ff729d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><p style="margin:0"><b>お客様との共通点</b>があり、<b>やりたいメニュー</b>が得意。だから<b>「あなたに会いたい」お客様</b>が来店します。</p></div>
   </div>
 </section>
 
@@ -357,10 +361,10 @@ h1,h2,h3{letter-spacing:.02em}
       <p class="eyebrow">02　お客様とのやり取り</p>
       <h2 class="hl"><span class="s">予約から来店後まで、</span><span class="b">すべてLINEで。</span></h2>
       <div style="display:grid;gap:12px;margin-top:30px">
-        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a8742a" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><p style="color:var(--ink)">メニュー・日時を選ぶだけで、予約リクエスト</p></div>
-        <div class="card ink row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6d48a" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="color:var(--paper)">お名前・電話番号は<b style="color:var(--gold-hi)">予約確定後だけ</b>お店へ</p></div>
-        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a8742a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="color:var(--ink)">前日のお知らせ、来店翌日のアンケートも自動</p></div>
-        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a8742a" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1.5"/></svg><p style="color:var(--ink)">LINE予約の特典：施術料金から500円引き</p></div>
+        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#d63f6f" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><p style="color:var(--ink)">メニュー・日時を選ぶだけで、予約リクエスト</p></div>
+        <div class="card ink row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ff729d" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="color:var(--paper)">お名前・電話番号は<b style="color:var(--gold-hi)">予約確定後だけ</b>お店へ</p></div>
+        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#d63f6f" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="color:var(--ink)">前日のお知らせ、来店翌日のアンケートも自動</p></div>
+        <div class="card row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#d63f6f" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1.5"/></svg><p style="color:var(--ink)">LINE予約の特典：施術料金から500円引き</p></div>
       </div>
     </div>
     <div><div class="shots2"><img src="../img/intro_line_c1.webp" alt="お客様用公式LINEの画面：メニューと日時を選び、お名前と電話番号を送る"><img src="../img/intro_line_c2.webp" alt="お客様用公式LINEの画面：お店の返事を受けて予約を確定し、翌日にアンケートが届く"></div><p class="cap">お客様用公式LINEの画面イメージ</p></div>
@@ -392,7 +396,7 @@ h1,h2,h3{letter-spacing:.02em}
   <div class="wrap rv">
     <p class="eyebrow">02　分析レポートプラン</p>
     <h2 class="hl"><span class="b">月1回の<wbr>分析レポート</span><span class="s">は、こんな形で届きます。</span></h2>
-    <a href="../img/intro_report.webp" target="_blank" rel="noopener" style="display:block"><img src="../img/intro_report.webp" alt="月次分析レポートの例：表示回数・閲覧・予約・確定・来店の数字、ファネル、選ばれた理由、満足度★4.7、また行きたい94%、改善提案" style="margin-top:34px;width:100%;filter:drop-shadow(0 18px 34px rgba(0,0,0,.16))"></a><p style="text-align:center;font-size:.8rem;color:#6a7080;margin:8px 0 0">タップで拡大して見られます</p>
+    <a href="../img/intro_report.webp" target="_blank" rel="noopener" style="display:block"><img src="../img/intro_report.webp" alt="月次分析レポートの例：表示回数・閲覧・予約・確定・来店の数字、ファネル、選ばれた理由、満足度★4.7、また行きたい94%、改善提案" style="margin-top:34px;width:100%;filter:drop-shadow(0 18px 34px rgba(31,35,40,.16))"></a><p style="text-align:center;font-size:.8rem;color:#5f6670;margin:8px 0 0">タップで拡大して見られます</p>
     <p class="cap">数値はサンプルです</p>
     <div class="grid4">
       <div class="card"><h3>どこで止まったか</h3><p>表示から来店までを数字で</p></div>

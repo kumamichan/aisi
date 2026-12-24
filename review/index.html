@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ぴたリスト｜診断の質問チェック（美容師さん向け）</title>
+<link rel="icon" type="image/png" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* 美容師さんが、診断の質問をプロの目でチェックするページ。1問ずつ表示（キャラクターなし） */
-:root{ --night:#141a26; --night2:#1e2738; --paper:#f3f1ec; --ink:#1b2130; --soft:#5a6274; --line:#ddd8cd; --accent:#d9b77a; --accent-ink:#3b2a08; --green:#06c755; --green-d:#05a647;
+:root{ --night:#1f2328; --night2:#1f2328; --paper:#f5f6f8; --ink:#1f2328; --soft:#5f6670; --line:#e3e6ea; --accent:#ff729d; --accent-ink:#1f2328; --green:#06c755; --green-d:#005afa;
   --voice:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif; --ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:radial-gradient(120% 80% at 50% 0%,#26314a 0%,var(--night) 70%);color:var(--paper);font-family:var(--ui);min-height:100vh;line-height:1.7}
+body{background:radial-gradient(120% 80% at 50% 0%,#1f2328 0%,var(--night) 70%);color:var(--paper);font-family:var(--ui);min-height:100vh;line-height:1.7}
 .wrap{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#b9c0cf}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#b9bfc7}
 .top b{font-family:var(--voice);font-size:1.05rem;color:var(--paper);letter-spacing:.06em}
 .bar{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:10px 0 2px}
 .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
-.prog{font-size:.78rem;color:#b9c0cf;display:flex;justify-content:space-between}
+.prog{font-size:.78rem;color:#b9bfc7;display:flex;justify-content:space-between}
 .stage{display:block;margin-top:16px}
-.aisi{width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);background:#0d121c}
+.aisi{width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);background:#1f2328}
 .aisi img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .bubble{background:var(--paper);color:var(--ink);border-radius:4px 16px 16px 16px;padding:14px 16px}
-.bubble .who{font-size:.7rem;letter-spacing:.2em;color:#8a6a2e;font-weight:700}
+.bubble .who{font-size:.7rem;letter-spacing:.2em;color:#d63f6f;font-weight:700}
 .voice{font-family:var(--voice);font-size:1.08rem;margin:4px 0 0}
 .qbox{margin:10px 0 0;background:#fff;border:2px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:1.05rem;font-weight:700;white-space:pre-line}
 .lead{font-size:.8rem;color:var(--soft);margin:8px 0 0}
@@ -32,15 +33,15 @@ body{background:radial-gradient(120% 80% at 50% 0%,#26314a 0%,var(--night) 70%);
 .opts li::before{content:"・"}
 .what{font-size:.76rem;color:var(--soft);margin-top:6px}
 .choices{display:grid;gap:10px;margin-top:16px}
-.choice{width:100%;background:rgba(243,241,236,.94);color:var(--ink);border:0;border-radius:8px;padding:14px 16px;font:inherit;font-size:1rem;font-weight:500;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer}
-.choice.picked{background:#fff;font-weight:700;box-shadow:0 0 0 3px var(--accent),0 3px 0 rgba(0,0,0,.25)}
-.choice.picked::before{content:"✓ ";color:#8a6a2e}
+.choice{width:100%;background:rgba(245,246,248,.94);color:var(--ink);border:0;border-radius:8px;padding:14px 16px;font:inherit;font-size:1rem;font-weight:500;text-align:center;box-shadow:0 3px 0 rgba(31,35,40,.25);cursor:pointer}
+.choice.picked{background:#fff;font-weight:700;box-shadow:0 0 0 3px var(--accent),0 3px 0 rgba(31,35,40,.25)}
+.choice.picked::before{content:"✓ ";color:#d63f6f}
 .choice.primary{background:var(--green);color:#fff;font-weight:700;box-shadow:0 3px 0 var(--green-d)}
 .choice[disabled]{opacity:.45;cursor:default}
 .choice:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .field{margin-top:14px}
 .field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px}
-.field small{display:block;color:#b9c0cf;font-weight:400;font-size:.76rem}
+.field small{display:block;color:#b9bfc7;font-weight:400;font-size:.76rem}
 input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.96);color:var(--ink)}
 textarea{min-height:96px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -48,13 +49,33 @@ textarea{min-height:96px;resize:vertical}
 .chip.on{background:var(--paper);color:var(--ink);font-weight:700;border-color:var(--paper)}
 .chip.on::before{content:"✓ "}
 .chip small{opacity:.75;margin-left:4px}
-.back{background:none;border:0;color:#9aa3b5;font:inherit;font-size:.85rem;margin-top:14px;cursor:pointer;padding:4px 0}
-.err{color:#ffb4a8;font-weight:700;font-size:.9rem;min-height:1.2em;margin:8px 0 0}
-.note{font-size:.78rem;color:#9aa3b5;margin-top:18px}
+.back{background:none;border:0;color:#b9bfc7;font:inherit;font-size:.85rem;margin-top:14px;cursor:pointer;padding:4px 0}
+.err{color:#e3e6ea;font-weight:700;font-size:.9rem;min-height:1.2em;margin:8px 0 0}
+.note{font-size:.78rem;color:#b9bfc7;margin-top:18px}
 .done{text-align:center}
 .secs{margin:12px 0 0;padding:0;list-style:none;text-align:left;font-size:.9rem}
 .secs li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+/* ===== 清潔感テーマ（12/24〜）：黒（#1F2328）×薄いグレー。ボタンはロゴの青 ===== */
+:root{--night:#1f2328;--night-2:#2b3036;--paper:#f5f6f8;--card:#ffffff;--ink:#1f2328;--ink-soft:#5f6670;--line:#e3e6ea;--accent:#005afa;--accent-ink:#ffffff}
+header .logo small,.logo small{color:#ff9fbd!important;border-color:#ff9fbd!important}
+section,.card{border-color:#e3e6ea}
+
+/* ===== 清潔感テーマ（12/24〜）明るい画面に ===== */
+body{background:#f5f6f8!important;color:#1f2328!important}
+.top,.prog,.field small,.note,.back,.opts,.what,.lead{color:#5f6670!important}.top b{color:#1f2328!important}
+.bar{background:#e3e6ea!important}.bar i{background:#005afa!important}
+.bubble{background:#fff!important;border:1px solid #e3e6ea}.bubble .who{color:#d63f6f!important}
+.qbox{border-color:#005afa!important}.aisi{background:#fff!important;border-color:#e3e6ea!important}
+.choice{background:#fff!important;border:1.5px solid #d5d9de!important;box-shadow:none!important}
+.choice.picked{border-color:#005afa!important;background:#eef4ff!important;color:#005afa!important;box-shadow:none!important}
+.choice.picked::before{color:#005afa!important}
+.choice.primary{background:#06c755!important;color:#fff!important;border:0!important}
+.chip{border-color:#d5d9de!important;color:#1f2328!important;background:#fff!important}
+.chip.on{background:#eef4ff!important;color:#005afa!important;border-color:#005afa!important}
+input[type=text],textarea{border-color:#d5d9de!important;background:#fff!important}
+.secs li{border-bottom-color:#e3e6ea!important}.err{color:#d63f6f!important}
 </style>
 </head>
 <body>

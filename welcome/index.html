@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ぴたリスト｜自分にぴったりの美容室・スタッフが見つかる</title>
+<link rel="icon" type="image/png" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="description" content="自分にぴったりの美容室、スタッフは見つかっていますか？ぽろの質問に答えるだけで、札幌であなたに合う美容室と担当者へ導きます。LINE予約なら施術料金から500円引き。">
 <meta property="og:title" content="自分にぴったりの美容室、スタッフは見つかっていますか？｜ぴたリスト">
 <meta property="og:description" content="ぽろの質問に答えるだけで、あなたにぴったりの美容室と担当スタッフへ。LINE予約なら施術料金から500円引き。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kumamichan.github.io/aisi/welcome/">
-<meta property="og:image" content="https://kumamichan.github.io/aisi/img/ogp.jpg">
+<meta property="og:image" content="https://kumamichan.github.io/aisi/img/ogp.jpg?v=20261224b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,8 +19,8 @@
 <style>
 /* Layout: お客さま向けLP。問いかけ → ぴたリストとは → 特長 → 使い方（画面） → LINE予約 → 安心 → 500円引き → よくある質問 → 個人情報 → もう一度ボタン */
 :root{
-  --night:#2f5e53; --night-2:#3a6d61; --paper:#f4f9f2; --sand:#e4f0e3; --card:#fcfdfa; --ink:#2d3d38; --soft:#56685f; --mist:#d4e8de;
-  --line:#d5e6d4; --gold:#f0c36a; --gold-hi:#f6d48a; --gold-ink:#a8742a; --accent:#e07a5f; --mark:#fbd9c6; --green:#06c755;
+  --night:#0047c7; --night-2:#0047c7; --paper:#f5f6f8; --sand:#f5f6f8; --card:#ffffff; --ink:#1f2328; --soft:#5f6670; --mist:#e3e6ea;
+  --line:#e3e6ea; --gold:#ff729d; --gold-hi:#ff729d; --gold-ink:#d63f6f; --accent:#ff729d; --mark:#e3e6ea; --green:#06c755;
   --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
   --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
@@ -40,9 +41,9 @@ h2 em{font-style:normal;color:var(--accent)}
 .dark .lead{color:var(--mist)}
 .mk{background:linear-gradient(transparent 60%,var(--mark) 60%);font-weight:700}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
-.shot{justify-self:center;width:min(330px,100%);filter:drop-shadow(0 22px 36px rgba(0,0,0,.26))}
+.shot{justify-self:center;width:min(330px,100%);filter:drop-shadow(0 22px 36px rgba(31,35,40,.26))}
 .shots2{display:grid;grid-template-columns:1fr 1fr;gap:14px;justify-self:center;width:min(620px,100%)}
-.shots2 img{filter:drop-shadow(0 16px 28px rgba(0,0,0,.24))}
+.shots2 img{filter:drop-shadow(0 16px 28px rgba(31,35,40,.24))}
 .cap{font-size:.78rem;color:var(--soft);text-align:center;margin:8px 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
 .card.ink{background:var(--night-2);border-color:var(--night-2);color:var(--paper)}
@@ -52,26 +53,26 @@ h2 em{font-style:normal;color:var(--accent)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;text-decoration:none;white-space:nowrap;border-radius:999px;padding:16px 30px;font-size:1.05rem;transition:transform .2s,box-shadow .2s}
-.btn.main{background:var(--gold);color:#241b0c;box-shadow:0 10px 24px rgba(240,195,106,.35)}
+.btn.main{background:var(--gold);color:#1f2328;box-shadow:0 10px 24px rgba(255,114,157,.35)}
 .btn.line{background:var(--green);color:#fff}
 .btn.ghost{border:1.5px solid var(--gold);color:inherit;padding:14px 24px;font-size:.95rem}
 @media (hover:hover){.btn:hover{transform:translateY(-2px)}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.say{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px;font-family:var(--display);font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.say{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px;font-family:var(--display);font-weight:700;box-shadow:0 10px 24px rgba(31,35,40,.18)}
 
 /* hero */
-.hero{background:radial-gradient(circle at 80% 35%,#4f8a7b 0%,var(--night) 60%);color:var(--paper);padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,96px);overflow:hidden}
+.hero{background:radial-gradient(circle at 80% 35%,#1f2328 0%,var(--night) 60%);color:var(--paper);padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,96px);overflow:hidden}
 .hero .cols{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr)}
 .hero .tag{display:inline-block;font-size:.78rem;letter-spacing:.24em;color:var(--gold);font-weight:700;margin:0 0 18px}
 .hero h1{font-family:var(--display);margin:0;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
 .hero h1 .q1{display:block;font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:700}
 .hero h1 .q2{display:block;font-size:clamp(2.3rem,7vw,4.6rem);font-weight:800;color:var(--gold-hi);margin:6px 0}
 .hero h1 .q3{display:block;font-size:clamp(1.6rem,4.4vw,2.8rem);font-weight:800}
-.hero .sub{font-size:clamp(1rem,2.2vw,1.2rem);margin:24px 0 0;color:#4d6159;max-width:620px}
+.hero .sub{font-size:clamp(1rem,2.2vw,1.2rem);margin:24px 0 0;color:#5f6670;max-width:620px}
 .hero .sub b{color:var(--gold-hi)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.pills span{border:1px solid rgba(240,195,106,.6);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--paper)}
+.pills span{border:1px solid rgba(255,114,157,.6);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--paper)}
 .hero .fig{position:relative;justify-self:center}
 .hero .fig::before{content:"";position:absolute;inset:6% -28%;border:2px solid var(--gold);border-radius:50%;opacity:.28}
 .hero .fig img{position:relative;height:clamp(340px,50vw,580px);width:auto}
@@ -98,7 +99,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .safe-main b{color:var(--gold-hi)}
 
 /* perk */
-.perk{background:linear-gradient(135deg,#3a6d61,#4a8374);color:var(--paper);border-radius:28px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;overflow:hidden}
+.perk{background:linear-gradient(135deg,#1f2328,#1f2328);color:var(--paper);border-radius:28px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;overflow:hidden}
 .perk .big{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,10vw,6.4rem);line-height:1;color:var(--gold-hi);margin:8px 0}
 .perk .big small{font-size:.38em;color:var(--paper)}
 .perk p{margin:0;color:var(--mist)}
@@ -128,7 +129,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--mist)}
 
 /* 下に固定のボタン（スマホ） */
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(47,94,83,.92);backdrop-filter:blur(8px);display:none;z-index:10;transform:translateY(110%);transition:transform .3s}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(31,35,40,.92);backdrop-filter:blur(8px);display:none;z-index:10;transform:translateY(110%);transition:transform .3s}
 .sticky.on{transform:none}
 .sticky .btn{width:100%;padding:14px}
 
@@ -148,17 +149,20 @@ footer a{color:var(--mist)}
 }
 
 /* ===== ぽろ（雪どけの森）配色：やわらかいミント×空色、丸ゴシック ===== */
-:root{--night:#dcefe5;--night-2:#ffffff;--night-3:#eef7f1}
+:root{--night:#f5f6f8;--night-2:#ffffff;--night-3:#f5f6f8}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
-.dark,.hero,.card.ink,.safe-main,.perk,footer,.tr-band,.tr-top,.tr-md{--paper:#2d3d38;--mist:#5c6f66;--gold:#c27c1e;--gold-hi:#d99032;--steel:#5d8fa0;color:#2d3d38}
-.card.ink,.safe-main,.perk{background:#fff;box-shadow:0 10px 28px rgba(63,116,102,.10);border-color:#d5e6d4}
-.dark,.hero,footer,.tr-band{background:linear-gradient(160deg,#e6f5ec 0%,#d7eef0 100%)!important}
-.hero{background:radial-gradient(circle at 76% 40%,#ffffff 0%,#e9f6ee 42%,#d6edef 100%)!important}
-footer{color:#5c6f66!important}
-.tr-top{background:#e6f5ec!important;color:#2d3d38!important}
+.dark,.hero,.card.ink,.safe-main,.perk,footer,.tr-band,.tr-top,.tr-md{--paper:#1f2328;--mist:#5f6670;--gold:#d63f6f;--gold-hi:#ff729d;--steel:#005afa;color:#1f2328}
+.card.ink,.safe-main,.perk{background:#fff;box-shadow:0 10px 28px rgba(31,35,40,.10);border-color:#e3e6ea}
+.dark,.hero,footer,.tr-band{background:linear-gradient(160deg,#f5f6f8 0%,#e3e6ea 100%)!important}
+.hero{background:radial-gradient(circle at 76% 40%,#ffffff 0%,#f5f6f8 42%,#e3e6ea 100%)!important}
+footer{color:#5f6670!important}
+.tr-top{background:#f5f6f8!important;color:#1f2328!important}
 h1,h2,h3{letter-spacing:.02em}
-.perk{background:linear-gradient(135deg,#ffffff,#eef8f2)!important}
-.btn.main{background:#f2c46d!important;color:#3d2c10!important;box-shadow:0 8px 20px rgba(214,160,60,.28)}
+.perk{background:linear-gradient(135deg,#ffffff,#f5f6f8)!important}
+.btn.main{background:#ff729d!important;color:#1f2328!important;box-shadow:0 8px 20px rgba(255,114,157,.28)}
+
+/* ===== 清潔感テーマ（12/24〜）：背景は薄いグレーと白、文字はほぼ黒。濃い面は黒、ピンクは強調だけ ===== */
+:root{--navy:#1f2328}
 </style>
 <script src="../js/bx.js"></script>
 </head>
@@ -168,12 +172,12 @@ h1,h2,h3{letter-spacing:.02em}
 <header class="hero">
   <div class="wrap cols">
     <div>
-<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(217,183,122,.7);background:rgba(217,183,122,.14);color:#2d3d38;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#d9b77a;color:#241b0c;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
+<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,114,157,.7);background:rgba(255,114,157,.14);color:#1f2328;font-size:.85rem;font-weight:700;letter-spacing:.04em"><span style="background:#ff729d;color:#1f2328;border-radius:999px;padding:1px 9px;font-size:.75rem;white-space:nowrap;flex:none">LAUNCH</span>2027年2月15日（月）サービス開始</p>
       <p class="tag">ぴたリスト ｜ 札幌の美容室さがし</p>
       <h1><span class="q1">自分にぴったりの</span><span class="q2">美容室、<wbr>スタッフ。</span><span class="q3">見つかっていますか？</span></h1>
       <p class="sub"><b>ぽろの質問に答えるだけ。</b><br>あなたにぴったりの美容室と、担当のスタッフへ導きます。</p>
       <div class="pills"><span>無料</span><span>会員登録なし</span><span>LINE予約で500円引き</span></div>
-      <p style="margin:14px 0 0;color:#4d6159;font-size:.92rem">いまは<b style="color:var(--gold-hi)">デモ体験版</b>を公開中。2027年2月15日（月）から、札幌のお店の予約がスタートします。それまで、何回でも診断を試してみてください。</p>
+      <p style="margin:14px 0 0;color:#5f6670;font-size:.92rem">いまは<b style="color:var(--gold-hi)">デモ体験版</b>を公開中。2027年2月15日（月）から、札幌のお店の予約がスタートします。それまで、何回でも診断を試してみてください。</p>
       <div class="cta">
         <a class="btn main" href="../">ぴたリストを体験してみる（無料）</a>
         <a class="btn ghost" href="#how">どんなサービス？</a>
@@ -262,7 +266,7 @@ h1,h2,h3{letter-spacing:.02em}
     <p class="eyebrow">安心してお使いいただくために</p>
     <h2>予約が確定するまで、<br><em>あなたの情報は<wbr>お店に届きません。</em></h2>
     <div class="safe-main">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#f6d48a" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.4" fill="#f6d48a"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ff729d" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.4" fill="#ff729d"/></svg>
       <p>お名前・電話番号は、<b>あなたが予約を確定したときにだけ</b>、そのお店に伝わります。<br>リクエストの段階でお店に届くのは、希望の日時・メニュー・担当者だけ。途中でやめても、<b>あなたの情報がお店に渡ることはありません。</b></p>
     </div>
     <div class="grid3">
